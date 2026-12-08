@@ -8,12 +8,12 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<script>document.documentElement.dataset.theme = localStorage.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "blue");</script>
+<script>document.documentElement.dataset.theme = ["pink", "light", "dark"].includes(localStorage.theme) ? localStorage.theme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "pink");</script>
 <style>
-  :root { color-scheme: light dark; --bg: light-dark(#fff, #1c1c1d); --text: light-dark(#111, #e8e8e8); --muted: light-dark(#66707a, #a6adb5); --line: light-dark(#e4e6e9, #424246); --soft: light-dark(#f4f6f8, #262628); --theme: light-dark(#2a5885, #71aaeb); }
+  :root { color-scheme: light dark; --bg: light-dark(#fff, #050505); --text: light-dark(#111, #e8e8e8); --muted: light-dark(#66707a, #a6adb5); --line: light-dark(#e4e6e9, #424246); --soft: light-dark(#f6f4f5, #161616); --theme: light-dark(#b0125a, #f7a8c6); }
   :root[data-theme="light"] { color-scheme: light; }
   :root[data-theme="dark"] { color-scheme: dark; }
-  :root[data-theme="blue"] { color-scheme: light; --bg: #e6f3fc; --text: #0a1f3d; --muted: #43607f; --line: #a9d1ee; --soft: #d3eafa; --theme: #12579e; }
+  :root[data-theme="pink"] { color-scheme: light; --bg: #fbdbe8; --text: #12060c; --muted: #6b3a4e; --line: #eeaac4; --soft: #f8c8da; --theme: #9c0b4c; }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 300 1rem/1.6 Roboto, "Segoe UI", Helvetica, Arial, sans-serif; }
   a { color: var(--theme); text-decoration: none; }
@@ -35,10 +35,8 @@
   header nav a[aria-current] { color: var(--theme); font-weight: 500; }
   header nav button { border: 0; background: none; padding: 0; color: var(--muted); font-size: .9rem; }
 
-  body { background: var(--bg) url(assets/theme-bg.svg) repeat fixed; }
-  .banner { display: block; width: 100%; height: clamp(9rem, 18vw, 15rem); object-fit: cover; }
-  .card, .cv { background: color-mix(in srgb, var(--bg) 85%, transparent); }
-  main.wrap { flex: 1; padding-top: 2rem; padding-bottom: 2.5rem; background: color-mix(in srgb, var(--bg) 87%, transparent); }
+  .card, .cv { background: color-mix(in srgb, var(--bg) 72%, transparent); }
+  main.wrap { flex: 1; padding-top: 2rem; padding-bottom: 2.5rem; }
   h1 { margin: 0 0 .2rem; font-weight: 300; font-size: 2.4rem; line-height: 1.25; }
   h1 b { font-weight: 700; }
   .desc { margin: 0 0 1.8rem; color: var(--muted); }
@@ -55,7 +53,7 @@
   .news td { padding: .35rem 0; }
 
   .pub { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; margin-bottom: 1.6rem; }
-  .abbr { justify-self: start; align-self: start; padding: .1rem .6rem; background: light-dark(#2a5885, #3d6ea5); color: #fff; font-size: .8rem; font-weight: 500; }
+  .abbr { justify-self: start; align-self: start; padding: .1rem .6rem; background: light-dark(#000, #f7a8c6); color: light-dark(#fff, #000); font-size: .8rem; font-weight: 500; }
   .authors { font-size: .95rem; }
   .authors u { text-decoration: none; border-bottom: 1px solid; font-style: italic; }
   .venue { font-style: italic; color: var(--muted); font-size: .92rem; }
@@ -72,7 +70,7 @@
   .social a:hover { color: var(--theme); }
   .note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: .6rem; }
   .logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
-  .logos a { display: flex; align-items: center; justify-content: center; width: 6.5rem; height: 2.6rem; padding: .3rem; border-radius: 6px; background: #4a76a8; }
+  .logos a { display: flex; align-items: center; justify-content: center; width: 6.5rem; height: 2.6rem; padding: .3rem; border-radius: 6px; background: #111; }
   .logos a.white { background: #fff; border: 1px solid #dde; }
   .logos img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
 
@@ -90,12 +88,12 @@
 
   .log { display: flex; flex-direction: column; gap: .5rem; max-height: 55vh; overflow-y: auto; margin-bottom: .8rem; }
   .msg { max-width: 85%; padding: .55rem .9rem; border-radius: 14px; background: var(--soft); white-space: pre-line; }
-  .msg.you { align-self: flex-end; background: light-dark(#cce4ff, #2d4a6e); }
+  .msg.you { align-self: flex-end; background: light-dark(#f7b5cd, #5a2139); }
   .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
   .chip { padding: .2rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--theme); font-size: .85rem; }
   #form { display: flex; gap: .5rem; }
   #form input { flex: 1; min-width: 0; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
-  #form button { padding: 0 1.2rem; border: 0; border-radius: 6px; background: #4a76a8; color: #fff; }
+  #form button { padding: 0 1.2rem; border: 0; border-radius: 6px; background: #111; color: #fff; }
 
   dialog { width: min(34rem, 92vw); margin-top: 12vh; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); box-shadow: 0 20px 60px #0006; }
   dialog::backdrop { background: #0006; }
@@ -107,14 +105,35 @@
 
   footer { border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .82rem; padding: .8rem 0; }
 
-  :root[data-theme="blue"] header { background: #75aadb; border-bottom: 3px solid #d4a72c; }
-  :root[data-theme="blue"] header nav a, :root[data-theme="blue"] header nav button { color: #0a1f3d; }
-  :root[data-theme="blue"] header nav a[aria-current] { font-weight: 700; border-bottom: 2px solid #fff; }
-  :root[data-theme="blue"] h2 { width: fit-content; border-bottom: 3px solid #d4a72c; }
-  :root[data-theme="blue"] footer { background: #0a1f3d; color: #cfe6f8; }
+  :root[data-theme="pink"] header { background: #f7b5cd; border-bottom: 3px solid #000; }
+  :root[data-theme="pink"] header nav a, :root[data-theme="pink"] header nav button { color: #000; }
+  :root[data-theme="pink"] header nav a[aria-current] { font-weight: 700; border-bottom: 2px solid #000; }
+  :root[data-theme="pink"] footer { background: #000; color: #f7b5cd; }
+
+  .marks { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .marks img { position: absolute; height: auto; opacity: .17; }
+  .marks .neuron { left: -6vw; top: 8vh; width: max(34vw, 18rem); }
+  .marks .cap { right: -3vw; top: 6vh; width: max(27vw, 15rem); opacity: .2; }
+  .marks .eeg { left: -3vw; bottom: -2vh; width: max(52vw, 28rem); opacity: .22; }
+  .marks .board { right: -5vw; bottom: 2vh; width: max(40vw, 21rem); }
+  .marks .eq1 { left: .8vw; top: 56vh; width: max(14vw, 9rem); }
+  .marks .eq2 { left: 1.5vw; top: 44vh; width: max(11vw, 7rem); }
+  .marks .eq3 { right: .8vw; top: 55vh; width: max(14vw, 9rem); }
+  :root[data-theme="dark"] .marks img:not(.cap) { filter: invert(1); }
+  .credits { margin-top: .3rem; font-size: .72rem; }
+  .credits a { color: inherit; text-decoration: underline; }
 </style>
 </head>
 <body>
+<div class="marks" aria-hidden="true">
+  <img class="neuron" src="assets/wm-neuron.webp" alt="">
+  <img class="cap" src="assets/wm-cap.webp" alt="">
+  <img class="eeg" src="assets/wm-eeg.webp" alt="">
+  <img class="board" src="assets/wm-chip.webp" alt="">
+  <img class="eq1" src="assets/wm-eq1.png" alt="">
+  <img class="eq2" src="assets/wm-eq2.png" alt="">
+  <img class="eq3" src="assets/wm-eq3.png" alt="">
+</div>
 <header>
   <div class="wrap">
     <a class="brand" id="brand" href="#about"><b>Md Tauhidul</b> Islam</a>
@@ -126,12 +145,10 @@
       <a href="#cv">CV</a>
       <a href="#ask">ask</a>
       <button type="button" id="open-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i> ctrl k</button>
-      <button type="button" id="theme" aria-label="Switch colour theme: light blue, white or dark" title="light blue / white / dark"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      <button type="button" id="theme" aria-label="Switch colour theme: pink, white or black" title="pink / white / black"><i class="fa-solid fa-circle-half-stroke"></i></button>
     </nav>
   </div>
 </header>
-
-<img class="banner" src="assets/theme-banner.svg" width="1600" height="260" alt="EEG signal traces, a spiking neural network, a neuromorphic chip and equations">
 
 <main class="wrap">
   <section data-page="about">
@@ -246,7 +263,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">© Copyright 2026 Md Tauhidul Islam. Design inspired by <a href="https://github.com/alshedivat/al-folio">al-folio</a>. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>.</div></footer>
+<footer><div class="wrap">© Copyright 2026 Md Tauhidul Islam. Design inspired by <a href="https://github.com/alshedivat/al-folio">al-folio</a>. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>.<div class="credits">Background images from Wikimedia Commons, cropped, recoloured and faded: <a href="https://commons.wikimedia.org/wiki/File:Human_EEG_without_alpha-rhythm.png">EEG</a> by Andrii Cherninskyi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:EEG_Recording_Cap.jpg">EEG cap</a> by Chris Hope (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Pyramidal_hippocampal_neuron_40x.jpg">neuron</a> by MethoxyRoxy (<a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>), <a href="https://commons.wikimedia.org/wiki/File:DARPA_SyNAPSE_16_Chip_Board.jpg">neuromorphic chip board</a> by DARPA SyNAPSE (public domain).</div></div></footer>
 
 <dialog id="search" aria-label="Search the site">
   <input id="find" type="text" placeholder="Search pages and papers…" autocomplete="off" aria-label="Search">
@@ -427,8 +444,8 @@
 
   $("#theme").addEventListener("click", () => {
     const root = document.documentElement;
-    const next = { blue: "light", light: "dark", dark: "blue" };
-    root.dataset.theme = localStorage.theme = next[root.dataset.theme] || "blue";
+    const next = { pink: "light", light: "dark", dark: "pink" };
+    root.dataset.theme = localStorage.theme = next[root.dataset.theme] || "pink";
   });
 
   // Search (ctrl k)
