@@ -126,32 +126,10 @@
   footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2rem; text-align: center; color: var(--muted); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; line-height: 2; }
   footer a { color: var(--text); }
   .counter { margin-top: .9rem; line-height: 0; }
-  .credits { margin-top: .5rem; font-size: .6rem; letter-spacing: .06em; text-transform: none; opacity: .8; }
-  .credits a { color: inherit; text-decoration: underline; }
 
-  .marks { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-  .marks img { position: absolute; height: auto; opacity: .17; }
-  .marks .neuron { left: -6vw; top: 8vh; width: max(34vw, 18rem); }
-  .marks .cap { right: -3vw; top: 6vh; width: max(27vw, 15rem); opacity: .2; }
-  .marks .eeg { left: -3vw; bottom: -2vh; width: max(52vw, 28rem); opacity: .22; }
-  .marks .board { right: -5vw; bottom: 2vh; width: max(40vw, 21rem); }
-  .marks .eq1 { left: .8vw; top: 56vh; width: max(14vw, 9rem); }
-  .marks .eq2 { left: 1.5vw; top: 44vh; width: max(11vw, 7rem); }
-  .marks .eq3 { right: .8vw; top: 55vh; width: max(14vw, 9rem); }
-  :root[data-theme="dark"] .marks img:not(.cap), :root:not([data-theme="light"]):not([data-theme="pink"]) .marks img:not(.cap) { filter: invert(1) sepia(1) saturate(2.6) brightness(.8); }
-  :root:not([data-theme="light"]):not([data-theme="pink"]) .marks .cap { filter: sepia(1) saturate(1.8) brightness(.9); }
 </style>
 </head>
 <body>
-<div class="marks" aria-hidden="true">
-  <img class="neuron" src="assets/wm-neuron.webp" alt="">
-  <img class="cap" src="assets/wm-cap.webp" alt="">
-  <img class="eeg" src="assets/wm-eeg.webp" alt="">
-  <img class="board" src="assets/wm-chip.webp" alt="">
-  <img class="eq1" src="assets/wm-eq1.png" alt="">
-  <img class="eq2" src="assets/wm-eq2.png" alt="">
-  <img class="eq3" src="assets/wm-eq3.png" alt="">
-</div>
 <header>
   <div class="wrap">
     <a class="brand" id="brand" href="#about"><b>Md Tauhidul</b> Islam</a>
@@ -287,7 +265,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 Md Tauhidul Islam<div class="counter"><img src="https://hits.sh/iamtauhid.github.io.svg?label=visitors&color=d4af6a&labelColor=111111&style=flat-square" alt="Visitor count" height="20"></div><div class="credits">Background images from Wikimedia Commons, cropped, recoloured and faded: <a href="https://commons.wikimedia.org/wiki/File:Human_EEG_without_alpha-rhythm.png">EEG</a> by Andrii Cherninskyi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:EEG_Recording_Cap.jpg">EEG cap</a> by Chris Hope (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Pyramidal_hippocampal_neuron_40x.jpg">neuron</a> by MethoxyRoxy (<a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>), <a href="https://commons.wikimedia.org/wiki/File:DARPA_SyNAPSE_16_Chip_Board.jpg">neuromorphic chip board</a> by DARPA SyNAPSE (public domain).</div></div></footer>
+<footer><div class="wrap">© 2026 Md Tauhidul Islam<div class="counter"><img src="https://hits.sh/iamtauhid.github.io.svg?label=visitors&color=d4af6a&labelColor=111111&style=flat-square" alt="Visitor count" height="20"></div></div></footer>
 
 <dialog id="search" aria-label="Search the site">
   <input id="find" type="text" placeholder="Search pages and papers…" autocomplete="off" aria-label="Search">
