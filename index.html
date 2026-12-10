@@ -5,111 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md Tauhidul Islam</title>
 <meta name="description" content="Md Tauhidul Islam: research in EEG, quantum machine learning, neuromorphic computing and speech recognition.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<script>document.documentElement.dataset.theme = ["pink", "light", "dark"].includes(localStorage.theme) ? localStorage.theme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "pink");</script>
+<script>document.documentElement.dataset.theme = ["gold", "light", "pink"].includes(localStorage.theme) ? localStorage.theme : "gold";</script>
 <style>
-  :root { color-scheme: light dark; --bg: light-dark(#fff, #050505); --text: light-dark(#111, #e8e8e8); --muted: light-dark(#66707a, #a6adb5); --line: light-dark(#e4e6e9, #424246); --soft: light-dark(#f6f4f5, #161616); --theme: light-dark(#b0125a, #f7a8c6); }
-  :root[data-theme="light"] { color-scheme: light; }
-  :root[data-theme="dark"] { color-scheme: dark; }
-  :root[data-theme="pink"] { color-scheme: light; --bg: #fbdbe8; --text: #12060c; --muted: #6b3a4e; --line: #eeaac4; --soft: #f8c8da; --theme: #9c0b4c; }
+  :root { color-scheme: dark; --bg: #050505; --page: radial-gradient(ellipse 80% 45% at 50% -8%, #3b2d12 0, transparent 70%), #050505; --text: #f1ebdf; --muted: #a79d8a; --line: #d4af6a47; --soft: #100e0a; --theme: #d4af6a; --grad: linear-gradient(135deg, #f6e2ac, #d4af6a 45%, #94702a); --on: #000; --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif; --sans: Montserrat, "Segoe UI", Helvetica, Arial, sans-serif; }
+  :root[data-theme="light"] { color-scheme: light; --bg: #fbf7ee; --page: radial-gradient(ellipse 80% 40% at 50% -8%, #efe0bb 0, transparent 70%), #fbf7ee; --text: #1a1610; --muted: #685d4c; --line: #8f6b2559; --soft: #f2ead8; --theme: #86621f; --grad: linear-gradient(135deg, #b88a2e, #86621f 55%, #5c4311); --on: #fff; }
+  :root[data-theme="pink"] { color-scheme: light; --bg: #fbdbe8; --page: #fbdbe8; --text: #12060c; --muted: #6b3a4e; --line: #12060c40; --soft: #f8c8da; --theme: #7a0a3c; --grad: linear-gradient(135deg, #12060c, #7a0a3c); --on: #fff; }
   * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 300 1rem/1.6 Roboto, "Segoe UI", Helvetica, Arial, sans-serif; }
+  ::selection { background: var(--theme); color: var(--on); }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page); background-attachment: fixed; color: var(--text); font: 300 1rem/1.75 var(--sans); }
   a { color: var(--theme); text-decoration: none; }
-  a:hover { text-decoration: underline; }
+  a:hover { text-decoration: underline; text-underline-offset: .25em; }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; }
   [hidden] { display: none !important; }
-  b, strong, h3 { font-weight: 500; }
-  .wrap { width: 100%; max-width: 58rem; margin: 0 auto; padding: 0 1.1rem; }
+  b, strong { font-weight: 600; }
+  .wrap { width: 100%; max-width: 62rem; margin: 0 auto; padding: 0 1.4rem; }
 
-  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; min-height: 3.5rem; }
-  .brand { color: var(--text); font-weight: 300; font-size: 1.15rem; }
+  header { padding: 1.6rem 0 0; text-align: center; }
+  .brand { display: inline-block; font: 600 1.05rem/1 var(--serif); letter-spacing: .5em; text-transform: uppercase; color: var(--text); padding-left: .5em; }
   .brand b { font-weight: 700; }
-  header nav { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem 1.1rem; margin-left: auto; font-size: .95rem; }
-  header nav a { color: var(--text); }
-  header nav a:hover { color: var(--theme); text-decoration: none; }
-  header nav a[aria-current] { color: var(--theme); font-weight: 500; }
-  header nav button { border: 0; background: none; padding: 0; color: var(--muted); font-size: .9rem; }
+  .brand:hover { text-decoration: none; color: var(--theme); }
+  .rule { height: 1px; margin: 1.1rem auto 0; max-width: 62rem; background: linear-gradient(90deg, transparent, var(--theme), transparent); opacity: .7; }
+  header nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .3rem 2rem; padding: .95rem 0; font-size: .7rem; letter-spacing: .24em; text-transform: uppercase; font-weight: 500; }
+  header nav a { color: var(--muted); padding: .2rem 0; border-bottom: 1px solid transparent; }
+  header nav a:hover { color: var(--text); text-decoration: none; }
+  header nav a[aria-current] { color: var(--theme); border-bottom-color: var(--theme); }
+  header nav button { border: 1px solid var(--line); border-radius: 999px; background: none; padding: .25rem .8rem; color: var(--muted); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; }
+  header nav button:hover { color: var(--theme); border-color: var(--theme); }
 
-  .card, .cv { background: color-mix(in srgb, var(--bg) 72%, transparent); }
-  main.wrap { flex: 1; padding-top: 2rem; padding-bottom: 2.5rem; }
-  h1 { margin: 0 0 .2rem; font-weight: 300; font-size: 2.4rem; line-height: 1.25; }
-  h1 b { font-weight: 700; }
-  .desc { margin: 0 0 1.8rem; color: var(--muted); }
-  h2 { margin: 2.2rem 0 .8rem; font-weight: 300; font-size: 1.8rem; }
-  h3 { margin: 0; font-size: 1.02rem; line-height: 1.45; }
-  p { margin: 0 0 1rem; }
-  .profile { float: right; width: 30%; margin: 0 0 1rem 1.8rem; }
-  .profile img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 10px #0002; }
-  .profile address { margin-top: .6rem; font: normal .8rem/1.7 ui-monospace, Consolas, monospace; color: var(--muted); }
-  @media (max-width: 40rem) { .profile { float: none; width: 100%; margin: 0 0 1.2rem; } }
+  main.wrap { flex: 1; padding-top: 2.4rem; padding-bottom: 3.5rem; }
+  h1 { margin: 0 0 .8rem; font: 500 clamp(2.5rem, 6.4vw, 4.6rem)/1.02 var(--serif); letter-spacing: .06em; text-transform: uppercase; }
+  h1 b { display: block; font-weight: 500; }
+  h1 b + * , h1 span { }
+  .gold { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .desc { margin: 0 0 2rem; color: var(--muted); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; line-height: 1.9; }
+  h2 { display: flex; align-items: center; gap: 1.1rem; margin: 3.4rem 0 1.5rem; font: 600 .82rem/1.2 var(--sans); letter-spacing: .34em; text-transform: uppercase; color: var(--theme); }
+  h2::before, h2::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--theme)); opacity: .6; }
+  h2::after { transform: scaleX(-1); }
+  h2 a { color: inherit; }
+  h3 { margin: 0; font: 600 1.3rem/1.3 var(--serif); letter-spacing: .02em; }
+  p { margin: 0 0 1.1rem; }
+  main section > h1 + .desc { margin-top: .4rem; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3.2rem; align-items: start; }
+  .profile { position: relative; margin: .6rem .8rem 0 0; }
+  .profile img { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 28% 50%; outline: 1px solid var(--theme); outline-offset: 10px; }
+  .profile address { position: relative; margin-top: 2.2rem; font: normal 500 .62rem/1.9 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 46rem) { .hero { grid-template-columns: 1fr; gap: 1.6rem; } .profile { order: -1; max-width: 17rem; } }
 
   .news { width: 100%; border-collapse: collapse; }
-  .news th { width: 8.5rem; padding: .35rem 1rem .35rem 0; text-align: left; vertical-align: top; font-weight: 500; white-space: nowrap; }
-  .news td { padding: .35rem 0; }
+  .news tr { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line); }
+  .news tr:last-child { border-bottom: 1px solid var(--line); }
+  .news th { text-align: left; font: 600 .7rem/1.9 var(--sans); letter-spacing: .2em; text-transform: uppercase; color: var(--theme); }
+  .news td { margin: 0; }
+  @media (max-width: 36rem) { .news tr { grid-template-columns: 1fr; gap: 0; } }
 
-  .pub { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; margin-bottom: 1.6rem; }
-  .abbr { justify-self: start; align-self: start; padding: .1rem .6rem; background: light-dark(#000, #f7a8c6); color: light-dark(#fff, #000); font-size: .8rem; font-weight: 500; }
-  .authors { font-size: .95rem; }
-  .authors u { text-decoration: none; border-bottom: 1px solid; font-style: italic; }
-  .venue { font-style: italic; color: var(--muted); font-size: .92rem; }
-  .btns { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .45rem; }
-  .btns a, .btns button { padding: .1rem .7rem; border: 1px solid var(--text); background: none; color: var(--text); font-size: .75rem; line-height: 1.7; text-transform: uppercase; }
-  .btns a:hover, .btns button:hover { border-color: var(--theme); color: var(--theme); text-decoration: none; }
-  .more { margin-top: .6rem; padding: .8rem 1rem; background: var(--soft); border-left: 3px solid var(--theme); font-size: .9rem; }
-  pre.more { overflow-x: auto; font: .75rem/1.5 ui-monospace, Consolas, monospace; }
-  @media (max-width: 36rem) { .pub { grid-template-columns: 1fr; gap: .4rem; } }
-  .year { margin: 1.5rem 0 .8rem; padding-top: .4rem; border-top: 1px solid var(--line); text-align: right; color: var(--muted); font-size: 1.5rem; font-weight: 300; }
+  .pub { display: grid; gap: .35rem; margin-bottom: 1.4rem; padding: 1.4rem 1.6rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--soft) 70%, transparent); transition: border-color .2s; }
+  .pub:hover { border-color: var(--theme); }
+  .abbr { justify-self: start; font: 600 .62rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; color: var(--on); background: var(--grad); padding: .38rem .7rem; }
+  .pub .title, .pub h3 { font-size: 1.4rem; }
+  .authors { font-size: .88rem; color: var(--muted); }
+  .authors u { text-decoration: none; color: var(--text); border-bottom: 1px solid var(--theme); }
+  .venue { font: italic 500 1.02rem/1.4 var(--serif); color: var(--theme); }
+  .btns { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .7rem; }
+  .btns a, .btns button { padding: .35rem .95rem; border: 1px solid var(--theme); background: none; color: var(--theme); font: 600 .62rem/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
+  .btns a:hover, .btns button:hover { background: var(--theme); color: var(--on); text-decoration: none; }
+  .more { margin-top: .6rem; padding: .9rem 1.1rem; background: var(--soft); border-left: 2px solid var(--theme); font-size: .88rem; }
+  pre.more { overflow-x: auto; font: .74rem/1.55 ui-monospace, Consolas, monospace; }
+  .year { margin: 2.2rem 0 1.2rem; font: 500 2rem/1 var(--serif); letter-spacing: .3em; color: var(--theme); text-align: center; }
 
-  .social { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem; font-size: 2.1rem; }
-  .social a { color: var(--text); }
-  .social a:hover { color: var(--theme); }
-  .note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: .6rem; }
-  .logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
-  .logos a { display: flex; align-items: center; justify-content: center; width: 6.5rem; height: 2.6rem; padding: .3rem; border-radius: 6px; background: #111; }
-  .logos a.white { background: #fff; border: 1px solid #dde; }
+  .social { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 3.2rem; }
+  .social a { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--line); border-radius: 50%; color: var(--text); font-size: 1.15rem; transition: .2s; }
+  .social a:hover { background: var(--theme); border-color: var(--theme); color: var(--on); text-decoration: none; }
+  .note { text-align: center; color: var(--muted); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; margin-top: 1rem; }
+  .logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+  .logos a { display: flex; align-items: center; justify-content: center; width: 6.5rem; height: 2.6rem; padding: .3rem; background: #1b1b1b; border: 1px solid var(--line); }
+  .logos a.white { background: #fff; }
   .logos img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
 
-  .cards { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
-  .card { border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; box-shadow: 0 2px 8px #0000000d; }
-  .card p { margin: .4rem 0 0; font-size: .92rem; }
-  .tag { display: block; margin-top: .6rem; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
+  .cards { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  .card { padding: 1.4rem 1.5rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--soft) 70%, transparent); transition: border-color .2s, transform .2s; }
+  .card:hover { border-color: var(--theme); transform: translateY(-2px); }
+  .card p { margin: .5rem 0 0; font-size: .9rem; color: var(--muted); }
+  .card h3 a { color: var(--text); }
+  .tag { display: block; margin-top: 1rem; color: var(--theme); font: 600 .62rem/1.5 var(--sans); letter-spacing: .2em; text-transform: uppercase; }
 
-  .cv { border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.3rem; margin-bottom: 1.2rem; }
-  .cv h2 { margin: 0 0 .6rem; font-size: 1.4rem; }
-  .cv dl { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .7rem 1rem; margin: 0; }
-  .cv dt { color: var(--theme); font-size: .85rem; font-weight: 500; }
+  .cv { padding: 1.5rem 1.7rem; margin-bottom: 1.2rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--soft) 70%, transparent); }
+  .cv h2 { margin: 0 0 1.2rem; font: 600 1.7rem/1.1 var(--serif); letter-spacing: .04em; text-transform: none; color: var(--text); }
+  .cv h2::before { display: none; }
+  .cv h2::after { transform: none; background: linear-gradient(90deg, var(--theme), transparent); }
+  .cv dl { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .9rem 1.2rem; margin: 0; }
+  .cv dt { color: var(--theme); font: 600 .66rem/1.9 var(--sans); letter-spacing: .16em; text-transform: uppercase; }
   .cv dd { margin: 0; }
-  @media (max-width: 36rem) { .cv dl { grid-template-columns: 1fr; gap: .1rem; } .cv dd { margin-bottom: .7rem; } }
+  @media (max-width: 36rem) { .cv dl { grid-template-columns: 1fr; gap: .1rem; } .cv dd { margin-bottom: .8rem; } }
 
-  .log { display: flex; flex-direction: column; gap: .5rem; max-height: 55vh; overflow-y: auto; margin-bottom: .8rem; }
-  .msg { max-width: 85%; padding: .55rem .9rem; border-radius: 14px; background: var(--soft); white-space: pre-line; }
-  .msg.you { align-self: flex-end; background: light-dark(#f7b5cd, #5a2139); }
-  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
-  .chip { padding: .2rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--theme); font-size: .85rem; }
-  #form { display: flex; gap: .5rem; }
-  #form input { flex: 1; min-width: 0; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
-  #form button { padding: 0 1.2rem; border: 0; border-radius: 6px; background: #111; color: #fff; }
+  .log { display: flex; flex-direction: column; gap: .6rem; max-height: 52vh; overflow-y: auto; margin-bottom: 1rem; }
+  .msg { max-width: 85%; padding: .7rem 1.1rem; border: 1px solid var(--line); background: var(--soft); white-space: pre-line; }
+  .msg.you { align-self: flex-end; background: var(--grad); color: var(--on); border-color: transparent; }
+  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+  .chip { padding: .3rem .95rem; border: 1px solid var(--theme); border-radius: 999px; background: none; color: var(--theme); font: 500 .66rem/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+  .chip:hover { background: var(--theme); color: var(--on); }
+  #form { display: flex; gap: .6rem; }
+  #form input { flex: 1; min-width: 0; padding: .8rem 1rem; border: 1px solid var(--line); background: var(--soft); }
+  #form button { padding: 0 1.6rem; border: 0; background: var(--grad); color: var(--on); font: 600 .66rem/1 var(--sans); letter-spacing: .22em; text-transform: uppercase; }
 
-  dialog { width: min(34rem, 92vw); margin-top: 12vh; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); box-shadow: 0 20px 60px #0006; }
-  dialog::backdrop { background: #0006; }
-  dialog input { width: 100%; padding: .9rem 1rem; border: 0; border-bottom: 1px solid var(--line); background: none; outline: none; }
+  dialog { width: min(36rem, 92vw); margin-top: 12vh; padding: 0; border: 1px solid var(--theme); background: var(--bg); color: var(--text); box-shadow: 0 24px 70px #000a; }
+  dialog::backdrop { background: #000a; }
+  dialog input { width: 100%; padding: 1rem 1.2rem; border: 0; border-bottom: 1px solid var(--line); background: none; outline: none; }
   #results { max-height: 50vh; overflow-y: auto; padding: .4rem; }
-  #results button { display: block; width: 100%; padding: .5rem .7rem; border: 0; border-radius: 6px; background: none; text-align: left; }
+  #results button { display: block; width: 100%; padding: .6rem .8rem; border: 0; background: none; text-align: left; }
   #results button:hover, #results button:focus-visible { background: var(--soft); }
   #results small { float: right; color: var(--muted); }
 
-  footer { border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .82rem; padding: .8rem 0; }
-
-  :root[data-theme="pink"] header { background: #f7b5cd; border-bottom: 3px solid #000; }
-  :root[data-theme="pink"] header nav a, :root[data-theme="pink"] header nav button { color: #000; }
-  :root[data-theme="pink"] header nav a[aria-current] { font-weight: 700; border-bottom: 2px solid #000; }
-  :root[data-theme="pink"] footer { background: #000; color: #f7b5cd; }
-  :root[data-theme="pink"] footer a { color: #fff; }
+  footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2rem; text-align: center; color: var(--muted); font-size: .66rem; letter-spacing: .16em; text-transform: uppercase; line-height: 2; }
+  footer a { color: var(--text); }
+  .credits { margin-top: .5rem; font-size: .6rem; letter-spacing: .06em; text-transform: none; opacity: .8; }
+  .credits a { color: inherit; text-decoration: underline; }
 
   .marks { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
   .marks img { position: absolute; height: auto; opacity: .17; }
@@ -120,9 +137,8 @@
   .marks .eq1 { left: .8vw; top: 56vh; width: max(14vw, 9rem); }
   .marks .eq2 { left: 1.5vw; top: 44vh; width: max(11vw, 7rem); }
   .marks .eq3 { right: .8vw; top: 55vh; width: max(14vw, 9rem); }
-  :root[data-theme="dark"] .marks img:not(.cap) { filter: invert(1); }
-  .credits { margin-top: .3rem; font-size: .72rem; }
-  .credits a { color: inherit; text-decoration: underline; }
+  :root[data-theme="dark"] .marks img:not(.cap), :root:not([data-theme="light"]):not([data-theme="pink"]) .marks img:not(.cap) { filter: invert(1) sepia(1) saturate(2.6) brightness(.8); }
+  :root:not([data-theme="light"]):not([data-theme="pink"]) .marks .cap { filter: sepia(1) saturate(1.8) brightness(.9); }
 </style>
 </head>
 <body>
@@ -138,6 +154,7 @@
 <header>
   <div class="wrap">
     <a class="brand" id="brand" href="#about"><b>Md Tauhidul</b> Islam</a>
+    <div class="rule"></div>
     <nav aria-label="Pages">
       <a href="#about">about</a>
       <a href="#publications">publications</a>
@@ -146,23 +163,25 @@
       <a href="#cv">CV</a>
       <a href="#ask">ask</a>
       <button type="button" id="open-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i> ctrl k</button>
-      <button type="button" id="theme" aria-label="Switch colour theme: pink, white or black" title="pink / white / black"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      <button type="button" id="theme" aria-label="Switch colour theme: black and gold, white or pink" title="black and gold / white / pink"><i class="fa-solid fa-circle-half-stroke"></i></button>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
   <section data-page="about">
-    <h1><b>Md Tauhidul</b> Islam</h1>
+    <div class="hero"><div>
+    <h1><b>Md Tauhidul</b> <span class="gold">Islam</span></h1>
     <p class="desc">M.Sc. student at <a href="https://www.uiu.ac.bd/">United International University</a> · Specialist at <a href="https://www.rosenergoatom.ru/">JSC Rosenergoatom</a>, <a href="https://en.wikipedia.org/wiki/Rooppur_Nuclear_Power_Plant">Rooppur NPP</a> project</p>
+    <p>I study how machines can learn from signals: brain activity, speech and structured data. My research covers <b>EEG and brain–computer interfaces</b>, <b>quantum machine learning</b>, <b>neuromorphic computing</b> with spiking neural networks, and <b>speech recognition</b>.</p>
+    <p>I am pursuing an M.Sc. in Computer Science and Engineering, majoring in Intelligent Computing. I hold a B.Sc. in Fundamental Informatics and Information Technology from <a href="http://eng.unn.ru/">Lobachevsky State University of Nizhny Novgorod</a>, Russia, where I studied on a Russian Government Full Scholarship.</p>
+    <p>Alongside my studies I work at JSC Rosenergoatom on the Rooppur Nuclear Power Plant project. I speak Bengali, Russian and English.</p>
+    </div>
     <div class="profile">
       <img src="assets/profile-statue.jpg" width="962" height="962" alt="Md Tauhidul Islam looking at a snow-covered statue of a warrior and a horse">
       <address>Dept. of Computer Science and Engineering<br>United International University<br>Dhaka, Bangladesh</address>
     </div>
-    <p>I study how machines can learn from signals: brain activity, speech and structured data. My research covers <b>EEG and brain–computer interfaces</b>, <b>quantum machine learning</b>, <b>neuromorphic computing</b> with spiking neural networks, and <b>speech recognition</b>.</p>
-    <p>I am pursuing an M.Sc. in Computer Science and Engineering, majoring in Intelligent Computing. I hold a B.Sc. in Fundamental Informatics and Information Technology from <a href="http://eng.unn.ru/">Lobachevsky State University of Nizhny Novgorod</a>, Russia, where I studied on a Russian Government Full Scholarship.</p>
-    <p>Alongside my studies I work at JSC Rosenergoatom on the Rooppur Nuclear Power Plant project. I speak Bengali, Russian and English.</p>
-    <div style="clear:both"></div>
+  </div>
 
     <h2>news</h2>
     <table class="news">
@@ -267,7 +286,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">© Copyright 2026 Md Tauhidul Islam. Design inspired by <a href="https://github.com/alshedivat/al-folio">al-folio</a>. Hosted by <a href="https://pages.github.com/">GitHub Pages</a>.<div class="credits">Background images from Wikimedia Commons, cropped, recoloured and faded: <a href="https://commons.wikimedia.org/wiki/File:Human_EEG_without_alpha-rhythm.png">EEG</a> by Andrii Cherninskyi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:EEG_Recording_Cap.jpg">EEG cap</a> by Chris Hope (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Pyramidal_hippocampal_neuron_40x.jpg">neuron</a> by MethoxyRoxy (<a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>), <a href="https://commons.wikimedia.org/wiki/File:DARPA_SyNAPSE_16_Chip_Board.jpg">neuromorphic chip board</a> by DARPA SyNAPSE (public domain).</div></div></footer>
+<footer><div class="wrap">© 2026 Md Tauhidul Islam<div class="credits">Background images from Wikimedia Commons, cropped, recoloured and faded: <a href="https://commons.wikimedia.org/wiki/File:Human_EEG_without_alpha-rhythm.png">EEG</a> by Andrii Cherninskyi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:EEG_Recording_Cap.jpg">EEG cap</a> by Chris Hope (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Pyramidal_hippocampal_neuron_40x.jpg">neuron</a> by MethoxyRoxy (<a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>), <a href="https://commons.wikimedia.org/wiki/File:DARPA_SyNAPSE_16_Chip_Board.jpg">neuromorphic chip board</a> by DARPA SyNAPSE (public domain).</div></div></footer>
 
 <dialog id="search" aria-label="Search the site">
   <input id="find" type="text" placeholder="Search pages and papers…" autocomplete="off" aria-label="Search">
@@ -439,7 +458,6 @@
     const page = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : "about";
     $$("[data-page]").forEach(s => s.hidden = s.dataset.page !== page);
     $$("header nav a").forEach(a => a.hash === "#" + page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
-    $("#brand").style.visibility = page === "about" ? "hidden" : "";
     document.title = page === "about" ? "Md Tauhidul Islam" : `${page === "cv" ? "CV" : page} | Md Tauhidul Islam`;
     scrollTo(0, 0);
   }
@@ -448,8 +466,8 @@
 
   $("#theme").addEventListener("click", () => {
     const root = document.documentElement;
-    const next = { pink: "light", light: "dark", dark: "pink" };
-    root.dataset.theme = localStorage.theme = next[root.dataset.theme] || "pink";
+    const next = { gold: "light", light: "pink", pink: "gold" };
+    root.dataset.theme = localStorage.theme = next[root.dataset.theme] || "gold";
   });
 
   // Search (ctrl k)
