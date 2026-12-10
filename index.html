@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=VT323&family=IBM+Plex+Mono:wght@300;400;500&family=Special+Elite&family=Cinzel:wght@500;700&family=Saira+Stencil+One&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<script>document.documentElement.dataset.theme = ["1899", "1999", "2099", "2199", "sherlock", "potter", "jurassic", "messi", "light"].includes(localStorage.theme) ? localStorage.theme : "2099";</script>
+<script>document.documentElement.dataset.theme = ["light", "1899", "1999", "2099", "sherlock", "potter", "jurassic", "messi"].includes(localStorage.theme) ? localStorage.theme : "light";</script>
 <style>
   /* ===== base (every era) ===== */
   :root { --serif: Georgia, serif; --sans: "Space Grotesk", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; --r: 0px; --blur: none; --b: var(--theme); }
@@ -76,7 +76,7 @@
   .news td { margin: 0; }
   @media (max-width: 36rem) { .news tr { grid-template-columns: 1fr; gap: 0; } }
 
-  .pub, .card, .cv, .lab, .msg:not(.you) { position: relative; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
+  .pub, .card, .cv, .msg:not(.you) { position: relative; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
   .pub { display: grid; gap: .35rem; margin-bottom: 1.3rem; padding: 1.4rem 1.6rem; transition: border-color .2s, box-shadow .25s; }
   .pub:hover, .card:hover { border-color: var(--theme); }
   .abbr { justify-self: start; font: 600 .6rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--on); background: var(--grad); padding: .38rem .7rem; }
@@ -115,16 +115,6 @@
   .cv dd { margin: 0; }
   @media (max-width: 36rem) { .cv dl { grid-template-columns: 1fr; gap: .1rem; } .cv dd { margin-bottom: .8rem; } }
 
-  /* signal lab */
-  .lab { padding: 1.1rem 1.3rem 1.2rem; }
-  .lab-bar { display: flex; align-items: center; flex-wrap: wrap; gap: .6rem 1.2rem; margin-bottom: .8rem; }
-  .seg { display: inline-flex; flex-wrap: wrap; gap: .4rem; }
-  .seg button { padding: .3rem .95rem; border: 1px solid var(--line); border-radius: var(--r); background: none; color: var(--muted); font: 500 .64rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; }
-  .seg button:hover { color: var(--theme); border-color: var(--theme); }
-  .seg button[aria-pressed="true"] { background: var(--theme); border-color: var(--theme); color: var(--on); }
-  #lab { display: block; width: 100%; height: 15rem; }
-  .lab-note { margin: .8rem 0 0; min-height: 3.2em; font-size: .9rem; color: var(--text); }
-  .fine { margin: .4rem 0 0; font: 400 .62rem/1.6 var(--mono); letter-spacing: .08em; color: var(--muted); }
 
   .log { display: flex; flex-direction: column; gap: .6rem; max-height: 52vh; overflow-y: auto; margin-bottom: 1rem; }
   .msg { max-width: 85%; padding: .7rem 1.1rem; white-space: pre-line; }
@@ -162,9 +152,9 @@
   [data-theme="2099"] h2 { font-size: .72rem; letter-spacing: .34em; text-shadow: 0 0 12px #3df5ff77; }
   [data-theme="2099"] h2::before { content: "//"; flex: none; height: auto; background: none; opacity: 1; color: var(--b); }
   [data-theme="2099"] h2::after { transform: none; background: linear-gradient(90deg, #3df5ff, transparent); }
-  [data-theme="2099"] .pub, [data-theme="2099"] .card, [data-theme="2099"] .cv, [data-theme="2099"] .lab { box-shadow: inset 0 0 30px #3df5ff0d; will-change: transform; transition: border-color .25s, box-shadow .25s, transform .15s; }
-  [data-theme="2099"] :is(.pub, .card, .cv, .lab)::before { content: ""; position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 2px solid #3df5ff; border-left: 2px solid #3df5ff; pointer-events: none; }
-  [data-theme="2099"] :is(.pub, .card, .cv, .lab)::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; border-right: 2px solid #ff3df0; border-bottom: 2px solid #ff3df0; pointer-events: none; }
+  [data-theme="2099"] .pub, [data-theme="2099"] .card, [data-theme="2099"] .cv { box-shadow: inset 0 0 30px #3df5ff0d; will-change: transform; transition: border-color .25s, box-shadow .25s, transform .15s; }
+  [data-theme="2099"] :is(.pub, .card, .cv)::before { content: ""; position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 2px solid #3df5ff; border-left: 2px solid #3df5ff; pointer-events: none; }
+  [data-theme="2099"] :is(.pub, .card, .cv)::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; border-right: 2px solid #ff3df0; border-bottom: 2px solid #ff3df0; pointer-events: none; }
   [data-theme="2099"] :is(.pub, .card):hover { box-shadow: 0 0 28px #3df5ff33, inset 0 0 30px #3df5ff14; }
   [data-theme="2099"] .profile { filter: drop-shadow(0 0 16px #3df5ff66); }
   [data-theme="2099"] .frame { padding: 2px; background: var(--grad); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
@@ -188,7 +178,7 @@
   [data-theme="1999"] h2::before { content: "[ "; flex: none; height: auto; background: none; opacity: 1; }
   [data-theme="1999"] h2::after { content: " ]"; flex: none; height: auto; background: none; opacity: 1; transform: none; }
   [data-theme="1999"] h3 { font-weight: 500; font-size: 1rem; }
-  [data-theme="1999"] .pub, [data-theme="1999"] .card, [data-theme="1999"] .cv, [data-theme="1999"] .lab { box-shadow: inset 0 0 22px #33ff6612, 0 0 0 1px #33ff6612; }
+  [data-theme="1999"] .pub, [data-theme="1999"] .card, [data-theme="1999"] .cv { box-shadow: inset 0 0 22px #33ff6612, 0 0 0 1px #33ff6612; }
   [data-theme="1999"] .abbr { background: var(--theme); }
   [data-theme="1999"] .cv h2 { font: 400 1.5rem/1 VT323, monospace; letter-spacing: .06em; justify-content: flex-start; }
   [data-theme="1999"] .cv h2::before { display: none; }
@@ -213,7 +203,7 @@
   [data-theme="1899"] h2::before, [data-theme="1899"] h2::after { background: var(--text); opacity: .5; height: 1px; }
   [data-theme="1899"] h2::before { background: linear-gradient(90deg, transparent, var(--text)); }
   [data-theme="1899"] .cv h2 { font-size: 1.4rem; justify-content: flex-start; }
-  [data-theme="1899"] .pub, [data-theme="1899"] .card, [data-theme="1899"] .cv, [data-theme="1899"] .lab, [data-theme="1899"] .msg:not(.you) { border: 3px double #261c12a0; box-shadow: 3px 3px 0 #261c1218; }
+  [data-theme="1899"] .pub, [data-theme="1899"] .card, [data-theme="1899"] .cv, [data-theme="1899"] .msg:not(.you) { border: 3px double #261c12a0; box-shadow: 3px 3px 0 #261c1218; }
   [data-theme="1899"] .abbr { background: var(--text); }
   [data-theme="1899"] .btns a, [data-theme="1899"] .btns button { border-color: var(--text); color: var(--text); }
   [data-theme="1899"] .btns a:hover, [data-theme="1899"] .btns button:hover { background: var(--text); color: var(--on); }
@@ -226,28 +216,6 @@
   [data-theme="1899"] .logos img { filter: grayscale(1) sepia(.5); }
   [data-theme="1899"] .msg.you { background: var(--text); }
   [data-theme="1899"] dialog { box-shadow: 0 24px 60px #261c1260; }
-
-  /* ===== 2199: neural lace, calm and luminous ===== */
-  :root[data-theme="2199"] { color-scheme: dark; --bg: #05040c; --page: radial-gradient(ellipse 60% 50% at 18% 0%, #2a1a5a55, transparent 65%), radial-gradient(ellipse 50% 45% at 92% 100%, #5a2a3a44, transparent 65%), #05040c; --text: #f3f0ff; --muted: #9d98bd; --line: #ffffff24; --soft: #0d0b1a; --panel: #ffffff0b; --theme: #c6b0ff; --b: #ffb59a; --grad: linear-gradient(90deg, #9be7ff, #c6a8ff 50%, #ffb59a); --on: #0a0716; --r: 18px; --blur: blur(16px); --serif: "Space Grotesk", "Segoe UI", sans-serif; }
-  [data-theme="2199"] #glow { display: block; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 30%), #c6b0ff14, transparent 70%); }
-  [data-theme="2199"] body { font-weight: 300; }
-  [data-theme="2199"] .hud, [data-theme="2199"] header nav, [data-theme="2199"] .desc, [data-theme="2199"] .news th, [data-theme="2199"] .tag, [data-theme="2199"] .cv dt, [data-theme="2199"] footer { font-family: var(--sans); font-weight: 400; letter-spacing: .12em; }
-  [data-theme="2199"] .brand { font-weight: 300; letter-spacing: .6em; color: var(--text); }
-  [data-theme="2199"] .rule { background: linear-gradient(90deg, transparent, #c6b0ff88, #ffb59a88, transparent); }
-  [data-theme="2199"] h1 { font-weight: 300; font-size: clamp(1.9rem, 4vw, 2.9rem); letter-spacing: 0; }
-  [data-theme="2199"] .lede { font-size: 1.2rem; font-weight: 300; }
-  [data-theme="2199"] h2 { font: 300 .8rem/1.2 var(--sans); letter-spacing: .4em; }
-  [data-theme="2199"] h2::before { display: none; }
-  [data-theme="2199"] h2::after { transform: none; background: linear-gradient(90deg, #c6b0ff88, transparent); }
-  [data-theme="2199"] h3 { font-weight: 400; }
-  [data-theme="2199"] .pub, [data-theme="2199"] .card, [data-theme="2199"] .cv, [data-theme="2199"] .lab { border-color: #ffffff1c; box-shadow: 0 10px 40px #0006; }
-  [data-theme="2199"] :is(.pub, .card):hover { border-color: #c6b0ff88; box-shadow: 0 10px 50px #c6b0ff22; }
-  [data-theme="2199"] .abbr { border-radius: 999px; padding: .38rem .9rem; }
-  [data-theme="2199"] .btns a, [data-theme="2199"] .btns button, [data-theme="2199"] .seg button { border-radius: 999px; }
-  [data-theme="2199"] .frame { padding: 1px; border-radius: 28px; background: var(--grad); box-shadow: 0 0 50px #c6b0ff44; }
-  [data-theme="2199"] .profile img { border-radius: 27px; filter: saturate(.8) contrast(1.05); }
-  [data-theme="2199"] #form input, [data-theme="2199"] #form button { border-radius: 999px; }
-  [data-theme="2199"] .msg { border-radius: 18px; }
 
   /* ===== plain white ===== */
   :root[data-theme="light"] { color-scheme: light; --bg: #fff; --page: #fff; --text: #14181f; --muted: #5b6472; --line: #14181f26; --soft: #f4f6f9; --panel: #f8f9fb; --theme: #1b4f9c; --grad: linear-gradient(90deg, #14181f, #1b4f9c); --on: #fff; --serif: "Space Grotesk", "Segoe UI", sans-serif; }
@@ -270,7 +238,7 @@
   [data-theme="sherlock"] .gold { background: none; color: var(--theme); -webkit-text-fill-color: var(--theme); }
   [data-theme="sherlock"] .lede { font-style: italic; font-size: 1.2rem; }
   [data-theme="sherlock"] h2 { font: 400 .95rem/1.2 var(--mono); letter-spacing: .22em; color: var(--text); }
-  [data-theme="sherlock"] :is(.pub, .card, .cv, .lab) { border-left: 3px solid var(--theme); }
+  [data-theme="sherlock"] :is(.pub, .card, .cv) { border-left: 3px solid var(--theme); }
   [data-theme="sherlock"] .frame { padding: .6rem .6rem 2.4rem; background: #ebe3d0; transform: rotate(-2deg); box-shadow: 0 10px 30px #000a; }
   [data-theme="sherlock"] .profile img { filter: grayscale(1) contrast(1.1) sepia(.2); }
   [data-theme="sherlock"] .profile address::before { content: "Exhibit A"; display: block; color: var(--theme); }
@@ -283,7 +251,7 @@
   [data-theme="potter"] .brand { font-weight: 600; text-shadow: 0 0 18px #b9d0ff88; }
   [data-theme="potter"] h1 { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
   [data-theme="potter"] h2 { text-shadow: 0 0 14px #b9d0ff66; }
-  [data-theme="potter"] :is(.pub, .card, .cv, .lab) { box-shadow: inset 0 0 26px #b9d0ff10; }
+  [data-theme="potter"] :is(.pub, .card, .cv) { box-shadow: inset 0 0 26px #b9d0ff10; }
   [data-theme="potter"] .frame { padding: 3px; border-radius: 150px 150px 6px 6px; background: var(--grad); box-shadow: 0 0 40px #b9d0ff44; }
   [data-theme="potter"] .profile img { border-radius: 148px 148px 4px 4px; filter: saturate(.85) contrast(1.05); }
 
@@ -294,7 +262,7 @@
   [data-theme="jurassic"] .brand { font-weight: 400; }
   [data-theme="jurassic"] h1 { font-weight: 400; letter-spacing: .08em; text-transform: uppercase; font-size: clamp(1.8rem, 3.8vw, 2.7rem); }
   [data-theme="jurassic"] h2 { font-family: var(--serif); font-weight: 400; font-size: .95rem; letter-spacing: .2em; }
-  [data-theme="jurassic"] :is(.pub, .card, .cv, .lab) { border-left: 4px solid var(--theme); }
+  [data-theme="jurassic"] :is(.pub, .card, .cv) { border-left: 4px solid var(--theme); }
   [data-theme="jurassic"] .frame { padding: 3px; background: var(--theme); box-shadow: 0 0 0 1px #000, 0 0 30px #ff9f1a44; }
   [data-theme="jurassic"] .profile img { filter: saturate(.9) hue-rotate(-12deg) contrast(1.06); }
 
@@ -309,6 +277,26 @@
   [data-theme="messi"] h2 { font-size: 1.05rem; letter-spacing: .24em; }
   [data-theme="messi"] .frame { padding: 5px; background: linear-gradient(135deg, #75aadb, #004d98 25%, #a50044 50%, #f7b5cd 75%, #da291c); box-shadow: 0 0 40px #a5004466; }
   [data-theme="messi"] .abbr, [data-theme="messi"] .msg.you, [data-theme="messi"] #form button { color: #fff; background: linear-gradient(90deg, #004d98, #a50044); }
+
+  /* ===== Messi tribute: photos and honours (shown only in the Messi theme) ===== */
+  .tribute { display: none; }
+  [data-theme="messi"] .tribute { display: block; }
+  .trib { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
+  .trib figure { margin: 0; }
+  .trib img { display: block; width: 100%; height: 16rem; object-fit: cover; object-position: 40% 50%; border: 1px solid var(--line); }
+  .trib figcaption { margin-top: .45rem; font: 400 .72rem/1.5 var(--sans); letter-spacing: .02em; text-transform: none; color: var(--muted); }
+  .trib figcaption a { color: inherit; text-decoration: underline; }
+  .honours { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .8rem; padding: 0; margin: 0; list-style: none; }
+  .honours li { padding: .9rem 1rem; border: 1px solid var(--line); background: var(--panel); }
+  .honours b { display: block; font: 700 2.3rem/1 var(--serif); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .honours span { font: 600 .82rem/1.3 "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  @media (max-width: 40rem) { .trib { grid-template-columns: 1fr; } .trib img { height: 14rem; } }
+
+  /* ===== plain white, now the default ===== */
+  [data-theme="light"] .frame { overflow: hidden; border-radius: 14px; box-shadow: 0 12px 34px #14181f26; }
+  [data-theme="light"] .profile img { border-radius: 14px; }
+  [data-theme="light"] h2 { letter-spacing: .26em; }
+  [data-theme="light"] .pub, [data-theme="light"] .card, [data-theme="light"] .cv { border-radius: 10px; }
 </style>
 </head>
 <body>
@@ -328,7 +316,7 @@
       <button type="button" id="open-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i> ctrl k</button>
       
     </nav>
-    <div class="eras" role="group" aria-label="Theme"><button type="button" data-t="1899">1899</button><button type="button" data-t="1999">1999</button><button type="button" data-t="2099">2099</button><button type="button" data-t="2199">2199</button><i class="sep"></i><button type="button" data-t="sherlock">Sherlock Holmes</button><button type="button" data-t="potter">Harry Potter</button><button type="button" data-t="jurassic">Jurassic Park</button><button type="button" data-t="messi">Messi</button><button type="button" class="plain" data-t="light" aria-label="Plain white page" title="Plain white page"></button></div>
+    <div class="eras" role="group" aria-label="Theme"><button type="button" data-t="light">White</button><button type="button" data-t="1899">1899</button><button type="button" data-t="1999">1999</button><button type="button" data-t="2099">2099</button><i class="sep"></i><button type="button" data-t="sherlock">Sherlock Holmes</button><button type="button" data-t="potter">Harry Potter</button><button type="button" data-t="jurassic">Jurassic Park</button><button type="button" data-t="messi">Messi</button></div>
   </div>
 </header>
 
@@ -349,12 +337,24 @@
     </div>
   </div>
 
-    <h2>signal lab</h2>
-    <div class="lab">
-      <div class="lab-bar"><div class="seg" role="group" aria-label="Brain state"><button type="button" data-state="rest" aria-pressed="true">Rest</button><button type="button" data-state="focus" aria-pressed="false">Focus</button><button type="button" data-state="intent" aria-pressed="false">Movement intent</button></div></div>
-      <canvas id="lab" aria-label="Simulated EEG traces from six scalp channels"></canvas>
-      <p class="lab-note" id="lab-note"></p>
-      <p class="fine">Simulated signals for illustration, not patient data.</p>
+    <div class="tribute">
+      <h2>honours</h2>
+      <div class="trib">
+        <figure><img src="assets/messi-wc2022.webp" alt="Lionel Messi in his No. 10 shirt celebrating with fans at the 2022 World Cup"><figcaption>Messi celebrating at the 2022 World Cup. Photo: Hossein Zohrevand, <a href="https://commons.wikimedia.org/wiki/File:Argentina_vs_mexico_messi_celebra_con_tribuna.jpg">CC BY 4.0</a>.</figcaption></figure>
+        <figure><img src="assets/wc-trophy.webp" alt="The FIFA World Cup trophy" style="object-position:50% 30%"><figcaption>The FIFA World Cup trophy. Photo: Djuradj Vujcic, <a href="https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg">CC BY 2.0</a>.</figcaption></figure>
+        <figure><img src="assets/ballon-dor.webp" alt="A Ballon d'Or trophy" style="object-position:50% 30%"><figcaption>The 2010 Ballon d'Or at the Barcelona museum. Photo: Rafael Curtinaz Severo, <a href="https://commons.wikimedia.org/wiki/File:FIFA_Ballon_d%27Or_2010_%E2%80%93_Barcelona_Museum.jpg">CC BY 2.0</a>.</figcaption></figure>
+      </div>
+      <ul class="honours">
+        <li><b>8</b><span>Ballon d'Or</span></li>
+        <li><b>1</b><span>World Cup, 2022</span></li>
+        <li><b>2</b><span>World Cup Golden Balls</span></li>
+        <li><b>1</b><span>Copa América, 2021</span></li>
+        <li><b>1</b><span>Olympic gold, 2008</span></li>
+        <li><b>4</b><span>Champions League</span></li>
+        <li><b>10</b><span>La Liga titles</span></li>
+        <li><b>7</b><span>Copa del Rey</span></li>
+        <li><b>6</b><span>European Golden Shoes</span></li>
+      </ul>
     </div>
 
     <h2>news</h2>
@@ -650,20 +650,20 @@
     .catch(() => {});
 
   // ===== Four eras, one canvas =====
-  // 1899 ink drawings of neurons grow on the page, 1999 an EEG oscilloscope, 2099 a spiking network, 2199 flowing light.
+  // 1899 ink drawings of neurons grow on the page, 1999 an EEG oscilloscope, 2099 a spiking network.
   const root = document.documentElement, cvs = $("#fx"), ctx = cvs.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ERAS = ["1899", "1999", "2099", "2199", "sherlock", "potter", "jurassic", "messi"];
+  const ERAS = ["1899", "1999", "2099", "sherlock", "potter", "jurassic", "messi"];
   const MOMENTS = ["2004 · Debut for Barcelona", "2009 · First Ballon d'Or", "2012 · 91 goals in a calendar year", "2021 · Copa América with Argentina", "2021 · Joins Paris Saint-Germain", "2022 · World Cup winner in Qatar", "2023 · Joins Inter Miami", "2023 · Eighth Ballon d'Or"];
+  const TICKERS = { messi: MOMENTS, potter: ["A Hogwarts letter arrives for Leo Messi", "“Ready?” “Vamos.”", "Off to the Quidditch pitch", "The Golden Snitch is loose: can you catch it?"] };
   let momentTimer = 0, momentAt = 0;
   const NAMES = { sherlock: "Sherlock Holmes", potter: "Harry Potter", jurassic: "Jurassic Park", messi: "Messi" };
   const notes = {
     "1899": "Cajal draws the neuron by hand",
     "1999": "First brain–computer interfaces let paralysed patients spell",
     "2099": "Imagined: interfaces that read intent in real time",
-    "2199": "Imagined: calm, ambient, thought-scale interfaces",
     sherlock: "Observation, deduction, evidence",
-    potter: "Candlelight and quiet magic",
+    potter: "A Hogwarts letter arrives for Leo Messi",
     jurassic: "Jungle night, systems online",
     messi: "2004 · Debut for Barcelona"
   };
@@ -799,28 +799,6 @@
     return !still;
   }
 
-  // ---- 2199: threads of light ----
-  let parts = [];
-  function stepFlow(t) {
-    ctx.globalCompositeOperation = "source-over"; ctx.fillStyle = "rgba(5,4,12,.07)"; ctx.fillRect(0, 0, W, H);
-    ctx.globalCompositeOperation = "lighter"; ctx.lineWidth = 1.1;
-    for (const p of parts) {
-      let ang = (Math.sin(p.x * .0021 + t * .00012) + Math.cos(p.y * .0027 - t * .0001) + Math.sin((p.x + p.y) * .0013 + t * .00007)) * 1.4;
-      const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy);
-      if (d < 220) { const k = 1 - d / 220; ang = ang * (1 - k) + (Math.atan2(dy, dx) + 1.3) * k; }
-      p.px = p.x; p.py = p.y; p.x += Math.cos(ang) * 1.15; p.y += Math.sin(ang) * 1.15; p.life--;
-      ctx.strokeStyle = `hsla(${(200 + (p.x / W) * 130 + Math.sin(t * .0002) * 40) % 360},85%,68%,.5)`;
-      ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
-      if (p.life <= 0 || p.x < -10 || p.x > W + 10 || p.y < -10 || p.y > H + 10) { p.x = Math.random() * W; p.y = Math.random() * H; p.px = p.x; p.py = p.y; p.life = 150 + Math.random() * 250; }
-    }
-    ctx.globalCompositeOperation = "source-over";
-  }
-  function initFlow() {
-    parts = Array.from({ length: Math.round(Math.min(220, W * H / 9000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, px: 0, py: 0, life: 100 + Math.random() * 300 }));
-    ctx.fillStyle = "#05040c"; ctx.fillRect(0, 0, W, H);
-    for (let i = 0; i < (still ? 260 : 130); i++) stepFlow(i * 40);
-  }
-  function drawFlow(t) { if (!still) stepFlow(t); return !still; }
 
   // ---- Sherlock Holmes: a case board with red string, pinned notes, fog and a magnifying glass ----
   let board = [];
@@ -862,7 +840,7 @@
   function initCandles() {
     stars2 = Array.from({ length: Math.round(Math.min(220, W * H / 7000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .3, p: Math.random() * 6.28, s: .6 + Math.random() * 1.4 }));
     candles = Array.from({ length: Math.round(Math.min(12, Math.max(5, W / 130))) }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .12 + Math.random() * .2, ph: Math.random() * 6.28, h: 24 + Math.random() * 18 }));
-    sparks = [];
+    sparks = []; riders = { on: false, next: 0, t0: 0 }; snitch = { x: undefined, y: 0, vx: 1, vy: .5 };
   }
   function drawCandles(t) {
     ctx.clearRect(0, 0, W, H);
@@ -877,7 +855,86 @@
     }
     if (!still && mx > -900 && t - moved < 90) for (let i = 0; i < 2; i++) sparks.push({ x: mx, y: my, vx: (Math.random() - .5) * 1.6, vy: (Math.random() - .5) * 1.6 + .3, l: 1, h: Math.random() < .5 ? 215 : 275 });
     sparks = sparks.filter(s => { s.x += s.vx; s.y += s.vy; s.l -= .025; if (s.l <= 0) return false; ctx.fillStyle = `hsla(${s.h},90%,85%,${s.l})`; ctx.beginPath(); ctx.arc(s.x, s.y, 1.2 + s.l * 1.8, 0, 7); ctx.fill(); return true; });
+    drawRiders(t); drawSnitch(t);
     return !still;
+  }
+
+  // ---- Harry Potter: Messi and Harry fly to the Quidditch pitch; a Golden Snitch dodges the cursor ----
+  let riders = { on: false, next: 0, t0: 0 }, snitch = { x: undefined, y: 0, vx: 1, vy: .5 };
+  function rider(x, y, s, t, who) {
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
+    ctx.shadowColor = "rgba(185,208,255,.9)"; ctx.shadowBlur = 14;
+    ctx.fillStyle = ctx.strokeStyle = who === "m" ? "rgba(190,210,255,.92)" : "rgba(222,204,255,.92)";
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-34, 6); ctx.lineTo(30, 2); ctx.stroke();                      // broom
+    ctx.lineWidth = 1.3; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(-34, 6); ctx.lineTo(-54, 6 + i * 3); ctx.stroke(); }
+    ctx.beginPath(); ctx.ellipse(-2, -10, 7, 12, .5, 0, 7); ctx.fill();                                           // torso
+    ctx.beginPath(); ctx.arc(8, -26, 6, 0, 7); ctx.fill();                                                         // head
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(4, -14); ctx.lineTo(20, 0); ctx.moveTo(-6, -2); ctx.lineTo(-4, 8); ctx.stroke();
+    const w = Math.sin(t / 160) * 5;
+    ctx.globalAlpha = .8; ctx.beginPath(); ctx.moveTo(-3, -20); ctx.quadraticCurveTo(-26, -14 + w, -48, -4 + w * 2); ctx.lineTo(-24, 3); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+    if (who === "m") { ctx.fillStyle = "#070816"; ctx.font = "700 9px Cinzel, serif"; ctx.fillText("10", -36, -4); }
+    else { ctx.strokeStyle = "#070816"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(7, -27, 2.3, 0, 7); ctx.moveTo(14.6, -27); ctx.arc(12.3, -27, 2.3, 0, 7); ctx.stroke(); }
+    ctx.restore();
+  }
+  function drawRiders(t) {
+    if (still) return;
+    if (!riders.on) { if (!riders.next) riders.next = t + 2500; if (t < riders.next) return; riders.on = true; riders.t0 = t; }
+    const p = (t - riders.t0) / 15000;
+    if (p > 1) { riders.on = false; riders.next = t + 9000; return; }
+    const x = -100 + p * (W + 230), y = H * .22 + Math.sin(p * 9) * H * .05;
+    rider(x, y, 1.5, t, "h"); rider(x - 150, y + 40 + Math.sin(p * 11) * 8, 1.8, t, "m");
+    if (Math.random() < .6) sparks.push({ x: x - 60, y: y + 6, vx: -1 - Math.random(), vy: (Math.random() - .5) * .8, l: 1, h: 215 });
+    if (Math.random() < .6) sparks.push({ x: x - 175, y: y + 38, vx: -1 - Math.random(), vy: (Math.random() - .5) * .8, l: 1, h: 275 });
+  }
+  function drawSnitch(t) {
+    if (snitch.x === undefined) { snitch.x = W * .7; snitch.y = H * .35; }
+    if (!still) {
+      const dx = snitch.x - mx, dy = snitch.y - my, d = Math.hypot(dx, dy) || 1, scared = mx > -900 && d < 150;
+      if (scared) { snitch.vx += dx / d * .7; snitch.vy += dy / d * .7; }
+      snitch.vx += (Math.random() - .5) * .25; snitch.vy += (Math.random() - .5) * .25;
+      const sp = Math.hypot(snitch.vx, snitch.vy), cap = scared ? 7 : 2.2;
+      if (sp > cap) { snitch.vx *= cap / sp; snitch.vy *= cap / sp; }
+      snitch.x += snitch.vx; snitch.y += snitch.vy;
+      if (snitch.x < 20 || snitch.x > W - 20) snitch.vx *= -1;
+      if (snitch.y < 20 || snitch.y > H - 20) snitch.vy *= -1;
+    }
+    const flap = still ? .5 : Math.sin(t / 45), x = snitch.x, y = snitch.y;
+    ctx.save(); ctx.translate(x, y); ctx.shadowColor = "rgba(255,214,120,.9)"; ctx.shadowBlur = 14;
+    ctx.fillStyle = "rgba(255,236,170,.7)";
+    for (const side of [-1, 1]) { ctx.save(); ctx.rotate(side * (.7 + flap * .35)); ctx.beginPath(); ctx.ellipse(side * 11, 0, 11, 3.4, 0, 0, 7); ctx.fill(); ctx.restore(); }
+    ctx.fillStyle = "#f2c94c"; ctx.beginPath(); ctx.arc(0, 0, 5, 0, 7); ctx.fill();
+    ctx.restore();
+  }
+
+  // ---- T. rex: walks the bottom of the Jurassic night; each step ripples the water and shakes the page ----
+  const rexImg = new Image(); rexImg.src = "assets/trex.webp";
+  let rexTint = null, rex = { dir: -1, x: undefined, wait: 0, step: -1, last: 0 };
+  rexImg.onload = () => {
+    rexTint = document.createElement("canvas"); rexTint.width = rexImg.width; rexTint.height = rexImg.height;
+    const c = rexTint.getContext("2d"); c.drawImage(rexImg, 0, 0); c.globalCompositeOperation = "source-in"; c.fillStyle = "#23864a"; c.fillRect(0, 0, rexTint.width, rexTint.height);
+    if (still && theme() === "jurassic") draw(performance.now());
+  };
+  function drawRex(t) {
+    if (!rexTint) return;
+    const w = Math.min(620, W * .48), h = w * rexTint.height / rexTint.width;
+    ctx.save(); ctx.shadowColor = "rgba(110,240,160,.75)"; ctx.shadowBlur = 26;
+    if (still) { ctx.drawImage(rexTint, W * .55, H + 6 - h, w, h); ctx.restore(); return; }
+    const dt = rex.last ? Math.min(50, t - rex.last) : 16; rex.last = t;
+    if (rex.wait > t) { ctx.restore(); return; }
+    if (rex.x === undefined) { rex.dir = -1; rex.x = W + 30; }
+    rex.x += rex.dir * 62 * dt / 1000;
+    if (rex.dir < 0 ? rex.x < -w - 30 : rex.x > W + 30) { rex.dir *= -1; rex.x = rex.dir < 0 ? W + 30 : -w - 30; rex.wait = t + 5000; ctx.restore(); return; }
+    const phase = t / 780, stepNo = Math.floor(phase), bob = Math.abs(Math.sin(phase * Math.PI)) * 7;
+    if (stepNo !== rex.step) {
+      rex.step = stepNo;
+      const fx = rex.dir < 0 ? rex.x + w * .39 : rex.x + w * .61;
+      ripples.push({ x: fx, y: H - 14, r: 0, a: 1 }, { x: fx, y: H - 14, r: -18, a: 1 });
+      $("main").animate([{ transform: "translateY(0)" }, { transform: "translateY(-3px)" }, { transform: "translateY(0)" }], { duration: 240 });
+    }
+    if (rex.dir > 0) { ctx.translate(rex.x + w, H + 6 - h - bob); ctx.scale(-1, 1); ctx.drawImage(rexTint, 0, 0, w, h); }
+    else ctx.drawImage(rexTint, rex.x, H + 6 - h - bob, w, h);
+    ctx.restore();
   }
 
   // ---- Jurassic Park: rain, ripples from heavy footsteps and fireflies ----
@@ -885,7 +942,7 @@
   function initJungle() {
     drops = Array.from({ length: Math.round(Math.min(130, W / 9)) }, () => ({ x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 16, v: 9 + Math.random() * 7 }));
     flies = Array.from({ length: 22 }, () => ({ x: Math.random() * W, y: H * (.35 + Math.random() * .6), vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .3, p: Math.random() * 6.28 }));
-    ripples = []; stomp = 0;
+    ripples = []; stomp = 0; rex = { dir: -1, x: undefined, wait: 0, step: -1, last: 0 };
   }
   function drawJungle(t) {
     ctx.clearRect(0, 0, W, H);
@@ -910,6 +967,7 @@
       g.addColorStop(0, `rgba(255,170,40,${.9 * k})`); g.addColorStop(1, "rgba(255,170,40,0)");
       ctx.fillStyle = g; ctx.fillRect(f.x - 10, f.y - 10, 20, 20);
     }
+    drawRex(t);
     return !still;
   }
 
@@ -930,7 +988,7 @@
     return !still;
   }
 
-  const MODES = { "1899": [initInk, drawInk], "1999": [initScope, drawScope], "2099": [initNet, drawNet], "2199": [initFlow, drawFlow],
+  const MODES = { "1899": [initInk, drawInk], "1999": [initScope, drawScope], "2099": [initNet, drawNet], 
     sherlock: [initBoard, drawBoard], potter: [initCandles, drawCandles], jurassic: [initJungle, drawJungle], messi: [() => {}, drawStripes] };
   function size(animate) {
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
@@ -959,7 +1017,8 @@
     $("#era-kind").textContent = NAMES[th] ? "Theme" : "Era";
     $("#era-note").textContent = notes[th] || "";
     clearInterval(momentTimer);
-    if (th === "messi" && !still) { momentAt = 0; momentTimer = setInterval(() => { momentAt = (momentAt + 1) % MOMENTS.length; $("#era-note").textContent = MOMENTS[momentAt]; }, 3800); }
+    const list = TICKERS[th];
+    if (list && !still) { momentAt = 0; momentTimer = setInterval(() => { momentAt = (momentAt + 1) % list.length; $("#era-note").textContent = list[momentAt]; }, 3800); }
     const boot = $(".boot"), text = boots[th];
     if (boot && text) { boot.textContent = text; boot.style.setProperty("--n", text.length); boot.style.animation = "none"; void boot.offsetWidth; boot.style.animation = ""; }
     tick();
@@ -983,58 +1042,6 @@
     }, { passive: true });
   }
 
-  // ===== Signal lab: a simulated EEG that changes with the brain state =====
-  const lab = $("#lab"), lctx = lab.getContext("2d");
-  const CH = ["Fp1", "C3", "Cz", "C4", "O1", "O2"];
-  const STATES = {   // amplitudes of [delta, theta, alpha/mu, beta] on each channel
-    rest:   [[.25, .2, .45, .2], [.25, .2, .8, .25], [.25, .2, .75, .25], [.25, .2, .8, .25], [.2, .15, 1, .2], [.2, .15, 1, .2]],
-    focus:  [[.3, .55, .35, .55], [.2, .25, .4, .6], [.2, .25, .4, .6], [.2, .25, .4, .6], [.2, .2, .5, .5], [.2, .2, .5, .5]],
-    intent: [[.25, .2, .45, .2], [.25, .2, .2, .55], [.25, .2, .5, .3], [.25, .2, .6, .3], [.2, .15, 1, .2], [.2, .15, 1, .2]]
-  };
-  const LAB_NOTES = {
-    rest: "Relaxed, eyes closed: a strong alpha rhythm (about 10 Hz), largest over the back of the head (O1, O2).",
-    focus: "Concentrating: alpha falls and faster beta activity (about 20 Hz) rises.",
-    intent: "Imagining a right-hand movement: the μ rhythm drops over the left motor cortex (C3). Spotting this change is what a movement-intent decoder learns to do."
-  };
-  const FREQ = [2.2, 6, 10.2, 21], PH = CH.map((_, i) => FREQ.map((_, k) => (i * 1.7 + k * 2.3) % 6.28));
-  let state = "rest", mix = STATES.rest.map(r => r.slice()), labSeen = true, labRaf = 0;
-  function labSize() { const d = Math.min(devicePixelRatio || 1, 2); lab.width = lab.clientWidth * d; lab.height = lab.clientHeight * d; lctx.setTransform(d, 0, 0, d, 0, 0); }
-  function drawLab(t) {
-    const w = lab.clientWidth, h = lab.clientHeight, rowH = h / CH.length, cs = getComputedStyle(root);
-    const line = cs.getPropertyValue("--theme").trim() || "#3df5ff", muted = cs.getPropertyValue("--muted").trim() || "#999", lineSoft = cs.getPropertyValue("--line").trim() || "#8884";
-    lctx.clearRect(0, 0, w, h);
-    const target = STATES[state];
-    mix.forEach((row, i) => row.forEach((v, k) => { row[k] += (target[i][k] - v) * (still ? 1 : .05); }));
-    const now = still ? 12 : t / 1000;
-    lctx.font = "11px JetBrains Mono, Consolas, monospace";
-    CH.forEach((name, i) => {
-      const y0 = rowH * (i + .5), hot = state === "intent" && name === "C3";
-      lctx.strokeStyle = lineSoft; lctx.lineWidth = 1; lctx.beginPath(); lctx.moveTo(34, y0 + rowH / 2); lctx.lineTo(w, y0 + rowH / 2); lctx.stroke();
-      lctx.fillStyle = hot ? line : muted; lctx.fillText(name, 2, y0 + 4);
-      lctx.strokeStyle = line; lctx.lineWidth = hot ? 2 : 1.2; lctx.globalAlpha = hot ? 1 : .8; lctx.beginPath();
-      for (let x = 34; x <= w; x += 2) {
-        const tt = now - (w - x) / 120;
-        let v = 0;
-        for (let k = 0; k < 4; k++) v += mix[i][k] * Math.sin(6.283 * FREQ[k] * tt + PH[i][k]);
-        v += (hash(Math.floor(tt * 120) + i * 17) - .5) * .35;
-        const y = y0 - v * rowH * .3;
-        x === 34 ? lctx.moveTo(x, y) : lctx.lineTo(x, y);
-      }
-      lctx.stroke(); lctx.globalAlpha = 1;
-    });
-  }
-  function labLoop(t) { labRaf = 0; if (document.hidden || !labSeen) return; drawLab(t); if (!still) labRaf = requestAnimationFrame(labLoop); }
-  function labGo() { if (!labRaf) labRaf = requestAnimationFrame(labLoop); }
-  $$("[data-state]").forEach(b => b.addEventListener("click", () => {
-    state = b.dataset.state;
-    $$("[data-state]").forEach(x => x.setAttribute("aria-pressed", x === b));
-    $("#lab-note").textContent = LAB_NOTES[state];
-    labGo();
-  }));
-  $("#lab-note").textContent = LAB_NOTES.rest;
-  new IntersectionObserver(es => { labSeen = es[0].isIntersecting; if (labSeen) { labSize(); labGo(); } }).observe(lab);
-  new ResizeObserver(() => { if (lab.clientWidth) { labSize(); labGo(); } }).observe(lab);
-  document.addEventListener("visibilitychange", labGo);
 
 
   // Search (ctrl k)
