@@ -462,8 +462,18 @@
     document.title = page === "about" ? "Md Tauhidul Islam" : `${page === "cv" ? "CV" : page} | Md Tauhidul Islam`;
     scrollTo(0, 0);
   }
-  addEventListener("hashchange", show);
+  addEventListener("hashchange", () => {
+    show();
+    const page = location.hash.slice(1);
+    if (window.goatcounter && goatcounter.count && pages.includes(page)) goatcounter.count({ path: "/" + page, title: document.title });
+  });
   show();
+
+  // Visit total from GoatCounter, shown in place of the fallback badge once visitor counts are enabled there.
+  fetch("https://iamtauhid-site.goatcounter.com/counter/TOTAL.json")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { $(".counter").textContent = `${d.count} visits`; })
+    .catch(() => {});
 
   $("#theme").addEventListener("click", () => {
     const root = document.documentElement;
@@ -496,5 +506,6 @@
   addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); openSearch(); } });
 })();
 </script>
+<script data-goatcounter="https://iamtauhid-site.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
