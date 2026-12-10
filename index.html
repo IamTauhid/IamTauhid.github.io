@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&family=Orbitron:wght@500;700&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<script>document.documentElement.dataset.theme = ["future", "gold", "light", "pink"].includes(localStorage.theme) ? localStorage.theme : "future";</script>
+<script>document.documentElement.dataset.theme = ["future", "space", "gold", "light", "pink"].includes(localStorage.theme) ? localStorage.theme : "future";</script>
 <style>
   :root { color-scheme: dark; --bg: #050505; --page: radial-gradient(ellipse 80% 45% at 50% -8%, #3b2d12 0, transparent 70%), #050505; --text: #f1ebdf; --muted: #a79d8a; --line: #d4af6a47; --soft: #100e0a; --theme: #d4af6a; --grad: linear-gradient(135deg, #f6e2ac, #d4af6a 45%, #94702a); --on: #000; --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif; --sans: Montserrat, "Segoe UI", Helvetica, Arial, sans-serif; }
   :root[data-theme="light"] { color-scheme: light; --bg: #ffffff; --page: #ffffff; --text: #1a1610; --muted: #685d4c; --line: #8f6b2559; --soft: #f5f3ee; --theme: #86621f; --grad: linear-gradient(135deg, #b88a2e, #86621f 55%, #5c4311); --on: #fff; }
@@ -134,63 +134,70 @@
   /* ---------- 2099 theme ---------- */
   .frame { position: relative; display: block; }
   .hud, .boot, #fx, #glow { display: none; }
-  :root[data-theme="future"] { color-scheme: dark; --bg: #02040a; --page: radial-gradient(ellipse 70% 45% at 15% -10%, #0b2f5a66, transparent 62%), radial-gradient(ellipse 55% 45% at 95% 5%, #4a0a5a55, transparent 60%), #02040a; --text: #dbf4ff; --muted: #84a9bf; --line: #3df5ff40; --soft: #07121f; --theme: #3df5ff; --grad: linear-gradient(90deg, #3df5ff, #8f7bff 55%, #ff3df0); --on: #001018; --serif: Orbitron, "Segoe UI", sans-serif; --sans: "Space Grotesk", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; }
-  :root[data-theme="future"] #fx { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-  :root[data-theme="future"] #glow { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), #3df5ff1c, transparent 70%); }
-  :root[data-theme="future"] body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px); }
+  :root[data-theme="future"] { color-scheme: dark; --a: #3df5ff; --b: #ff3df0; --panel: #07121fb0; --deep: #040c16; --bg: #02040a; --page: radial-gradient(ellipse 70% 45% at 15% -10%, #0b2f5a66, transparent 62%), radial-gradient(ellipse 55% 45% at 95% 5%, #4a0a5a55, transparent 60%), #02040a; --text: #dbf4ff; --muted: #84a9bf; --line: color-mix(in srgb, var(--a) 25%, transparent); --soft: #07121f; --theme: var(--a); --grad: linear-gradient(90deg, var(--a), #8f7bff 55%, var(--b)); --on: #001018; --serif: Orbitron, "Segoe UI", sans-serif; --sans: "Space Grotesk", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; }
+  :root:is([data-theme="future"],[data-theme="space"]) #fx { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  :root:is([data-theme="future"],[data-theme="space"]) #glow { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--a) 11%, transparent), transparent 70%); }
+  :root:is([data-theme="future"],[data-theme="space"]) body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px); }
 
-  :root[data-theme="future"] .hud { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; max-width: 62rem; margin: -.6rem auto 1rem; padding: 0 1.4rem; font: 500 .62rem/1.8 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--theme); }
-  :root[data-theme="future"] .hud i { font-style: normal; color: #ff3df0; }
-  :root[data-theme="future"] .hud .on::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .5rem; border-radius: 50%; background: #35ff9a; box-shadow: 0 0 10px #35ff9a; animation: pulse 1.6s ease-in-out infinite; }
+  :root:is([data-theme="future"],[data-theme="space"]) .hud { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; max-width: 62rem; margin: -.6rem auto 1rem; padding: 0 1.4rem; font: 500 .62rem/1.8 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--theme); }
+  :root:is([data-theme="future"],[data-theme="space"]) .hud i { font-style: normal; color: var(--b); }
+  :root:is([data-theme="future"],[data-theme="space"]) .hud .on::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .5rem; border-radius: 50%; background: #35ff9a; box-shadow: 0 0 10px #35ff9a; animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .25; } }
-  :root[data-theme="future"] header { padding-top: 1.2rem; }
-  :root[data-theme="future"] .brand { font-weight: 700; font-size: .95rem; letter-spacing: .5em; color: var(--theme); text-shadow: 0 0 16px #3df5ff88; }
-  :root[data-theme="future"] .rule { background: linear-gradient(90deg, transparent, #3df5ff, #ff3df0, transparent); box-shadow: 0 0 12px #3df5ff88; }
-  :root[data-theme="future"] header nav { font-family: var(--mono); font-size: .66rem; }
-  :root[data-theme="future"] header nav a[aria-current] { color: var(--theme); border-bottom-color: var(--theme); text-shadow: 0 0 12px #3df5ffaa; }
-  :root[data-theme="future"] header nav button { font-family: var(--mono); }
+  :root:is([data-theme="future"],[data-theme="space"]) header { padding-top: 1.2rem; }
+  :root:is([data-theme="future"],[data-theme="space"]) .brand { font-weight: 700; font-size: .95rem; letter-spacing: .5em; color: var(--theme); text-shadow: 0 0 16px color-mix(in srgb, var(--a) 53%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"]) .rule { background: linear-gradient(90deg, transparent, var(--a), var(--b), transparent); box-shadow: 0 0 12px color-mix(in srgb, var(--a) 53%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"]) header nav { font-family: var(--mono); font-size: .66rem; }
+  :root:is([data-theme="future"],[data-theme="space"]) header nav a[aria-current] { color: var(--theme); border-bottom-color: var(--theme); text-shadow: 0 0 12px color-mix(in srgb, var(--a) 67%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"]) header nav button { font-family: var(--mono); }
 
-  :root[data-theme="future"] h1 { font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: .1em; }
-  :root[data-theme="future"] h1 b { text-shadow: 0 0 22px #3df5ff66; }
-  :root[data-theme="future"] .desc { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
-  :root[data-theme="future"] .boot { display: block; width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; margin: 0 0 1.2rem; font: 500 .72rem/1.6 var(--mono); letter-spacing: .08em; color: #35ff9a; border-right: 2px solid #35ff9a; animation: type 3.6s steps(58) .3s forwards, caret .8s step-end infinite; }
+  :root:is([data-theme="future"],[data-theme="space"]) h1 { font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: .1em; }
+  :root:is([data-theme="future"],[data-theme="space"]) h1 b { text-shadow: 0 0 22px color-mix(in srgb, var(--a) 40%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"]) .desc { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+  :root:is([data-theme="future"],[data-theme="space"]) .boot { display: block; width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; margin: 0 0 1.2rem; font: 500 .72rem/1.6 var(--mono); letter-spacing: .08em; color: #35ff9a; border-right: 2px solid #35ff9a; animation: type 3.6s steps(58) .3s forwards, caret .8s step-end infinite; }
   @keyframes type { to { width: 100%; } }
   @keyframes caret { 50% { border-color: transparent; } }
-  :root[data-theme="future"] h2 { font-family: var(--mono); font-weight: 500; font-size: .72rem; letter-spacing: .34em; color: var(--theme); text-shadow: 0 0 12px #3df5ff77; }
-  :root[data-theme="future"] h2::before { content: "//"; flex: none; height: auto; background: none; opacity: 1; color: #ff3df0; }
-  :root[data-theme="future"] h2::after { transform: none; background: linear-gradient(90deg, #3df5ff, transparent); }
-  :root[data-theme="future"] .cv h2 { font-family: var(--serif); font-size: 1.05rem; letter-spacing: .08em; text-shadow: none; color: var(--text); }
-  :root[data-theme="future"] .cv h2::before { display: none; }
-  :root[data-theme="future"] h3 { font-weight: 600; font-size: 1rem; letter-spacing: .04em; }
-  :root[data-theme="future"] .news th, :root[data-theme="future"] .cv dt, :root[data-theme="future"] .tag, :root[data-theme="future"] .year, :root[data-theme="future"] .note { font-family: var(--mono); }
-  :root[data-theme="future"] .news tr { border-color: #3df5ff30; }
+  :root:is([data-theme="future"],[data-theme="space"]) h2 { font-family: var(--mono); font-weight: 500; font-size: .72rem; letter-spacing: .34em; color: var(--theme); text-shadow: 0 0 12px color-mix(in srgb, var(--a) 47%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"]) h2::before { content: "//"; flex: none; height: auto; background: none; opacity: 1; color: var(--b); }
+  :root:is([data-theme="future"],[data-theme="space"]) h2::after { transform: none; background: linear-gradient(90deg, var(--a), transparent); }
+  :root:is([data-theme="future"],[data-theme="space"]) .cv h2 { font-family: var(--serif); font-size: 1.05rem; letter-spacing: .08em; text-shadow: none; color: var(--text); }
+  :root:is([data-theme="future"],[data-theme="space"]) .cv h2::before { display: none; }
+  :root:is([data-theme="future"],[data-theme="space"]) h3 { font-weight: 600; font-size: 1rem; letter-spacing: .04em; }
+  :root:is([data-theme="future"],[data-theme="space"]) .news th, :root:is([data-theme="future"],[data-theme="space"]) .cv dt, :root:is([data-theme="future"],[data-theme="space"]) .tag, :root:is([data-theme="future"],[data-theme="space"]) .year, :root:is([data-theme="future"],[data-theme="space"]) .note { font-family: var(--mono); }
+  :root:is([data-theme="future"],[data-theme="space"]) .news tr { border-color: color-mix(in srgb, var(--a) 19%, transparent); }
 
-  :root[data-theme="future"] .pub, :root[data-theme="future"] .card, :root[data-theme="future"] .cv, :root[data-theme="future"] .msg:not(.you) { position: relative; background: #07121fb0; border: 1px solid #3df5ff38; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 30px #3df5ff0d; transition: border-color .25s, box-shadow .25s, transform .15s; will-change: transform; }
-  :root[data-theme="future"] .pub::before, :root[data-theme="future"] .card::before, :root[data-theme="future"] .cv::before { content: ""; position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 2px solid #3df5ff; border-left: 2px solid #3df5ff; pointer-events: none; }
-  :root[data-theme="future"] .pub::after, :root[data-theme="future"] .card::after, :root[data-theme="future"] .cv::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; border-right: 2px solid #ff3df0; border-bottom: 2px solid #ff3df0; pointer-events: none; }
-  :root[data-theme="future"] .pub:hover, :root[data-theme="future"] .card:hover { border-color: #3df5ff; box-shadow: 0 0 28px #3df5ff33, inset 0 0 30px #3df5ff14; transform: none; }
-  :root[data-theme="future"] .abbr { font-family: var(--mono); border-radius: 0; }
-  :root[data-theme="future"] .venue { font-family: var(--mono); font-style: normal; font-size: .78rem; letter-spacing: .04em; color: #ff3df0; }
-  :root[data-theme="future"] .btns a, :root[data-theme="future"] .btns button, :root[data-theme="future"] .chip { font-family: var(--mono); }
-  :root[data-theme="future"] .btns a:hover, :root[data-theme="future"] .btns button:hover { box-shadow: 0 0 16px #3df5ff88; }
-  :root[data-theme="future"] .more { background: #040c16; border-left-color: #ff3df0; }
-  :root[data-theme="future"] .social a { box-shadow: 0 0 0 transparent; }
-  :root[data-theme="future"] .social a:hover { box-shadow: 0 0 22px #3df5ff99; }
-  :root[data-theme="future"] .msg.you { background: var(--grad); }
-  :root[data-theme="future"] dialog { box-shadow: 0 0 60px #3df5ff44; }
-  :root[data-theme="future"] footer { font-family: var(--mono); border-top-color: #3df5ff30; }
+  :root:is([data-theme="future"],[data-theme="space"]) .pub, :root:is([data-theme="future"],[data-theme="space"]) .card, :root:is([data-theme="future"],[data-theme="space"]) .cv, :root:is([data-theme="future"],[data-theme="space"]) .msg:not(.you) { position: relative; background: var(--panel); border: 1px solid color-mix(in srgb, var(--a) 22%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 30px color-mix(in srgb, var(--a) 5%, transparent); transition: border-color .25s, box-shadow .25s, transform .15s; will-change: transform; }
+  :root:is([data-theme="future"],[data-theme="space"]) .pub::before, :root:is([data-theme="future"],[data-theme="space"]) .card::before, :root:is([data-theme="future"],[data-theme="space"]) .cv::before { content: ""; position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 2px solid var(--a); border-left: 2px solid var(--a); pointer-events: none; }
+  :root:is([data-theme="future"],[data-theme="space"]) .pub::after, :root:is([data-theme="future"],[data-theme="space"]) .card::after, :root:is([data-theme="future"],[data-theme="space"]) .cv::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; border-right: 2px solid var(--b); border-bottom: 2px solid var(--b); pointer-events: none; }
+  :root:is([data-theme="future"],[data-theme="space"]) .pub:hover, :root:is([data-theme="future"],[data-theme="space"]) .card:hover { border-color: var(--a); box-shadow: 0 0 28px color-mix(in srgb, var(--a) 20%, transparent), inset 0 0 30px color-mix(in srgb, var(--a) 8%, transparent); transform: none; }
+  :root:is([data-theme="future"],[data-theme="space"]) .abbr { font-family: var(--mono); border-radius: 0; }
+  :root:is([data-theme="future"],[data-theme="space"]) .venue { font-family: var(--mono); font-style: normal; font-size: .78rem; letter-spacing: .04em; color: var(--b); }
+  :root:is([data-theme="future"],[data-theme="space"]) .btns a, :root:is([data-theme="future"],[data-theme="space"]) .btns button, :root:is([data-theme="future"],[data-theme="space"]) .chip { font-family: var(--mono); }
+  :root:is([data-theme="future"],[data-theme="space"]) .btns a:hover, :root:is([data-theme="future"],[data-theme="space"]) .btns button:hover { box-shadow: 0 0 16px color-mix(in srgb, var(--a) 53%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"]) .more { background: var(--deep); border-left-color: var(--b); }
+  :root:is([data-theme="future"],[data-theme="space"]) .social a { box-shadow: 0 0 0 transparent; }
+  :root:is([data-theme="future"],[data-theme="space"]) .social a:hover { box-shadow: 0 0 22px color-mix(in srgb, var(--a) 60%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"]) .msg.you { background: var(--grad); }
+  :root:is([data-theme="future"],[data-theme="space"]) dialog { box-shadow: 0 0 60px color-mix(in srgb, var(--a) 27%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"]) footer { font-family: var(--mono); border-top-color: color-mix(in srgb, var(--a) 19%, transparent); }
 
-  :root[data-theme="future"] .profile { filter: drop-shadow(0 0 16px #3df5ff66); }
-  :root[data-theme="future"] .frame { padding: 2px; background: var(--grad); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
-  :root[data-theme="future"] .profile img { outline: none; clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px)); filter: saturate(.85) contrast(1.05); }
-  :root[data-theme="future"] .frame::after { content: ""; position: absolute; left: 2px; right: 2px; top: 2px; height: 3px; background: #3df5ff; box-shadow: 0 0 18px 4px #3df5ffaa; opacity: .75; animation: scan 4.5s linear infinite; }
+  :root:is([data-theme="future"],[data-theme="space"]) .profile { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--a) 40%, transparent)); }
+  :root:is([data-theme="future"],[data-theme="space"]) .frame { padding: 2px; background: var(--grad); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+  :root:is([data-theme="future"],[data-theme="space"]) .profile img { outline: none; clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px)); filter: saturate(.85) contrast(1.05); }
+  :root:is([data-theme="future"],[data-theme="space"]) .frame::after { content: ""; position: absolute; left: 2px; right: 2px; top: 2px; height: 3px; background: var(--a); box-shadow: 0 0 18px 4px color-mix(in srgb, var(--a) 67%, transparent); opacity: .75; animation: scan 4.5s linear infinite; }
   @keyframes scan { from { top: 2px; } to { top: calc(100% - 5px); } }
-  :root[data-theme="future"] .profile address { font-family: var(--mono); color: var(--theme); }
-  @media (prefers-reduced-motion: reduce) { :root[data-theme="future"] .frame::after, :root[data-theme="future"] .boot, :root[data-theme="future"] .hud .on::before { animation: none; } :root[data-theme="future"] .boot { width: 100%; border: 0; } }
+  :root:is([data-theme="future"],[data-theme="space"]) .profile address { font-family: var(--mono); color: var(--theme); }
+  @media (prefers-reduced-motion: reduce) { :root:is([data-theme="future"],[data-theme="space"]) .frame::after, :root:is([data-theme="future"],[data-theme="space"]) .boot, :root:is([data-theme="future"],[data-theme="space"]) .hud .on::before { animation: none; } :root:is([data-theme="future"],[data-theme="space"]) .boot { width: 100%; border: 0; } }
+
+  /* ---------- space theme ---------- */
+  :root[data-theme="space"] { color-scheme: dark; --a: #ffc46b; --b: #9b8cff; --panel: #0b0c24b0; --deep: #06061a; --bg: #03030c; --page: radial-gradient(ellipse 60% 45% at 12% 8%, #3a1c7a66, transparent 65%), radial-gradient(ellipse 50% 40% at 72% 4%, #1a3a8a44, transparent 65%), radial-gradient(ellipse 55% 50% at 92% 88%, #7a2a5a44, transparent 65%), #03030c; --text: #eceaff; --muted: #9a9cc4; --line: color-mix(in srgb, #ffc46b 26%, transparent); --soft: #0a0b1f; --theme: #ffc46b; --grad: linear-gradient(90deg, #ffd98a, #ff8f6b 50%, #9b8cff); --on: #0b0714; --serif: Orbitron, "Segoe UI", sans-serif; --sans: "Space Grotesk", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; }
+  :root[data-theme="space"] body::after { display: none; }
+  #planet { display: none; }
+  :root[data-theme="space"] #planet { display: block; position: fixed; z-index: -1; right: -17vmin; bottom: -22vmin; width: 44vmin; height: 44vmin; opacity: .85; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 30% 28%, #ffe6b8 0, #ff9a5c 26%, #b3406f 56%, #2a1048 82%, #0a0620 100%); box-shadow: inset -5vmin -4vmin 9vmin #000d, 0 0 9vmin #ff8f6b30; }
+  :root[data-theme="space"] #planet::before { content: ""; position: absolute; left: -34%; right: -34%; top: 40%; height: 18%; border-radius: 50%; border: .5vmin solid #ffd98a55; transform: rotate(-18deg); box-shadow: 0 0 2.5vmin #ffd98a30; }
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div><div id="planet" aria-hidden="true"></div>
 <header>
   <div class="hud" aria-hidden="true"><span class="on">System online</span><span>Node <i>//</i> Dhaka <i>//</i> <b id="clock">--:--:--</b></span><span>Year <i>2099</i></span></div>
   <div class="wrap">
@@ -204,7 +211,7 @@
       <a href="#cv">CV</a>
       <a href="#ask">ask</a>
       <button type="button" id="open-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i> ctrl k</button>
-      <span class="themes" role="group" aria-label="Colour theme"><button type="button" data-t="future" title="2099">2099</button><button type="button" data-t="gold" title="Black and gold">Black</button><button type="button" data-t="light" title="White">White</button><button type="button" data-t="pink" title="Pink">Pink</button></span>
+      <span class="themes" role="group" aria-label="Colour theme"><button type="button" data-t="future" title="2099">2099</button><button type="button" data-t="space" title="Space">Space</button><button type="button" data-t="gold" title="Black and gold">Black</button><button type="button" data-t="light" title="White">White</button><button type="button" data-t="pink" title="Pink">Pink</button></span>
     </nav>
   </div>
 </header>
@@ -529,7 +536,9 @@
     const root = document.documentElement, cvs = $("#fx"), ctx = cvs.getContext("2d");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = 0, H = 0, nodes = [], pulses = [], mx = -999, my = -999, raf = 0;
-    const active = () => root.dataset.theme === "future" && !document.hidden;
+    const modes = ["future", "space"];
+    const active = () => modes.includes(root.dataset.theme) && !document.hidden;
+    let cur = "", stars = [], meteors = [];
     function size() {
       const dpr = Math.min(devicePixelRatio || 1, 1.5);
       W = innerWidth; H = innerHeight;
@@ -537,8 +546,11 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       const n = Math.round(Math.min(85, W * H / 17000));
       nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, f: 0 }));
+      const tints = ["255,255,255", "190,210,255", "255,226,190"];
+      stars = Array.from({ length: Math.round(Math.min(340, W * H / 4800)) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .2 + Math.random() * .8, p: Math.random() * 6.28, s: .6 + Math.random() * 1.6, c: tints[Math.floor(Math.random() * 3)] }));
+      meteors = [];
     }
-    function draw() {
+    function drawNet() {
       ctx.clearRect(0, 0, W, H);
       for (const a of nodes) {
         if (!still) { a.x += a.vx; a.y += a.vy; }
@@ -575,8 +587,36 @@
         ctx.beginPath(); ctx.arc(a.x, a.y, 1.6 + a.f * 3, 0, 7); ctx.fill();
       }
     }
-    function loop() { raf = 0; if (!active()) return; draw(); if (!still) raf = requestAnimationFrame(loop); }
-    function sync() { if (active() && !raf) { size(); raf = requestAnimationFrame(loop); } }
+    function drawSpace(t) {
+      ctx.clearRect(0, 0, W, H);
+      const ox = mx > -900 ? (mx - W / 2) * .018 : 0, oy = my > -900 ? (my - H / 2) * .018 : 0;
+      for (const a of stars) {
+        if (!still) { a.x += a.z * .06; if (a.x > W + 4) a.x = -4; }
+        const x = a.x - ox * a.z * 2, y = a.y - oy * a.z * 2;
+        const tw = still ? .8 : .55 + .45 * Math.sin(t / 700 * a.s + a.p);
+        ctx.fillStyle = `rgba(${a.c},${(tw * (.35 + a.z * .65)).toFixed(3)})`;
+        ctx.beginPath(); ctx.arc(x, y, a.z * 1.5, 0, 7); ctx.fill();
+      }
+      if (!still && meteors.length < 2 && Math.random() < .006) {
+        meteors.push({ x: W * (.25 + Math.random() * .7), y: Math.random() * H * .4, vx: -(7 + Math.random() * 5), vy: 3 + Math.random() * 3, l: 1 });
+      }
+      meteors = meteors.filter(m => {
+        m.x += m.vx; m.y += m.vy; m.l -= .018;
+        if (m.l <= 0) return false;
+        const g = ctx.createLinearGradient(m.x, m.y, m.x - m.vx * 9, m.y - m.vy * 9);
+        g.addColorStop(0, `rgba(255,255,255,${m.l})`); g.addColorStop(1, "rgba(255,200,120,0)");
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(m.x - m.vx * 9, m.y - m.vy * 9); ctx.stroke();
+        return true;
+      });
+    }
+    function draw(t) { if (root.dataset.theme === "space") drawSpace(t); else drawNet(); }
+    function loop(t) { raf = 0; if (!active()) return; draw(t); if (!still) raf = requestAnimationFrame(loop); }
+    function sync() {
+      if (!active()) { cur = ""; return; }
+      if (cur !== root.dataset.theme) { cur = root.dataset.theme; size(); }
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
     addEventListener("resize", () => { if (active()) size(); });
     addEventListener("pointermove", e => {
       mx = e.clientX; my = e.clientY;
@@ -596,7 +636,7 @@
     // gentle 3D tilt on cards and papers (mouse only)
     if (matchMedia("(pointer: fine)").matches && !still) {
       document.addEventListener("pointermove", e => {
-        if (root.dataset.theme !== "future") return;
+        if (!modes.includes(root.dataset.theme)) return;
         const el = e.target.closest && e.target.closest(".card, .pub");
         $$(".card, .pub").forEach(c => { if (c !== el) c.style.transform = ""; });
         if (!el) return;
