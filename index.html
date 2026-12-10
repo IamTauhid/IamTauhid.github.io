@@ -298,17 +298,17 @@
   [data-theme="jurassic"] .frame { padding: 3px; background: var(--theme); box-shadow: 0 0 0 1px #000, 0 0 30px #ff9f1a44; }
   [data-theme="jurassic"] .profile img { filter: saturate(.9) hue-rotate(-12deg) contrast(1.06); }
 
-  /* ===== Messi: sky blue and white ===== */
-  :root[data-theme="messi"] { color-scheme: light; --bg: #fff; --page: linear-gradient(#fff, #f2f8fd); --text: #0b1d3a; --muted: #4a5d7c; --line: #0b1d3a26; --soft: #eaf3fb; --panel: #ffffffd6; --theme: #1f6fb2; --b: #75aadb; --grad: linear-gradient(90deg, #75aadb, #1f6fb2); --on: #fff; --serif: "Barlow Condensed", "Arial Narrow", sans-serif; --sans: Barlow, "Segoe UI", sans-serif; --mono: "Barlow Condensed", "Arial Narrow", sans-serif; }
+  /* ===== Messi: every kit he has worn, blended ===== */
+  :root[data-theme="messi"] { color-scheme: dark; --bg: #0a0a12; --page: radial-gradient(ellipse 80% 55% at 50% 0%, #1b1b30 0, transparent 70%), #0a0a12; --text: #f4f4fa; --muted: #a9abc2; --line: #ffffff2a; --soft: #14141f; --panel: #0e0e18d6; --theme: #f7b5cd; --b: #75aadb; --grad: linear-gradient(90deg, #75aadb, #d6275f 50%, #f7b5cd); --on: #0a0a12; --serif: "Barlow Condensed", "Arial Narrow", sans-serif; --sans: Barlow, "Segoe UI", sans-serif; --mono: "Barlow Condensed", "Arial Narrow", sans-serif; }
   [data-theme="messi"] body { font-weight: 400; }
-  [data-theme="messi"] header { background: linear-gradient(#75aadb40, transparent); }
+  [data-theme="messi"] #fx { opacity: .6; }
   [data-theme="messi"] .hud, [data-theme="messi"] header nav, [data-theme="messi"] .desc, [data-theme="messi"] .news th, [data-theme="messi"] .tag, [data-theme="messi"] .abbr, [data-theme="messi"] .venue, [data-theme="messi"] .btns a, [data-theme="messi"] .btns button, [data-theme="messi"] .cv dt, [data-theme="messi"] .note, [data-theme="messi"] footer, [data-theme="messi"] .fine, [data-theme="messi"] .seg button, [data-theme="messi"] .chip, [data-theme="messi"] .eras button, [data-theme="messi"] .profile address { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: .85rem; letter-spacing: .12em; }
-  [data-theme="messi"] .rule { height: 8px; background: linear-gradient(#75aadb 0 33%, #fff 33% 66%, #75aadb 66%); opacity: 1; box-shadow: 0 0 0 1px #75aadb; }
-  [data-theme="messi"] .brand { font-weight: 700; letter-spacing: .4em; }
+  [data-theme="messi"] .rule { height: 6px; background: linear-gradient(90deg, #75aadb 0 20%, #004d98 20% 40%, #a50044 40% 60%, #f7b5cd 60% 80%, #da291c 80%); opacity: 1; }
+  [data-theme="messi"] .brand { font-weight: 700; letter-spacing: .4em; color: var(--text); }
   [data-theme="messi"] h1 { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: clamp(2.1rem, 4.6vw, 3.3rem); }
   [data-theme="messi"] h2 { font-size: 1.05rem; letter-spacing: .24em; }
-  [data-theme="messi"] .frame { padding: 6px; background: repeating-linear-gradient(90deg, #75aadb 0 16px, #fff 16px 32px); box-shadow: 0 8px 24px #1f6fb233; }
-  [data-theme="messi"] footer { background: #75aadb26; }
+  [data-theme="messi"] .frame { padding: 5px; background: linear-gradient(135deg, #75aadb, #004d98 25%, #a50044 50%, #f7b5cd 75%, #da291c); box-shadow: 0 0 40px #a5004466; }
+  [data-theme="messi"] .abbr, [data-theme="messi"] .msg.you, [data-theme="messi"] #form button { color: #fff; background: linear-gradient(90deg, #004d98, #a50044); }
 </style>
 </head>
 <body>
@@ -654,6 +654,8 @@
   const root = document.documentElement, cvs = $("#fx"), ctx = cvs.getContext("2d");
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const ERAS = ["1899", "1999", "2099", "2199", "sherlock", "potter", "jurassic", "messi"];
+  const MOMENTS = ["2004 · Debut for Barcelona", "2009 · First Ballon d'Or", "2012 · 91 goals in a calendar year", "2021 · Copa América with Argentina", "2021 · Joins Paris Saint-Germain", "2022 · World Cup winner in Qatar", "2023 · Joins Inter Miami", "2023 · Eighth Ballon d'Or"];
+  let momentTimer = 0, momentAt = 0;
   const NAMES = { sherlock: "Sherlock Holmes", potter: "Harry Potter", jurassic: "Jurassic Park", messi: "Messi" };
   const notes = {
     "1899": "Cajal draws the neuron by hand",
@@ -663,7 +665,7 @@
     sherlock: "Observation, deduction, evidence",
     potter: "Candlelight and quiet magic",
     jurassic: "Jungle night, systems online",
-    messi: "La Albiceleste, sky blue and white"
+    messi: "2004 · Debut for Barcelona"
   };
   const boots = { "1999": "C:\\> load profile.exe ... EEG, SNN, QML ... ok", "2099": '> profile.load("tauhidul") ... EEG · SNN · QML ... ok' };
   let W = 0, H = 0, raf = 0, mx = -999, my = -999, cur = "";
@@ -911,16 +913,18 @@
     return !still;
   }
 
-  // ---- Messi: Argentina's sky-blue and white stripes, waving like a flag ----
+  // ---- Messi: every kit he has worn (Argentina, Barcelona, Inter Miami, Paris) blending as waving stripes ----
+  const KITS = [[117, 170, 219], [255, 255, 255], [0, 77, 152], [165, 0, 68], [247, 181, 205], [48, 48, 62], [0, 65, 112], [218, 41, 28]];
   function drawStripes(t) {
     ctx.clearRect(0, 0, W, H);
-    const sw = Math.max(70, W / 14), amp = 16;
-    ctx.fillStyle = "rgba(117,170,219,.30)";
-    for (let i = -1; i * sw * 2 < W + sw * 2; i++) {
-      const x0 = i * sw * 2 + sw;
+    const sw = Math.max(60, W / 16), amp = 16, n = KITS.length, step = still ? 0 : t / 2600, s0 = Math.floor(step), k = step - s0, e = k * k * (3 - 2 * k);
+    for (let i = -1; i * sw < W + sw; i++) {
+      const a = KITS[((i + s0) % n + n) % n], b = KITS[((i + s0 + 1) % n + n) % n];
+      ctx.fillStyle = `rgba(${Math.round(a[0] + (b[0] - a[0]) * e)},${Math.round(a[1] + (b[1] - a[1]) * e)},${Math.round(a[2] + (b[2] - a[2]) * e)},.34)`;
+      const x0 = i * sw;
       ctx.beginPath();
       for (let y = 0; y <= H; y += 14) { const dx = Math.sin(y * .006 + t * .0012 + i * .3) * amp; y ? ctx.lineTo(x0 + dx, y) : ctx.moveTo(x0 + dx, y); }
-      for (let y = H; y >= 0; y -= 14) ctx.lineTo(x0 + sw + Math.sin(y * .006 + t * .0012 + i * .3 + .6) * amp, y);
+      for (let y = H; y >= 0; y -= 14) ctx.lineTo(x0 + sw + 1 + Math.sin(y * .006 + t * .0012 + (i + 1) * .3) * amp, y);
       ctx.closePath(); ctx.fill();
     }
     return !still;
@@ -954,6 +958,8 @@
     $("#era").textContent = NAMES[th] || th;
     $("#era-kind").textContent = NAMES[th] ? "Theme" : "Era";
     $("#era-note").textContent = notes[th] || "";
+    clearInterval(momentTimer);
+    if (th === "messi" && !still) { momentAt = 0; momentTimer = setInterval(() => { momentAt = (momentAt + 1) % MOMENTS.length; $("#era-note").textContent = MOMENTS[momentAt]; }, 3800); }
     const boot = $(".boot"), text = boots[th];
     if (boot && text) { boot.textContent = text; boot.style.setProperty("--n", text.length); boot.style.animation = "none"; void boot.offsetWidth; boot.style.animation = ""; }
     tick();
