@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&family=Orbitron:wght@500;700&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<script>document.documentElement.dataset.theme = ["future", "space", "gold", "light", "pink"].includes(localStorage.theme) ? localStorage.theme : "future";</script>
+<script>document.documentElement.dataset.theme = ["future", "alien", "space", "gold", "light", "pink"].includes(localStorage.theme) ? localStorage.theme : "future";</script>
 <style>
   :root { color-scheme: dark; --bg: #050505; --page: radial-gradient(ellipse 80% 45% at 50% -8%, #3b2d12 0, transparent 70%), #050505; --text: #f1ebdf; --muted: #a79d8a; --line: #d4af6a47; --soft: #100e0a; --theme: #d4af6a; --grad: linear-gradient(135deg, #f6e2ac, #d4af6a 45%, #94702a); --on: #000; --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif; --sans: Montserrat, "Segoe UI", Helvetica, Arial, sans-serif; }
   :root[data-theme="light"] { color-scheme: light; --bg: #ffffff; --page: #ffffff; --text: #1a1610; --muted: #685d4c; --line: #8f6b2559; --soft: #f5f3ee; --theme: #86621f; --grad: linear-gradient(135deg, #b88a2e, #86621f 55%, #5c4311); --on: #fff; }
@@ -135,58 +135,58 @@
   .frame { position: relative; display: block; }
   .hud, .boot, #fx, #glow { display: none; }
   :root[data-theme="future"] { color-scheme: dark; --a: #3df5ff; --b: #ff3df0; --panel: #07121fb0; --deep: #040c16; --bg: #02040a; --page: radial-gradient(ellipse 70% 45% at 15% -10%, #0b2f5a66, transparent 62%), radial-gradient(ellipse 55% 45% at 95% 5%, #4a0a5a55, transparent 60%), #02040a; --text: #dbf4ff; --muted: #84a9bf; --line: color-mix(in srgb, var(--a) 25%, transparent); --soft: #07121f; --theme: var(--a); --grad: linear-gradient(90deg, var(--a), #8f7bff 55%, var(--b)); --on: #001018; --serif: Orbitron, "Segoe UI", sans-serif; --sans: "Space Grotesk", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; }
-  :root:is([data-theme="future"],[data-theme="space"]) #fx { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-  :root:is([data-theme="future"],[data-theme="space"]) #glow { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--a) 11%, transparent), transparent 70%); }
-  :root:is([data-theme="future"],[data-theme="space"]) body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) #fx { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) #glow { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), color-mix(in srgb, var(--a) 11%, transparent), transparent 70%); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px); }
 
-  :root:is([data-theme="future"],[data-theme="space"]) .hud { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; max-width: 62rem; margin: -.6rem auto 1rem; padding: 0 1.4rem; font: 500 .62rem/1.8 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--theme); }
-  :root:is([data-theme="future"],[data-theme="space"]) .hud i { font-style: normal; color: var(--b); }
-  :root:is([data-theme="future"],[data-theme="space"]) .hud .on::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .5rem; border-radius: 50%; background: #35ff9a; box-shadow: 0 0 10px #35ff9a; animation: pulse 1.6s ease-in-out infinite; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .hud { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; max-width: 62rem; margin: -.6rem auto 1rem; padding: 0 1.4rem; font: 500 .62rem/1.8 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--theme); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .hud i { font-style: normal; color: var(--b); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .hud .on::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .5rem; border-radius: 50%; background: #35ff9a; box-shadow: 0 0 10px #35ff9a; animation: pulse 1.6s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .25; } }
-  :root:is([data-theme="future"],[data-theme="space"]) header { padding-top: 1.2rem; }
-  :root:is([data-theme="future"],[data-theme="space"]) .brand { font-weight: 700; font-size: .95rem; letter-spacing: .5em; color: var(--theme); text-shadow: 0 0 16px color-mix(in srgb, var(--a) 53%, transparent); }
-  :root:is([data-theme="future"],[data-theme="space"]) .rule { background: linear-gradient(90deg, transparent, var(--a), var(--b), transparent); box-shadow: 0 0 12px color-mix(in srgb, var(--a) 53%, transparent); }
-  :root:is([data-theme="future"],[data-theme="space"]) header nav { font-family: var(--mono); font-size: .66rem; }
-  :root:is([data-theme="future"],[data-theme="space"]) header nav a[aria-current] { color: var(--theme); border-bottom-color: var(--theme); text-shadow: 0 0 12px color-mix(in srgb, var(--a) 67%, transparent); }
-  :root:is([data-theme="future"],[data-theme="space"]) header nav button { font-family: var(--mono); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) header { padding-top: 1.2rem; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .brand { font-weight: 700; font-size: .95rem; letter-spacing: .5em; color: var(--theme); text-shadow: 0 0 16px color-mix(in srgb, var(--a) 53%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .rule { background: linear-gradient(90deg, transparent, var(--a), var(--b), transparent); box-shadow: 0 0 12px color-mix(in srgb, var(--a) 53%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) header nav { font-family: var(--mono); font-size: .66rem; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) header nav a[aria-current] { color: var(--theme); border-bottom-color: var(--theme); text-shadow: 0 0 12px color-mix(in srgb, var(--a) 67%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) header nav button { font-family: var(--mono); }
 
-  :root:is([data-theme="future"],[data-theme="space"]) h1 { font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: .1em; }
-  :root:is([data-theme="future"],[data-theme="space"]) h1 b { text-shadow: 0 0 22px color-mix(in srgb, var(--a) 40%, transparent); }
-  :root:is([data-theme="future"],[data-theme="space"]) .desc { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
-  :root:is([data-theme="future"],[data-theme="space"]) .boot { display: block; width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; margin: 0 0 1.2rem; font: 500 .72rem/1.6 var(--mono); letter-spacing: .08em; color: #35ff9a; border-right: 2px solid #35ff9a; animation: type 3.6s steps(58) .3s forwards, caret .8s step-end infinite; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) h1 { font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: .1em; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) h1 b { text-shadow: 0 0 22px color-mix(in srgb, var(--a) 40%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .desc { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .boot { display: block; width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; margin: 0 0 1.2rem; font: 500 .72rem/1.6 var(--mono); letter-spacing: .08em; color: #35ff9a; border-right: 2px solid #35ff9a; animation: type 3.6s steps(var(--n, 58)) .3s forwards, caret .8s step-end infinite; }
   @keyframes type { to { width: 100%; } }
   @keyframes caret { 50% { border-color: transparent; } }
-  :root:is([data-theme="future"],[data-theme="space"]) h2 { font-family: var(--mono); font-weight: 500; font-size: .72rem; letter-spacing: .34em; color: var(--theme); text-shadow: 0 0 12px color-mix(in srgb, var(--a) 47%, transparent); }
-  :root:is([data-theme="future"],[data-theme="space"]) h2::before { content: "//"; flex: none; height: auto; background: none; opacity: 1; color: var(--b); }
-  :root:is([data-theme="future"],[data-theme="space"]) h2::after { transform: none; background: linear-gradient(90deg, var(--a), transparent); }
-  :root:is([data-theme="future"],[data-theme="space"]) .cv h2 { font-family: var(--serif); font-size: 1.05rem; letter-spacing: .08em; text-shadow: none; color: var(--text); }
-  :root:is([data-theme="future"],[data-theme="space"]) .cv h2::before { display: none; }
-  :root:is([data-theme="future"],[data-theme="space"]) h3 { font-weight: 600; font-size: 1rem; letter-spacing: .04em; }
-  :root:is([data-theme="future"],[data-theme="space"]) .news th, :root:is([data-theme="future"],[data-theme="space"]) .cv dt, :root:is([data-theme="future"],[data-theme="space"]) .tag, :root:is([data-theme="future"],[data-theme="space"]) .year, :root:is([data-theme="future"],[data-theme="space"]) .note { font-family: var(--mono); }
-  :root:is([data-theme="future"],[data-theme="space"]) .news tr { border-color: color-mix(in srgb, var(--a) 19%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) h2 { font-family: var(--mono); font-weight: 500; font-size: .72rem; letter-spacing: .34em; color: var(--theme); text-shadow: 0 0 12px color-mix(in srgb, var(--a) 47%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) h2::before { content: "//"; flex: none; height: auto; background: none; opacity: 1; color: var(--b); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) h2::after { transform: none; background: linear-gradient(90deg, var(--a), transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .cv h2 { font-family: var(--serif); font-size: 1.05rem; letter-spacing: .08em; text-shadow: none; color: var(--text); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .cv h2::before { display: none; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) h3 { font-weight: 600; font-size: 1rem; letter-spacing: .04em; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .news th, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .cv dt, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .tag, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .year, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .note { font-family: var(--mono); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .news tr { border-color: color-mix(in srgb, var(--a) 19%, transparent); }
 
-  :root:is([data-theme="future"],[data-theme="space"]) .pub, :root:is([data-theme="future"],[data-theme="space"]) .card, :root:is([data-theme="future"],[data-theme="space"]) .cv, :root:is([data-theme="future"],[data-theme="space"]) .msg:not(.you) { position: relative; background: var(--panel); border: 1px solid color-mix(in srgb, var(--a) 22%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 30px color-mix(in srgb, var(--a) 5%, transparent); transition: border-color .25s, box-shadow .25s, transform .15s; will-change: transform; }
-  :root:is([data-theme="future"],[data-theme="space"]) .pub::before, :root:is([data-theme="future"],[data-theme="space"]) .card::before, :root:is([data-theme="future"],[data-theme="space"]) .cv::before { content: ""; position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 2px solid var(--a); border-left: 2px solid var(--a); pointer-events: none; }
-  :root:is([data-theme="future"],[data-theme="space"]) .pub::after, :root:is([data-theme="future"],[data-theme="space"]) .card::after, :root:is([data-theme="future"],[data-theme="space"]) .cv::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; border-right: 2px solid var(--b); border-bottom: 2px solid var(--b); pointer-events: none; }
-  :root:is([data-theme="future"],[data-theme="space"]) .pub:hover, :root:is([data-theme="future"],[data-theme="space"]) .card:hover { border-color: var(--a); box-shadow: 0 0 28px color-mix(in srgb, var(--a) 20%, transparent), inset 0 0 30px color-mix(in srgb, var(--a) 8%, transparent); transform: none; }
-  :root:is([data-theme="future"],[data-theme="space"]) .abbr { font-family: var(--mono); border-radius: 0; }
-  :root:is([data-theme="future"],[data-theme="space"]) .venue { font-family: var(--mono); font-style: normal; font-size: .78rem; letter-spacing: .04em; color: var(--b); }
-  :root:is([data-theme="future"],[data-theme="space"]) .btns a, :root:is([data-theme="future"],[data-theme="space"]) .btns button, :root:is([data-theme="future"],[data-theme="space"]) .chip { font-family: var(--mono); }
-  :root:is([data-theme="future"],[data-theme="space"]) .btns a:hover, :root:is([data-theme="future"],[data-theme="space"]) .btns button:hover { box-shadow: 0 0 16px color-mix(in srgb, var(--a) 53%, transparent); }
-  :root:is([data-theme="future"],[data-theme="space"]) .more { background: var(--deep); border-left-color: var(--b); }
-  :root:is([data-theme="future"],[data-theme="space"]) .social a { box-shadow: 0 0 0 transparent; }
-  :root:is([data-theme="future"],[data-theme="space"]) .social a:hover { box-shadow: 0 0 22px color-mix(in srgb, var(--a) 60%, transparent); }
-  :root:is([data-theme="future"],[data-theme="space"]) .msg.you { background: var(--grad); }
-  :root:is([data-theme="future"],[data-theme="space"]) dialog { box-shadow: 0 0 60px color-mix(in srgb, var(--a) 27%, transparent); }
-  :root:is([data-theme="future"],[data-theme="space"]) footer { font-family: var(--mono); border-top-color: color-mix(in srgb, var(--a) 19%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .pub, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .card, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .cv, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .msg:not(.you) { position: relative; background: var(--panel); border: 1px solid color-mix(in srgb, var(--a) 22%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 30px color-mix(in srgb, var(--a) 5%, transparent); transition: border-color .25s, box-shadow .25s, transform .15s; will-change: transform; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .pub::before, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .card::before, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .cv::before { content: ""; position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 2px solid var(--a); border-left: 2px solid var(--a); pointer-events: none; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .pub::after, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .card::after, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .cv::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; border-right: 2px solid var(--b); border-bottom: 2px solid var(--b); pointer-events: none; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .pub:hover, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .card:hover { border-color: var(--a); box-shadow: 0 0 28px color-mix(in srgb, var(--a) 20%, transparent), inset 0 0 30px color-mix(in srgb, var(--a) 8%, transparent); transform: none; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .abbr { font-family: var(--mono); border-radius: 0; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .venue { font-family: var(--mono); font-style: normal; font-size: .78rem; letter-spacing: .04em; color: var(--b); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .btns a, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .btns button, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .chip { font-family: var(--mono); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .btns a:hover, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .btns button:hover { box-shadow: 0 0 16px color-mix(in srgb, var(--a) 53%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .more { background: var(--deep); border-left-color: var(--b); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .social a { box-shadow: 0 0 0 transparent; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .social a:hover { box-shadow: 0 0 22px color-mix(in srgb, var(--a) 60%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .msg.you { background: var(--grad); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) dialog { box-shadow: 0 0 60px color-mix(in srgb, var(--a) 27%, transparent); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) footer { font-family: var(--mono); border-top-color: color-mix(in srgb, var(--a) 19%, transparent); }
 
-  :root:is([data-theme="future"],[data-theme="space"]) .profile { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--a) 40%, transparent)); }
-  :root:is([data-theme="future"],[data-theme="space"]) .frame { padding: 2px; background: var(--grad); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
-  :root:is([data-theme="future"],[data-theme="space"]) .profile img { outline: none; clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px)); filter: saturate(.85) contrast(1.05); }
-  :root:is([data-theme="future"],[data-theme="space"]) .frame::after { content: ""; position: absolute; left: 2px; right: 2px; top: 2px; height: 3px; background: var(--a); box-shadow: 0 0 18px 4px color-mix(in srgb, var(--a) 67%, transparent); opacity: .75; animation: scan 4.5s linear infinite; }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .profile { filter: drop-shadow(0 0 16px color-mix(in srgb, var(--a) 40%, transparent)); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .frame { padding: 2px; background: var(--grad); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .profile img { outline: none; clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px)); filter: saturate(.85) contrast(1.05); }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .frame::after { content: ""; position: absolute; left: 2px; right: 2px; top: 2px; height: 3px; background: var(--a); box-shadow: 0 0 18px 4px color-mix(in srgb, var(--a) 67%, transparent); opacity: .75; animation: scan 4.5s linear infinite; }
   @keyframes scan { from { top: 2px; } to { top: calc(100% - 5px); } }
-  :root:is([data-theme="future"],[data-theme="space"]) .profile address { font-family: var(--mono); color: var(--theme); }
-  @media (prefers-reduced-motion: reduce) { :root:is([data-theme="future"],[data-theme="space"]) .frame::after, :root:is([data-theme="future"],[data-theme="space"]) .boot, :root:is([data-theme="future"],[data-theme="space"]) .hud .on::before { animation: none; } :root:is([data-theme="future"],[data-theme="space"]) .boot { width: 100%; border: 0; } }
+  :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .profile address { font-family: var(--mono); color: var(--theme); }
+  @media (prefers-reduced-motion: reduce) { :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .frame::after, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .boot, :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .hud .on::before { animation: none; } :root:is([data-theme="future"],[data-theme="space"],[data-theme="alien"]) .boot { width: 100%; border: 0; } }
 
   /* ---------- space theme ---------- */
   :root[data-theme="space"] { color-scheme: dark; --a: #ffc46b; --b: #9b8cff; --panel: #0b0c24b0; --deep: #06061a; --bg: #03030c; --page: radial-gradient(ellipse 60% 45% at 12% 8%, #3a1c7a66, transparent 65%), radial-gradient(ellipse 50% 40% at 72% 4%, #1a3a8a44, transparent 65%), radial-gradient(ellipse 55% 50% at 92% 88%, #7a2a5a44, transparent 65%), #03030c; --text: #eceaff; --muted: #9a9cc4; --line: color-mix(in srgb, #ffc46b 26%, transparent); --soft: #0a0b1f; --theme: #ffc46b; --grad: linear-gradient(90deg, #ffd98a, #ff8f6b 50%, #9b8cff); --on: #0b0714; --serif: Orbitron, "Segoe UI", sans-serif; --sans: "Space Grotesk", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; }
@@ -194,10 +194,24 @@
   #planet { display: none; }
   :root[data-theme="space"] #planet { display: block; position: fixed; z-index: -1; right: -17vmin; bottom: -22vmin; width: 44vmin; height: 44vmin; opacity: .85; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 30% 28%, #ffe6b8 0, #ff9a5c 26%, #b3406f 56%, #2a1048 82%, #0a0620 100%); box-shadow: inset -5vmin -4vmin 9vmin #000d, 0 0 9vmin #ff8f6b30; }
   :root[data-theme="space"] #planet::before { content: ""; position: absolute; left: -34%; right: -34%; top: 40%; height: 18%; border-radius: 50%; border: .5vmin solid #ffd98a55; transform: rotate(-18deg); box-shadow: 0 0 2.5vmin #ffd98a30; }
+
+  /* ---------- alien theme, theme dots, jokes ---------- */
+  :root[data-theme="alien"] { color-scheme: dark; --a: #7dff5a; --b: #b14dff; --panel: #04140ab8; --deep: #020a05; --bg: #010603; --page: radial-gradient(ellipse 70% 40% at 50% 112%, #0f5a2a77, transparent 70%), radial-gradient(ellipse 50% 40% at 8% 0%, #0a4a4a55, transparent 65%), radial-gradient(ellipse 45% 40% at 95% 20%, #3a0a5a44, transparent 65%), #010603; --text: #e6ffe9; --muted: #7fb893; --line: color-mix(in srgb, #7dff5a 28%, transparent); --soft: #04120a; --theme: #7dff5a; --grad: linear-gradient(90deg, #7dff5a, #00ffd0 50%, #b14dff); --on: #001206; --serif: Orbitron, "Segoe UI", sans-serif; --sans: "Space Grotesk", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; }
+  :root[data-theme="alien"] #fx { opacity: .75; }
+  :root[data-theme="alien"] .profile img { filter: saturate(.7) contrast(1.1) hue-rotate(40deg); }
+
+  header nav .themes { display: inline-flex; align-items: center; gap: .55rem; }
+  header nav .themes button { width: 1.1rem; height: 1.1rem; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--c); transition: transform .15s; }
+  header nav .themes button:hover { transform: scale(1.25); border-color: var(--theme); }
+  header nav .themes button[aria-pressed="true"] { outline: 2px solid var(--theme); outline-offset: 3px; border-color: transparent; }
+
+  .joke { margin-top: .7rem; font: italic 400 .72rem/1.6 var(--sans); letter-spacing: .03em; text-transform: none; color: var(--muted); }
+  #toast { position: fixed; left: 50%; bottom: 1.6rem; z-index: 90; transform: translate(-50%, 1rem); padding: .6rem 1.1rem; border: 1px solid var(--theme); background: var(--bg); color: var(--theme); font: 500 .7rem/1.4 var(--mono); letter-spacing: .14em; text-transform: uppercase; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div><div id="planet" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas><div id="toast" role="status"></div><div id="glow" aria-hidden="true"></div><div id="planet" aria-hidden="true"></div>
 <header>
   <div class="hud" aria-hidden="true"><span class="on">System online</span><span>Node <i>//</i> Dhaka <i>//</i> <b id="clock">--:--:--</b></span><span>Year <i>2099</i></span></div>
   <div class="wrap">
@@ -211,7 +225,7 @@
       <a href="#cv">CV</a>
       <a href="#ask">ask</a>
       <button type="button" id="open-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i> ctrl k</button>
-      <span class="themes" role="group" aria-label="Colour theme"><button type="button" data-t="future" title="2099">2099</button><button type="button" data-t="space" title="Space">Space</button><button type="button" data-t="gold" title="Black and gold">Black</button><button type="button" data-t="light" title="White">White</button><button type="button" data-t="pink" title="Pink">Pink</button></span>
+      <span class="themes" role="group" aria-label="Colour theme"><button type="button" data-t="future" aria-label="Cyber" style="--c:linear-gradient(135deg,#3df5ff,#ff3df0)"></button><button type="button" data-t="alien" aria-label="Alien" style="--c:linear-gradient(135deg,#7dff5a,#0a2a14)"></button><button type="button" data-t="space" aria-label="Space" style="--c:linear-gradient(135deg,#ffc46b,#2b1a6b)"></button><button type="button" data-t="gold" aria-label="Black and gold" style="--c:linear-gradient(135deg,#d4af6a,#050505)"></button><button type="button" data-t="light" aria-label="White" style="--c:#ffffff"></button><button type="button" data-t="pink" aria-label="Pink" style="--c:#f7b5cd"></button></span>
     </nav>
   </div>
 </header>
@@ -335,7 +349,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 Md Tauhidul Islam<div class="counter"><img src="https://hits.sh/iamtauhid.github.io.svg?label=visitors&color=d4af6a&labelColor=111111&style=flat-square" alt="Visitor count" height="20"></div></div></footer>
+<footer><div class="wrap">© 2026 Md Tauhidul Islam<div class="joke" id="joke"></div><div class="counter"><img src="https://hits.sh/iamtauhid.github.io.svg?label=visitors&color=d4af6a&labelColor=111111&style=flat-square" alt="Visitor count" height="20"></div></div></footer>
 
 <dialog id="search" aria-label="Search the site">
   <input id="find" type="text" placeholder="Search pages and papers…" autocomplete="off" aria-label="Search">
@@ -450,7 +464,19 @@
     ["code", /code|github|link|read|download|where can/],
     ["supervisor", /supervis|advisor|guide/]
   ];
+  const pick = list => list[Math.floor(Math.random() * list.length)];
   const general = [
+    [/joke|funny|laugh|\blol\b|haha/, () => pick([
+      "Why did the neural network go to therapy? Too many unresolved weights.",
+      "I told my model a joke. It asked for more data to understand the punchline.",
+      "My EEG says I'm 80% focused and 20% thinking about lunch.",
+      "There are 10 kinds of people: those who understand binary and those who don't.",
+      "Overfitting is when your model remembers everything, like relatives at a family gathering."
+    ])],
+    [/alien|\bufo\b|extraterrestrial|martian|other planet|outer space/, "I can neither confirm nor deny. What I can confirm: I study brain signals, and the UFO in the green theme follows your cursor. Try the green dot in the menu."],
+    [/are you (an? )?(ai|bot|robot|human|real|chatgpt|gpt|llm)|who (made|built|wrote) you|chatbot/, "I'm not an AI. I'm a few hundred lines of pattern matching running in your browser, written by an Intelligent Computing student who knows the difference. For anything deeper, email tauhidsuman10@gmail.com."],
+    [/awesome|nice (site|website)|great (site|website)|love (it|this)|\bcool\b/, "Thank you! Built by a human, powered by coffee and spiking-neural-network daydreams."],
+    [/meaning of life|\b42\b/, "42, but only after hyperparameter tuning."],
     [/publication|papers?\b|published|articles?\b/, "1 published paper (Physica Scripta, 2026, quantum clustering), 1 accepted manuscript (Journal of Neural Engineering, movement-intent decoding), 1 arXiv preprint (inner-speech decoding), 1 manuscript under peer review at Discover Neuroscience (epileptiform event classification) and further work in preparation on Bengali dialect speech and spiking networks."],
     [/llm|large language|interest|research area|what do you (do|study|research)|your research/, "My interests are EEG and brain–computer interfaces, quantum machine learning, neuromorphic computing, speech recognition, deep learning and large language models."],
     [/educat|degree|universit|stud(y|ied|ies|ying)|msc|bsc|m\.sc|b\.sc|uiu|lobachevsky|thesis|russia(?!n)/, "I'm doing an M.Sc. in Computer Science and Engineering (Intelligent Computing) at United International University. I did my B.Sc. in Fundamental Informatics and IT at Lobachevsky State University, Russia (2015–2019)."],
@@ -479,7 +505,8 @@
       if (key === "supervisor") return k.supervisor ? `Supervisor: ${k.supervisor}.` : "Please email me about that.";
       return k[key] || k.closed;
     }
-    return info ? info[1] : "I don't have an answer for that. Please email tauhidsuman10@gmail.com.";
+    if (info) return typeof info[1] === "function" ? info[1]() : info[1];
+    return "I don't have an answer for that. Please email tauhidsuman10@gmail.com.";
   }
 
   const log = $("#log");
@@ -495,7 +522,7 @@
   }
   const ask = q => { say(q, "you"); say(reply(q)); };
   $("#form").addEventListener("submit", e => { e.preventDefault(); const q = $("#q").value.trim(); if (q) { ask(q); $("#q").value = ""; } });
-  ["What is your quantum paper about?", "Results of the inner-speech study?", "What are you working on now?", "Where do you work?"].forEach(q => {
+  ["What is your quantum paper about?", "Results of the inner-speech study?", "What are you working on now?", "Where do you work?", "Tell me a joke", "Are you an alien?"].forEach(q => {
     const b = Object.assign(document.createElement("button"), { type: "button", className: "chip", textContent: q });
     b.addEventListener("click", () => ask(q === "What are you working on now?" ? "What do you research?" : q));
     $("#suggest").append(b);
@@ -536,7 +563,7 @@
     const root = document.documentElement, cvs = $("#fx"), ctx = cvs.getContext("2d");
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let W = 0, H = 0, nodes = [], pulses = [], mx = -999, my = -999, raf = 0;
-    const modes = ["future", "space"];
+    const modes = ["future", "space", "alien"];
     const active = () => modes.includes(root.dataset.theme) && !document.hidden;
     let cur = "", stars = [], meteors = [];
     function size() {
@@ -549,6 +576,7 @@
       const tints = ["255,255,255", "190,210,255", "255,226,190"];
       stars = Array.from({ length: Math.round(Math.min(340, W * H / 4800)) }, () => ({ x: Math.random() * W, y: Math.random() * H, z: .2 + Math.random() * .8, p: Math.random() * 6.28, s: .6 + Math.random() * 1.6, c: tints[Math.floor(Math.random() * 3)] }));
       meteors = [];
+      initAlien();
     }
     function drawNet() {
       ctx.clearRect(0, 0, W, H);
@@ -610,14 +638,64 @@
         return true;
       });
     }
-    function draw(t) { if (root.dataset.theme === "space") drawSpace(t); else drawNet(); }
+    // alien mode: runes rain down onto an off-screen layer (so they leave trails), and a UFO beams up the cursor
+    const tc = document.createElement("canvas"), tctx = tc.getContext("2d");
+    let runes = [], cols = [], ufoX = 0;
+    function initAlien() {
+      tc.width = cvs.width; tc.height = cvs.height;
+      tctx.setTransform(cvs.width / W, 0, 0, cvs.height / H, 0, 0);
+      tctx.clearRect(0, 0, W, H);
+      runes = Array.from({ length: 28 }, () => Array.from({ length: 3 + Math.floor(Math.random() * 3) },
+        () => [Math.floor(Math.random() * 3), Math.floor(Math.random() * 5), Math.floor(Math.random() * 3), Math.floor(Math.random() * 5)]));
+      cols = Array.from({ length: Math.floor(W / 22) }, (_, i) => ({ x: i * 22 + 6, y: Math.random() * H, v: 1.2 + Math.random() * 2.4, acc: 0 }));
+      ufoX = W * .7;
+      if (still) cols.forEach(c => { for (let k = 0; k < 6; k++) rune(tctx, c.x, Math.random() * H, "rgba(125,255,90,.35)"); });
+    }
+    function rune(c, x, y, color) {
+      c.strokeStyle = color; c.lineWidth = 1.3; c.beginPath();
+      for (const [a, b, d, e] of runes[Math.floor(Math.random() * runes.length)]) { c.moveTo(x + a * 3, y + b * 3); c.lineTo(x + d * 3, y + e * 3); }
+      c.stroke();
+    }
+    function drawAlien(t) {
+      if (!still) {
+        tctx.globalCompositeOperation = "destination-out"; tctx.fillStyle = "rgba(0,0,0,.07)"; tctx.fillRect(0, 0, W, H);
+        tctx.globalCompositeOperation = "source-over";
+        for (const c of cols) {
+          c.acc += c.v;
+          if (c.acc >= 18) { c.acc = 0; c.y += 18; if (c.y > H + 40) c.y = -Math.random() * 200; rune(tctx, c.x, c.y, "rgba(190,255,170,.9)"); }
+        }
+      }
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(tc, 0, 0, W, H);
+      const locked = mx > -900, tx = locked ? mx : W * .7;
+      ufoX += (tx - ufoX) * (still ? 1 : .045);
+      const uy = 84 + (still ? 0 : Math.sin(t / 520) * 6), by = Math.max(locked ? my : H * .75, uy + 70);
+      const g = ctx.createLinearGradient(0, uy, 0, by);
+      g.addColorStop(0, "rgba(125,255,90,.42)"); g.addColorStop(1, "rgba(125,255,90,0)");
+      ctx.fillStyle = g; ctx.beginPath();
+      ctx.moveTo(ufoX - 18, uy + 8); ctx.lineTo(ufoX + 18, uy + 8); ctx.lineTo(ufoX + 74, by); ctx.lineTo(ufoX - 74, by); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = "rgba(120,255,230,.6)"; ctx.beginPath(); ctx.ellipse(ufoX, uy - 5, 17, 13, 0, Math.PI, 0); ctx.fill();
+      const body = ctx.createLinearGradient(0, uy - 8, 0, uy + 10);
+      body.addColorStop(0, "#c9d6df"); body.addColorStop(1, "#4b5d6b");
+      ctx.fillStyle = body; ctx.beginPath(); ctx.ellipse(ufoX, uy, 42, 10, 0, 0, 7); ctx.fill();
+      for (let i = -2; i <= 2; i++) {
+        const on = Math.sin(t / 220 + i) > 0;
+        ctx.fillStyle = on ? "#7dff5a" : "#b14dff"; ctx.beginPath(); ctx.arc(ufoX + i * 15, uy + 3, 2.2, 0, 7); ctx.fill();
+      }
+      if (locked && my > uy + 50) {
+        ctx.font = "500 10px JetBrains Mono, Consolas, monospace"; ctx.fillStyle = "rgba(190,255,170,.95)";
+        ctx.fillText("HUMAN DETECTED", mx + 14, my - 10);
+      }
+    }
+    function draw(t) { const th = root.dataset.theme; if (th === "space") drawSpace(t); else if (th === "alien") drawAlien(t); else drawNet(); }
+
     function loop(t) { raf = 0; if (!active()) return; draw(t); if (!still) raf = requestAnimationFrame(loop); }
     function sync() {
       if (!active()) { cur = ""; return; }
-      if (cur !== root.dataset.theme) { cur = root.dataset.theme; size(); }
+      if (cur !== root.dataset.theme) { cur = root.dataset.theme; size(); setBoot(); }
       if (!raf) raf = requestAnimationFrame(loop);
     }
-    addEventListener("resize", () => { if (active()) size(); });
+    addEventListener("resize", () => { if (active()) { size(); if (still) draw(0); } });
     addEventListener("pointermove", e => {
       mx = e.clientX; my = e.clientY;
       root.style.setProperty("--mx", mx + "px"); root.style.setProperty("--my", my + "px");
@@ -645,6 +723,54 @@
       }, { passive: true });
     }
   })();
+
+  // Small touches: theme-aware boot line, footer jokes, tab title, a secret code and a console greeting.
+  var bootLines = {
+    future: '> profile.load("tauhidul") ... EEG · SNN · QML ... ok',
+    space: "> launching research ... T-minus 3, 2, 1, peer review",
+    alien: "> translating human language ... done. no hostile intent detected"
+  };
+  function setBoot() {
+    if (!bootLines) return;   // may run once before this line is reached
+    const el = $(".boot"), text = bootLines[document.documentElement.dataset.theme];
+    if (!el || !text) return;
+    el.textContent = text;
+    el.style.setProperty("--n", text.length);
+    el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+  }
+  setBoot();
+
+  const jokes = [
+    "Made by a human. Probably.",
+    "No neurons were harmed. Only artificial ones, repeatedly.",
+    "Trained on coffee, EEG signals and mild panic.",
+    "This site passed the Turing test. The author is still under review.",
+    "Why did the neural network go to therapy? Too many unresolved weights.",
+    "My code works on my machine, and sometimes on yours.",
+    "Overfitting: remembering everything, like relatives at a family gathering."
+  ];
+  $("#joke").textContent = jokes[Math.floor(Math.random() * jokes.length)];
+
+  let tabTitle = "";
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) { tabTitle = document.title; document.title = "👽 Come back, human"; }
+    else if (tabTitle) document.title = tabTitle;
+  });
+
+  const toast = $("#toast");
+  function notify(text) { toast.textContent = text; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 3200); }
+  const code = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+  let at = 0;
+  addEventListener("keydown", e => {
+    at = e.key === code[at] ? at + 1 : (e.key === code[0] ? 1 : 0);
+    if (at === code.length) {
+      at = 0;
+      document.documentElement.dataset.theme = localStorage.theme = "alien";
+      $$(".themes button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === "alien"));
+      notify("Abduction in progress. Stay calm.");
+    }
+  });
+  console.log("%c👽 Hello, fellow human. Curious how this works? View source, or email me.", "color:#7dff5a;background:#000;padding:6px 10px;font:600 13px monospace");
 
   // Search (ctrl k)
   const index = [
