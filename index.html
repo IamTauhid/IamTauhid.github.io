@@ -6,10 +6,10 @@
 <title>Md Tauhidul Islam</title>
 <meta name="description" content="Md Tauhidul Islam: research in EEG, quantum machine learning, neuromorphic computing and speech recognition.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600&family=Orbitron:wght@500;700&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<script>document.documentElement.dataset.theme = ["gold", "light", "pink"].includes(localStorage.theme) ? localStorage.theme : "gold";</script>
+<script>document.documentElement.dataset.theme = ["future", "gold", "light", "pink"].includes(localStorage.theme) ? localStorage.theme : "future";</script>
 <style>
   :root { color-scheme: dark; --bg: #050505; --page: radial-gradient(ellipse 80% 45% at 50% -8%, #3b2d12 0, transparent 70%), #050505; --text: #f1ebdf; --muted: #a79d8a; --line: #d4af6a47; --soft: #100e0a; --theme: #d4af6a; --grad: linear-gradient(135deg, #f6e2ac, #d4af6a 45%, #94702a); --on: #000; --serif: "Cormorant Garamond", "Playfair Display", Georgia, serif; --sans: Montserrat, "Segoe UI", Helvetica, Arial, sans-serif; }
   :root[data-theme="light"] { color-scheme: light; --bg: #ffffff; --page: #ffffff; --text: #1a1610; --muted: #685d4c; --line: #8f6b2559; --soft: #f5f3ee; --theme: #86621f; --grad: linear-gradient(135deg, #b88a2e, #86621f 55%, #5c4311); --on: #fff; }
@@ -130,10 +130,69 @@
   footer a { color: var(--text); }
   .counter { margin-top: .9rem; line-height: 0; }
 
+
+  /* ---------- 2099 theme ---------- */
+  .frame { position: relative; display: block; }
+  .hud, .boot, #fx, #glow { display: none; }
+  :root[data-theme="future"] { color-scheme: dark; --bg: #02040a; --page: radial-gradient(ellipse 70% 45% at 15% -10%, #0b2f5a66, transparent 62%), radial-gradient(ellipse 55% 45% at 95% 5%, #4a0a5a55, transparent 60%), #02040a; --text: #dbf4ff; --muted: #84a9bf; --line: #3df5ff40; --soft: #07121f; --theme: #3df5ff; --grad: linear-gradient(90deg, #3df5ff, #8f7bff 55%, #ff3df0); --on: #001018; --serif: Orbitron, "Segoe UI", sans-serif; --sans: "Space Grotesk", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; }
+  :root[data-theme="future"] #fx { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  :root[data-theme="future"] #glow { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), #3df5ff1c, transparent 70%); }
+  :root[data-theme="future"] body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px); }
+
+  :root[data-theme="future"] .hud { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; max-width: 62rem; margin: -.6rem auto 1rem; padding: 0 1.4rem; font: 500 .62rem/1.8 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--theme); }
+  :root[data-theme="future"] .hud i { font-style: normal; color: #ff3df0; }
+  :root[data-theme="future"] .hud .on::before { content: ""; display: inline-block; width: .5rem; height: .5rem; margin-right: .5rem; border-radius: 50%; background: #35ff9a; box-shadow: 0 0 10px #35ff9a; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: .25; } }
+  :root[data-theme="future"] header { padding-top: 1.2rem; }
+  :root[data-theme="future"] .brand { font-weight: 700; font-size: .95rem; letter-spacing: .5em; color: var(--theme); text-shadow: 0 0 16px #3df5ff88; }
+  :root[data-theme="future"] .rule { background: linear-gradient(90deg, transparent, #3df5ff, #ff3df0, transparent); box-shadow: 0 0 12px #3df5ff88; }
+  :root[data-theme="future"] header nav { font-family: var(--mono); font-size: .66rem; }
+  :root[data-theme="future"] header nav a[aria-current] { color: var(--theme); border-bottom-color: var(--theme); text-shadow: 0 0 12px #3df5ffaa; }
+  :root[data-theme="future"] header nav button { font-family: var(--mono); }
+
+  :root[data-theme="future"] h1 { font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: .1em; }
+  :root[data-theme="future"] h1 b { text-shadow: 0 0 22px #3df5ff66; }
+  :root[data-theme="future"] .desc { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
+  :root[data-theme="future"] .boot { display: block; width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; margin: 0 0 1.2rem; font: 500 .72rem/1.6 var(--mono); letter-spacing: .08em; color: #35ff9a; border-right: 2px solid #35ff9a; animation: type 3.6s steps(58) .3s forwards, caret .8s step-end infinite; }
+  @keyframes type { to { width: 100%; } }
+  @keyframes caret { 50% { border-color: transparent; } }
+  :root[data-theme="future"] h2 { font-family: var(--mono); font-weight: 500; font-size: .72rem; letter-spacing: .34em; color: var(--theme); text-shadow: 0 0 12px #3df5ff77; }
+  :root[data-theme="future"] h2::before { content: "//"; flex: none; height: auto; background: none; opacity: 1; color: #ff3df0; }
+  :root[data-theme="future"] h2::after { transform: none; background: linear-gradient(90deg, #3df5ff, transparent); }
+  :root[data-theme="future"] .cv h2 { font-family: var(--serif); font-size: 1.05rem; letter-spacing: .08em; text-shadow: none; color: var(--text); }
+  :root[data-theme="future"] .cv h2::before { display: none; }
+  :root[data-theme="future"] h3 { font-weight: 600; font-size: 1rem; letter-spacing: .04em; }
+  :root[data-theme="future"] .news th, :root[data-theme="future"] .cv dt, :root[data-theme="future"] .tag, :root[data-theme="future"] .year, :root[data-theme="future"] .note { font-family: var(--mono); }
+  :root[data-theme="future"] .news tr { border-color: #3df5ff30; }
+
+  :root[data-theme="future"] .pub, :root[data-theme="future"] .card, :root[data-theme="future"] .cv, :root[data-theme="future"] .msg:not(.you) { position: relative; background: #07121fb0; border: 1px solid #3df5ff38; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 30px #3df5ff0d; transition: border-color .25s, box-shadow .25s, transform .15s; will-change: transform; }
+  :root[data-theme="future"] .pub::before, :root[data-theme="future"] .card::before, :root[data-theme="future"] .cv::before { content: ""; position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 2px solid #3df5ff; border-left: 2px solid #3df5ff; pointer-events: none; }
+  :root[data-theme="future"] .pub::after, :root[data-theme="future"] .card::after, :root[data-theme="future"] .cv::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; border-right: 2px solid #ff3df0; border-bottom: 2px solid #ff3df0; pointer-events: none; }
+  :root[data-theme="future"] .pub:hover, :root[data-theme="future"] .card:hover { border-color: #3df5ff; box-shadow: 0 0 28px #3df5ff33, inset 0 0 30px #3df5ff14; transform: none; }
+  :root[data-theme="future"] .abbr { font-family: var(--mono); border-radius: 0; }
+  :root[data-theme="future"] .venue { font-family: var(--mono); font-style: normal; font-size: .78rem; letter-spacing: .04em; color: #ff3df0; }
+  :root[data-theme="future"] .btns a, :root[data-theme="future"] .btns button, :root[data-theme="future"] .chip { font-family: var(--mono); }
+  :root[data-theme="future"] .btns a:hover, :root[data-theme="future"] .btns button:hover { box-shadow: 0 0 16px #3df5ff88; }
+  :root[data-theme="future"] .more { background: #040c16; border-left-color: #ff3df0; }
+  :root[data-theme="future"] .social a { box-shadow: 0 0 0 transparent; }
+  :root[data-theme="future"] .social a:hover { box-shadow: 0 0 22px #3df5ff99; }
+  :root[data-theme="future"] .msg.you { background: var(--grad); }
+  :root[data-theme="future"] dialog { box-shadow: 0 0 60px #3df5ff44; }
+  :root[data-theme="future"] footer { font-family: var(--mono); border-top-color: #3df5ff30; }
+
+  :root[data-theme="future"] .profile { filter: drop-shadow(0 0 16px #3df5ff66); }
+  :root[data-theme="future"] .frame { padding: 2px; background: var(--grad); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
+  :root[data-theme="future"] .profile img { outline: none; clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px)); filter: saturate(.85) contrast(1.05); }
+  :root[data-theme="future"] .frame::after { content: ""; position: absolute; left: 2px; right: 2px; top: 2px; height: 3px; background: #3df5ff; box-shadow: 0 0 18px 4px #3df5ffaa; opacity: .75; animation: scan 4.5s linear infinite; }
+  @keyframes scan { from { top: 2px; } to { top: calc(100% - 5px); } }
+  :root[data-theme="future"] .profile address { font-family: var(--mono); color: var(--theme); }
+  @media (prefers-reduced-motion: reduce) { :root[data-theme="future"] .frame::after, :root[data-theme="future"] .boot, :root[data-theme="future"] .hud .on::before { animation: none; } :root[data-theme="future"] .boot { width: 100%; border: 0; } }
 </style>
 </head>
 <body>
+<canvas id="fx" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
 <header>
+  <div class="hud" aria-hidden="true"><span class="on">System online</span><span>Node <i>//</i> Dhaka <i>//</i> <b id="clock">--:--:--</b></span><span>Year <i>2099</i></span></div>
   <div class="wrap">
     <a class="brand" id="brand" href="#about"><b>Md Tauhidul</b> Islam</a>
     <div class="rule"></div>
@@ -145,7 +204,7 @@
       <a href="#cv">CV</a>
       <a href="#ask">ask</a>
       <button type="button" id="open-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i> ctrl k</button>
-      <span class="themes" role="group" aria-label="Colour theme"><button type="button" data-t="gold" title="Black and gold">Black</button><button type="button" data-t="light" title="White">White</button><button type="button" data-t="pink" title="Pink">Pink</button></span>
+      <span class="themes" role="group" aria-label="Colour theme"><button type="button" data-t="future" title="2099">2099</button><button type="button" data-t="gold" title="Black and gold">Black</button><button type="button" data-t="light" title="White">White</button><button type="button" data-t="pink" title="Pink">Pink</button></span>
     </nav>
   </div>
 </header>
@@ -153,6 +212,7 @@
 <main class="wrap">
   <section data-page="about">
     <div class="hero"><div>
+    <p class="boot" aria-hidden="true">&gt; profile.load(&quot;tauhidul&quot;) ... EEG · SNN · QML ... ok</p>
     <h1><b>Md Tauhidul</b> <span class="gold">Islam</span></h1>
     <p class="desc">M.Sc. student at <a href="https://www.uiu.ac.bd/">United International University</a> · Specialist at <a href="https://www.rosenergoatom.ru/">JSC Rosenergoatom</a>, <a href="https://en.wikipedia.org/wiki/Rooppur_Nuclear_Power_Plant">Rooppur NPP</a> project</p>
     <p>I study how machines can learn from signals: brain activity, speech and structured data. My research covers <b>EEG and brain–computer interfaces</b>, <b>quantum machine learning</b>, <b>neuromorphic computing</b> with spiking neural networks, and <b>speech recognition</b>.</p>
@@ -160,7 +220,7 @@
     <p>Alongside my studies I work at JSC Rosenergoatom on the Rooppur Nuclear Power Plant project. I speak Bengali, Russian and English.</p>
     </div>
     <div class="profile">
-      <img src="assets/profile-statue.jpg" width="962" height="962" alt="Md Tauhidul Islam looking at a snow-covered statue of a warrior and a horse">
+      <div class="frame"><img src="assets/profile-statue.jpg" width="962" height="962" alt="Md Tauhidul Islam looking at a snow-covered statue of a warrior and a horse"></div>
       <address>Dept. of Computer Science and Engineering<br>United International University<br>Dhaka, Bangladesh</address>
     </div>
   </div>
@@ -462,6 +522,89 @@
     paint();
   }));
   paint();
+
+
+  // 2099 theme: neural-network background with travelling spikes, clock, glow and tilt.
+  (() => {
+    const root = document.documentElement, cvs = $("#fx"), ctx = cvs.getContext("2d");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let W = 0, H = 0, nodes = [], pulses = [], mx = -999, my = -999, raf = 0;
+    const active = () => root.dataset.theme === "future" && !document.hidden;
+    function size() {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      W = innerWidth; H = innerHeight;
+      cvs.width = W * dpr; cvs.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.round(Math.min(85, W * H / 17000));
+      nodes = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, f: 0 }));
+    }
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (const a of nodes) {
+        if (!still) { a.x += a.vx; a.y += a.vy; }
+        if (a.x < 0 || a.x > W) a.vx *= -1;
+        if (a.y < 0 || a.y > H) a.vy *= -1;
+        a.f *= .93;
+      }
+      const L = 150;
+      ctx.lineWidth = 1;
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < L) { ctx.strokeStyle = `rgba(61,245,255,${(1 - d / L) * .3})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
+        }
+        const dm = Math.hypot(a.x - mx, a.y - my);
+        if (dm < 190) { ctx.strokeStyle = `rgba(255,61,240,${(1 - dm / 190) * .55})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); }
+      }
+      if (!still && pulses.length < 7 && Math.random() < .05) {
+        const a = nodes[Math.floor(Math.random() * nodes.length)];
+        const near = nodes.filter(b => b !== a && Math.hypot(a.x - b.x, a.y - b.y) < L);
+        if (near.length) pulses.push({ a, b: near[Math.floor(Math.random() * near.length)], t: 0 });
+      }
+      pulses = pulses.filter(p => {
+        p.t += .03;
+        if (p.t >= 1) { p.b.f = 1; return false; }
+        const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
+        ctx.fillStyle = "#fff"; ctx.shadowColor = "#3df5ff"; ctx.shadowBlur = 14;
+        ctx.beginPath(); ctx.arc(x, y, 2.2, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+        return true;
+      });
+      for (const a of nodes) {
+        ctx.fillStyle = a.f > .05 ? `rgba(255,255,255,${.5 + a.f * .5})` : "rgba(61,245,255,.75)";
+        ctx.beginPath(); ctx.arc(a.x, a.y, 1.6 + a.f * 3, 0, 7); ctx.fill();
+      }
+    }
+    function loop() { raf = 0; if (!active()) return; draw(); if (!still) raf = requestAnimationFrame(loop); }
+    function sync() { if (active() && !raf) { size(); raf = requestAnimationFrame(loop); } }
+    addEventListener("resize", () => { if (active()) size(); });
+    addEventListener("pointermove", e => {
+      mx = e.clientX; my = e.clientY;
+      root.style.setProperty("--mx", mx + "px"); root.style.setProperty("--my", my + "px");
+    }, { passive: true });
+    addEventListener("pointerleave", () => { mx = my = -999; });
+    document.addEventListener("visibilitychange", sync);
+    new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+    sync();
+
+    // live clock in Dhaka
+    const clock = $("#clock");
+    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+    const tick = () => { clock.textContent = fmt.format(new Date()); };
+    tick(); setInterval(tick, 1000);
+
+    // gentle 3D tilt on cards and papers (mouse only)
+    if (matchMedia("(pointer: fine)").matches && !still) {
+      document.addEventListener("pointermove", e => {
+        if (root.dataset.theme !== "future") return;
+        const el = e.target.closest && e.target.closest(".card, .pub");
+        $$(".card, .pub").forEach(c => { if (c !== el) c.style.transform = ""; });
+        if (!el) return;
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        el.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
+      }, { passive: true });
+    }
+  })();
 
   // Search (ctrl k)
   const index = [
