@@ -5,307 +5,140 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Md Tauhidul Islam</title>
 <meta name="description" content="Md Tauhidul Islam: research in EEG, quantum machine learning, neuromorphic computing and speech recognition.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=IM+Fell+English:ital@0;1&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=VT323&family=IBM+Plex+Mono:wght@300;400;500&family=Special+Elite&family=Cinzel:wght@500;700&family=Saira+Stencil+One&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:400,700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
-<script>document.documentElement.dataset.theme = ["light", "1899", "1999", "2099", "sherlock", "potter", "jurassic", "messi"].includes(localStorage.theme) ? localStorage.theme : "light";</script>
+<script>document.documentElement.dataset.theme = ["pink", "light", "dark"].includes(localStorage.theme) ? localStorage.theme : (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "pink");</script>
 <style>
-  /* ===== base (every era) ===== */
-  :root { --serif: Georgia, serif; --sans: "Space Grotesk", "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; --r: 0px; --blur: none; --b: var(--theme); }
+  :root { color-scheme: light dark; --bg: light-dark(#fff, #050505); --text: light-dark(#111, #e8e8e8); --muted: light-dark(#66707a, #a6adb5); --line: light-dark(#e4e6e9, #424246); --soft: light-dark(#f6f4f5, #161616); --theme: light-dark(#b0125a, #f7a8c6); }
+  :root[data-theme="light"] { color-scheme: light; }
+  :root[data-theme="dark"] { color-scheme: dark; }
+  :root[data-theme="pink"] { color-scheme: light; --bg: #fbdbe8; --text: #12060c; --muted: #6b3a4e; --line: #eeaac4; --soft: #f8c8da; --theme: #9c0b4c; }
   * { box-sizing: border-box; }
-  ::selection { background: var(--theme); color: var(--on); }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--page); background-attachment: fixed; color: var(--text); font: 300 1rem/1.75 var(--sans); }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 300 1rem/1.6 Roboto, "Segoe UI", Helvetica, Arial, sans-serif; }
   a { color: var(--theme); text-decoration: none; }
-  a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  a:hover { text-decoration: underline; }
   button, input { font: inherit; color: inherit; }
   button { cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--theme); outline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--theme); outline-offset: 2px; }
   [hidden] { display: none !important; }
-  b, strong { font-weight: 600; }
-  p { margin: 0 0 1.1rem; }
-  .wrap { width: 100%; max-width: 62rem; margin: 0 auto; padding: 0 1.4rem; }
-  #fx { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
-  #glow { display: none; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-  .boot { display: none; }
+  b, strong, h3 { font-weight: 500; }
+  .wrap { width: 100%; max-width: 58rem; margin: 0 auto; padding: 0 1.1rem; }
 
-  .hud { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem 1rem; max-width: 62rem; margin: 0 auto; padding: .7rem 1.4rem 0; font: 500 .62rem/1.8 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--theme); }
-  .hud b { font-weight: 500; color: var(--text); }
-  header { padding: 0; text-align: center; }
-  .brand { display: inline-block; margin-top: .9rem; font: 600 1rem/1 var(--serif); letter-spacing: .5em; text-transform: uppercase; color: var(--theme); padding-left: .5em; }
-  .brand:hover { text-decoration: none; }
-  .rule { height: 1px; margin: 1rem auto 0; max-width: 62rem; background: linear-gradient(90deg, transparent, var(--theme), transparent); opacity: .7; }
-  header nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .4rem 1.8rem; padding: .9rem 0 1rem; font: 500 .68rem/1.4 var(--mono); letter-spacing: .22em; text-transform: uppercase; }
-  header nav a { color: var(--muted); padding: .2rem 0; border-bottom: 1px solid transparent; }
-  header nav a:hover { color: var(--text); text-decoration: none; }
-  header nav a[aria-current] { color: var(--theme); border-bottom-color: var(--theme); }
-  header nav > button { border: var(--bw, 1px solid var(--line)); border: 1px solid var(--line); border-radius: 999px; background: none; padding: .25rem .8rem; color: var(--muted); font-size: .64rem; letter-spacing: .16em; text-transform: uppercase; }
-  header nav > button:hover { color: var(--theme); border-color: var(--theme); }
-  .eras { display: inline-flex; align-items: center; gap: .3rem; }
-  .eras button { padding: .25rem .65rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--muted); font: 500 .62rem/1.4 var(--mono); letter-spacing: .14em; }
-  .eras button:hover { color: var(--theme); border-color: var(--theme); }
-  .eras button[aria-pressed="true"] { background: var(--theme); border-color: var(--theme); color: var(--on); }
-  .eras .plain { width: 1.15rem; height: 1.15rem; padding: 0; margin-left: .3rem; background: #fff; border-color: #888; }
-  .eras .plain[aria-pressed="true"] { outline: 2px solid var(--theme); outline-offset: 2px; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; min-height: 3.5rem; }
+  .brand { color: var(--text); font-weight: 300; font-size: 1.15rem; }
+  .brand b { font-weight: 700; }
+  header nav { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem 1.1rem; margin-left: auto; font-size: .95rem; }
+  header nav a { color: var(--text); }
+  header nav a:hover { color: var(--theme); text-decoration: none; }
+  header nav a[aria-current] { color: var(--theme); font-weight: 500; }
+  header nav button { border: 0; background: none; padding: 0; color: var(--muted); font-size: .9rem; }
 
-  main.wrap { flex: 1; padding-top: 2.2rem; padding-bottom: 3.5rem; }
-  h1 { margin: 0 0 .6rem; font: 500 clamp(1.5rem, 3.2vw, 2.3rem)/1.15 var(--serif); }
-  h1 b { font-weight: inherit; }
-  .gold { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lede { margin: 0 0 1rem; max-width: 36rem; font-size: 1.12rem; line-height: 1.6; color: var(--text); }
-  .desc { margin: 0 0 1.8rem; color: var(--muted); font: 400 .7rem/1.9 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-  h2 { display: flex; align-items: center; gap: 1.1rem; margin: 3.2rem 0 1.4rem; font: 600 .76rem/1.2 var(--mono); letter-spacing: .32em; text-transform: uppercase; color: var(--theme); }
-  h2::before, h2::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, var(--theme)); opacity: .55; }
-  h2::after { transform: scaleX(-1); }
-  h2 a { color: inherit; }
-  h3 { margin: 0; font: 600 1.1rem/1.35 var(--serif); }
-  main section > h1 + .desc { margin-top: .3rem; }
-
-  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 3rem; align-items: start; }
-  .profile { margin: .4rem .6rem 0 0; }
-  .frame { position: relative; display: block; }
-  .profile img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 28% 50%; }
-  .profile address { margin-top: 1.6rem; font: normal 500 .6rem/1.9 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
-  @media (max-width: 46rem) { .hero { grid-template-columns: 1fr; gap: 1.4rem; } .profile { order: -1; max-width: 17rem; } }
+  .card, .cv { background: color-mix(in srgb, var(--bg) 72%, transparent); }
+  main.wrap { flex: 1; padding-top: 2rem; padding-bottom: 2.5rem; }
+  h1 { margin: 0 0 .2rem; font-weight: 300; font-size: 2.4rem; line-height: 1.25; }
+  h1 b { font-weight: 700; }
+  .desc { margin: 0 0 1.8rem; color: var(--muted); }
+  h2 { margin: 2.2rem 0 .8rem; font-weight: 300; font-size: 1.8rem; }
+  h3 { margin: 0; font-size: 1.02rem; line-height: 1.45; }
+  p { margin: 0 0 1rem; }
+  .profile { float: right; width: 30%; margin: 0 0 1rem 1.8rem; }
+  .profile img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 2px 10px #0002; }
+  .profile address { margin-top: .6rem; font: normal .8rem/1.7 ui-monospace, Consolas, monospace; color: var(--muted); }
+  @media (max-width: 40rem) { .profile { float: none; width: 100%; margin: 0 0 1.2rem; } }
 
   .news { width: 100%; border-collapse: collapse; }
-  .news tr { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; padding: .85rem 0; border-top: 1px solid var(--line); }
-  .news tr:last-child { border-bottom: 1px solid var(--line); }
-  .news th { text-align: left; font: 600 .68rem/1.9 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--theme); }
-  .news td { margin: 0; }
-  @media (max-width: 36rem) { .news tr { grid-template-columns: 1fr; gap: 0; } }
+  .news th { width: 8.5rem; padding: .35rem 1rem .35rem 0; text-align: left; vertical-align: top; font-weight: 500; white-space: nowrap; }
+  .news td { padding: .35rem 0; }
 
-  .pub, .card, .cv, .msg:not(.you) { position: relative; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
-  .pub { display: grid; gap: .35rem; margin-bottom: 1.3rem; padding: 1.4rem 1.6rem; transition: border-color .2s, box-shadow .25s; }
-  .pub:hover, .card:hover { border-color: var(--theme); }
-  .abbr { justify-self: start; font: 600 .6rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--on); background: var(--grad); padding: .38rem .7rem; }
-  .pub h3 { font-size: 1.3rem; }
-  .authors { font-size: .88rem; color: var(--muted); }
-  .authors u { text-decoration: none; color: var(--text); border-bottom: 1px solid var(--theme); }
-  .venue { font: 500 .75rem/1.5 var(--mono); letter-spacing: .04em; color: var(--b); }
-  .btns { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .7rem; }
-  .btns a, .btns button { padding: .35rem .95rem; border: 1px solid var(--theme); border-radius: var(--r); background: none; color: var(--theme); font: 600 .62rem/1.4 var(--mono); letter-spacing: .18em; text-transform: uppercase; }
-  .btns a:hover, .btns button:hover { background: var(--theme); color: var(--on); text-decoration: none; }
-  .more { margin-top: .6rem; padding: .9rem 1.1rem; background: var(--soft); border-left: 2px solid var(--b); font-size: .88rem; }
-  pre.more { overflow-x: auto; font: .74rem/1.55 ui-monospace, Consolas, monospace; }
-  .year { margin: 2.2rem 0 1.2rem; font: 500 1.8rem/1 var(--serif); letter-spacing: .3em; color: var(--theme); text-align: center; }
+  .pub { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.2rem; margin-bottom: 1.6rem; }
+  .abbr { justify-self: start; align-self: start; padding: .1rem .6rem; background: light-dark(#000, #f7a8c6); color: light-dark(#fff, #000); font-size: .8rem; font-weight: 500; }
+  .authors { font-size: .95rem; }
+  .authors u { text-decoration: none; border-bottom: 1px solid; font-style: italic; }
+  .venue { font-style: italic; color: var(--muted); font-size: .92rem; }
+  .btns { display: flex; gap: .4rem; flex-wrap: wrap; margin-top: .45rem; }
+  .btns a, .btns button { padding: .1rem .7rem; border: 1px solid var(--text); background: none; color: var(--text); font-size: .75rem; line-height: 1.7; text-transform: uppercase; }
+  .btns a:hover, .btns button:hover { border-color: var(--theme); color: var(--theme); text-decoration: none; }
+  .more { margin-top: .6rem; padding: .8rem 1rem; background: var(--soft); border-left: 3px solid var(--theme); font-size: .9rem; }
+  pre.more { overflow-x: auto; font: .75rem/1.5 ui-monospace, Consolas, monospace; }
+  @media (max-width: 36rem) { .pub { grid-template-columns: 1fr; gap: .4rem; } }
+  .year { margin: 1.5rem 0 .8rem; padding-top: .4rem; border-top: 1px solid var(--line); text-align: right; color: var(--muted); font-size: 1.5rem; font-weight: 300; }
 
-  .social { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-top: 3rem; }
-  .social a { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--line); border-radius: 50%; color: var(--text); font-size: 1.15rem; transition: .2s; }
-  .social a:hover { background: var(--theme); border-color: var(--theme); color: var(--on); text-decoration: none; }
-  .note { text-align: center; color: var(--muted); font: 400 .64rem/1.6 var(--mono); letter-spacing: .2em; text-transform: uppercase; margin-top: 1rem; }
-  .logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
-  .logos a { display: flex; align-items: center; justify-content: center; width: 6.5rem; height: 2.6rem; padding: .3rem; background: #1b1b1b; border: 1px solid var(--line); }
-  .logos a.white { background: #fff; }
+  .social { display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem; font-size: 2.1rem; }
+  .social a { color: var(--text); }
+  .social a:hover { color: var(--theme); }
+  .note { text-align: center; color: var(--muted); font-size: .85rem; margin-top: .6rem; }
+  .logos { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
+  .logos a { display: flex; align-items: center; justify-content: center; width: 6.5rem; height: 2.6rem; padding: .3rem; border-radius: 6px; background: #111; }
+  .logos a.white { background: #fff; border: 1px solid #dde; }
   .logos img { max-width: 100%; max-height: 100%; width: auto; height: auto; }
 
-  .cards { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
-  .card { padding: 1.4rem 1.5rem; transition: border-color .2s, box-shadow .25s; }
-  .card p { margin: .5rem 0 0; font-size: .9rem; color: var(--muted); }
-  .card h3 a { color: var(--text); }
-  .tag { display: block; margin-top: 1rem; color: var(--theme); font: 600 .62rem/1.5 var(--mono); letter-spacing: .18em; text-transform: uppercase; }
+  .cards { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.1rem; box-shadow: 0 2px 8px #0000000d; }
+  .card p { margin: .4rem 0 0; font-size: .92rem; }
+  .tag { display: block; margin-top: .6rem; color: var(--muted); font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; }
 
-  .cv { padding: 1.5rem 1.7rem; margin-bottom: 1.2rem; }
-  .cv h2 { margin: 0 0 1.2rem; font: 600 1.2rem/1.1 var(--serif); letter-spacing: .04em; text-transform: none; color: var(--text); }
-  .cv h2::before { display: none; }
-  .cv h2::after { transform: none; background: linear-gradient(90deg, var(--theme), transparent); }
-  .cv dl { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .9rem 1.2rem; margin: 0; }
-  .cv dt { color: var(--theme); font: 600 .64rem/1.9 var(--mono); letter-spacing: .15em; text-transform: uppercase; }
+  .cv { border: 1px solid var(--line); border-radius: 6px; padding: 1rem 1.3rem; margin-bottom: 1.2rem; }
+  .cv h2 { margin: 0 0 .6rem; font-size: 1.4rem; }
+  .cv dl { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: .7rem 1rem; margin: 0; }
+  .cv dt { color: var(--theme); font-size: .85rem; font-weight: 500; }
   .cv dd { margin: 0; }
-  @media (max-width: 36rem) { .cv dl { grid-template-columns: 1fr; gap: .1rem; } .cv dd { margin-bottom: .8rem; } }
+  @media (max-width: 36rem) { .cv dl { grid-template-columns: 1fr; gap: .1rem; } .cv dd { margin-bottom: .7rem; } }
 
+  .log { display: flex; flex-direction: column; gap: .5rem; max-height: 55vh; overflow-y: auto; margin-bottom: .8rem; }
+  .msg { max-width: 85%; padding: .55rem .9rem; border-radius: 14px; background: var(--soft); white-space: pre-line; }
+  .msg.you { align-self: flex-end; background: light-dark(#f7b5cd, #5a2139); }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .8rem; }
+  .chip { padding: .2rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--theme); font-size: .85rem; }
+  #form { display: flex; gap: .5rem; }
+  #form input { flex: 1; min-width: 0; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+  #form button { padding: 0 1.2rem; border: 0; border-radius: 6px; background: #111; color: #fff; }
 
-  .log { display: flex; flex-direction: column; gap: .6rem; max-height: 52vh; overflow-y: auto; margin-bottom: 1rem; }
-  .msg { max-width: 85%; padding: .7rem 1.1rem; white-space: pre-line; }
-  .msg.you { align-self: flex-end; background: var(--grad); color: var(--on); border-radius: var(--r); }
-  .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
-  .chip { padding: .3rem .95rem; border: 1px solid var(--theme); border-radius: 999px; background: none; color: var(--theme); font: 500 .64rem/1.5 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-  .chip:hover { background: var(--theme); color: var(--on); }
-  #form { display: flex; gap: .6rem; }
-  #form input { flex: 1; min-width: 0; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--soft); }
-  #form button { padding: 0 1.6rem; border: 0; border-radius: var(--r); background: var(--grad); color: var(--on); font: 600 .64rem/1 var(--mono); letter-spacing: .2em; text-transform: uppercase; }
-
-  dialog { width: min(36rem, 92vw); margin-top: 12vh; padding: 0; border: 1px solid var(--theme); border-radius: var(--r); background: var(--bg); color: var(--text); box-shadow: 0 24px 70px #000a; }
-  dialog::backdrop { background: #000a; }
-  dialog input { width: 100%; padding: 1rem 1.2rem; border: 0; border-bottom: 1px solid var(--line); background: none; outline: none; }
+  dialog { width: min(34rem, 92vw); margin-top: 12vh; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--text); box-shadow: 0 20px 60px #0006; }
+  dialog::backdrop { background: #0006; }
+  dialog input { width: 100%; padding: .9rem 1rem; border: 0; border-bottom: 1px solid var(--line); background: none; outline: none; }
   #results { max-height: 50vh; overflow-y: auto; padding: .4rem; }
-  #results button { display: block; width: 100%; padding: .6rem .8rem; border: 0; background: none; text-align: left; }
+  #results button { display: block; width: 100%; padding: .5rem .7rem; border: 0; border-radius: 6px; background: none; text-align: left; }
   #results button:hover, #results button:focus-visible { background: var(--soft); }
   #results small { float: right; color: var(--muted); }
-  footer { border-top: 1px solid var(--line); padding: 1.8rem 0 2rem; text-align: center; color: var(--muted); font: 400 .64rem/2 var(--mono); letter-spacing: .16em; text-transform: uppercase; }
+
+  footer { border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .82rem; padding: .8rem 0; }
+
+  :root[data-theme="pink"] header { background: #f7b5cd; border-bottom: 3px solid #000; }
+  :root[data-theme="pink"] header nav a, :root[data-theme="pink"] header nav button { color: #000; }
+  :root[data-theme="pink"] header nav a[aria-current] { font-weight: 700; border-bottom: 2px solid #000; }
+  :root[data-theme="pink"] footer { background: #000; color: #f7b5cd; }
+  :root[data-theme="pink"] footer a { color: #fff; }
+
+  .marks { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .marks img { position: absolute; height: auto; opacity: .17; }
+  .marks .neuron { left: -6vw; top: 8vh; width: max(34vw, 18rem); }
+  .marks .cap { right: -3vw; top: 6vh; width: max(27vw, 15rem); opacity: .2; }
+  .marks .eeg { left: -3vw; bottom: -2vh; width: max(52vw, 28rem); opacity: .22; }
+  .marks .board { right: -5vw; bottom: 2vh; width: max(40vw, 21rem); }
+  .marks .eq1 { left: .8vw; top: 56vh; width: max(14vw, 9rem); }
+  .marks .eq2 { left: 1.5vw; top: 44vh; width: max(11vw, 7rem); }
+  .marks .eq3 { right: .8vw; top: 55vh; width: max(14vw, 9rem); }
+  :root[data-theme="dark"] .marks img:not(.cap) { filter: invert(1); }
   .counter { margin-top: .9rem; line-height: 0; }
-
-  /* ===== 2099: a brain-computer interface HUD ===== */
-  :root[data-theme="2099"] { color-scheme: dark; --bg: #02040a; --page: radial-gradient(ellipse 70% 45% at 15% -10%, #0b2f5a66, transparent 62%), radial-gradient(ellipse 55% 45% at 95% 5%, #4a0a5a55, transparent 60%), #02040a; --text: #dbf4ff; --muted: #84a9bf; --line: #3df5ff40; --soft: #07121f; --panel: #07121fb0; --theme: #3df5ff; --b: #ff3df0; --grad: linear-gradient(90deg, #3df5ff, #8f7bff 55%, #ff3df0); --on: #001018; --serif: Orbitron, "Segoe UI", sans-serif; --blur: blur(10px); }
-  [data-theme="2099"] #glow { display: block; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 30%), #3df5ff1c, transparent 70%); }
-  [data-theme="2099"] body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; background: repeating-linear-gradient(0deg, #ffffff07 0 1px, transparent 1px 3px); }
-  [data-theme="2099"] .hud i { font-style: normal; color: var(--b); }
-  [data-theme="2099"] .brand { font-weight: 700; font-size: .95rem; text-shadow: 0 0 16px #3df5ff88; }
-  [data-theme="2099"] .rule { background: linear-gradient(90deg, transparent, #3df5ff, #ff3df0, transparent); box-shadow: 0 0 12px #3df5ff88; }
-  [data-theme="2099"] header nav a[aria-current] { text-shadow: 0 0 12px #3df5ffaa; }
-  [data-theme="2099"] h1 { font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-  [data-theme="2099"] h1 b { text-shadow: 0 0 22px #3df5ff66; }
-  [data-theme="2099"] .boot { display: block; width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; margin: 0 0 1.1rem; font: 500 .72rem/1.6 var(--mono); letter-spacing: .06em; color: #35ff9a; border-right: 2px solid #35ff9a; animation: type 3.4s steps(var(--n, 50)) .3s forwards, caret .8s step-end infinite; }
-  @keyframes type { to { width: 100%; } }
-  @keyframes caret { 50% { border-color: transparent; } }
-  [data-theme="2099"] h2 { font-size: .72rem; letter-spacing: .34em; text-shadow: 0 0 12px #3df5ff77; }
-  [data-theme="2099"] h2::before { content: "//"; flex: none; height: auto; background: none; opacity: 1; color: var(--b); }
-  [data-theme="2099"] h2::after { transform: none; background: linear-gradient(90deg, #3df5ff, transparent); }
-  [data-theme="2099"] .pub, [data-theme="2099"] .card, [data-theme="2099"] .cv { box-shadow: inset 0 0 30px #3df5ff0d; will-change: transform; transition: border-color .25s, box-shadow .25s, transform .15s; }
-  [data-theme="2099"] :is(.pub, .card, .cv)::before { content: ""; position: absolute; top: -1px; left: -1px; width: 16px; height: 16px; border-top: 2px solid #3df5ff; border-left: 2px solid #3df5ff; pointer-events: none; }
-  [data-theme="2099"] :is(.pub, .card, .cv)::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 16px; height: 16px; border-right: 2px solid #ff3df0; border-bottom: 2px solid #ff3df0; pointer-events: none; }
-  [data-theme="2099"] :is(.pub, .card):hover { box-shadow: 0 0 28px #3df5ff33, inset 0 0 30px #3df5ff14; }
-  [data-theme="2099"] .profile { filter: drop-shadow(0 0 16px #3df5ff66); }
-  [data-theme="2099"] .frame { padding: 2px; background: var(--grad); clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px)); }
-  [data-theme="2099"] .profile img { clip-path: polygon(0 0, calc(100% - 25px) 0, 100% 25px, 100% 100%, 25px 100%, 0 calc(100% - 25px)); filter: saturate(.85) contrast(1.05); }
-  [data-theme="2099"] .frame::after { content: ""; position: absolute; left: 2px; right: 2px; top: 2px; height: 3px; background: #3df5ff; box-shadow: 0 0 18px 4px #3df5ffaa; opacity: .75; animation: scan 4.5s linear infinite; }
-  @keyframes scan { from { top: 2px; } to { top: calc(100% - 5px); } }
-  [data-theme="2099"] .profile address { color: var(--theme); }
-
-  /* ===== 1999: a phosphor terminal and an EEG oscilloscope ===== */
-  :root[data-theme="1999"] { color-scheme: dark; --bg: #010a03; --page: radial-gradient(ellipse 90% 80% at 50% 40%, #052a10 0, #010a03 78%); --text: #bdffcf; --muted: #5fbf7e; --line: #33ff6655; --soft: #021208; --panel: #02140ad0; --theme: #33ff66; --b: #ffb000; --grad: linear-gradient(90deg, #33ff66, #b6ff5a); --on: #001a08; --serif: VT323, "Courier New", monospace; --sans: "IBM Plex Mono", Consolas, monospace; --mono: "IBM Plex Mono", Consolas, monospace; }
-  [data-theme="1999"] body { font-size: .94rem; font-weight: 400; }
-  [data-theme="1999"] body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; background: repeating-linear-gradient(0deg, #00000038 0 1px, transparent 1px 3px), radial-gradient(ellipse at center, transparent 55%, #000a 100%); }
-  [data-theme="1999"] #fx { opacity: .55; }
-  [data-theme="1999"] .brand { font-size: 1.5rem; letter-spacing: .35em; text-shadow: 0 0 12px #33ff66aa; }
-  [data-theme="1999"] .rule { background: var(--theme); opacity: .5; }
-  [data-theme="1999"] h1 { font-size: clamp(2.1rem, 4.6vw, 3.2rem); font-weight: 400; letter-spacing: .06em; text-transform: uppercase; text-shadow: 0 0 14px #33ff6688; }
-  [data-theme="1999"] .gold { background: none; color: var(--b); -webkit-text-fill-color: var(--b); text-shadow: 0 0 14px #ffb00088; }
-  [data-theme="1999"] .lede { font-size: 1rem; }
-  [data-theme="1999"] .boot { display: block; width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; margin: 0 0 1rem; font: 400 1.25rem/1.3 VT323, monospace; color: var(--theme); border-right: .6rem solid var(--theme); animation: type 2.6s steps(var(--n, 24)) .3s forwards, caret .9s step-end infinite; }
-  [data-theme="1999"] h2 { justify-content: center; font: 400 1.5rem/1 VT323, monospace; letter-spacing: .12em; text-shadow: 0 0 10px #33ff6688; }
-  [data-theme="1999"] h2::before { content: "[ "; flex: none; height: auto; background: none; opacity: 1; }
-  [data-theme="1999"] h2::after { content: " ]"; flex: none; height: auto; background: none; opacity: 1; transform: none; }
-  [data-theme="1999"] h3 { font-weight: 500; font-size: 1rem; }
-  [data-theme="1999"] .pub, [data-theme="1999"] .card, [data-theme="1999"] .cv { box-shadow: inset 0 0 22px #33ff6612, 0 0 0 1px #33ff6612; }
-  [data-theme="1999"] .abbr { background: var(--theme); }
-  [data-theme="1999"] .cv h2 { font: 400 1.5rem/1 VT323, monospace; letter-spacing: .06em; justify-content: flex-start; }
-  [data-theme="1999"] .cv h2::before { display: none; }
-  [data-theme="1999"] .cv h2::after { display: none; }
-  [data-theme="1999"] .year { font-family: VT323, monospace; font-size: 2.2rem; }
-  [data-theme="1999"] .frame { padding: 3px; border: 1px solid var(--theme); box-shadow: 0 0 18px #33ff6655; }
-  [data-theme="1999"] .profile img { filter: grayscale(1) sepia(1) hue-rotate(60deg) saturate(2.2) contrast(1.1); }
-
-  /* ===== 1899: a laboratory notebook ===== */
-  :root[data-theme="1899"] { color-scheme: light; --bg: #eadcbc; --page: radial-gradient(ellipse 95% 75% at 50% 40%, #f5ecd2 0, #e8d9b6 60%, #cdb98d 100%); --text: #261c12; --muted: #6a5842; --line: #261c1260; --soft: #e2d2ac; --panel: #f8f0daa6; --theme: #7c2a18; --b: #7c2a18; --grad: linear-gradient(90deg, #261c12, #7c2a18); --on: #f6ecd6; --serif: "IM Fell English", Georgia, serif; --sans: "EB Garamond", Georgia, serif; --mono: "IM Fell English", Georgia, serif; }
-  [data-theme="1899"] body { font-size: 1.14rem; font-weight: 400; line-height: 1.7; }
-  [data-theme="1899"] body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .55; mix-blend-mode: multiply; background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .36 0 0 0 0 .27 0 0 0 0 .15 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  [data-theme="1899"] #fx { opacity: .55; mix-blend-mode: multiply; }
-  [data-theme="1899"] .hud, [data-theme="1899"] header nav, [data-theme="1899"] .desc, [data-theme="1899"] .news th, [data-theme="1899"] .tag, [data-theme="1899"] .abbr, [data-theme="1899"] .venue, [data-theme="1899"] .btns a, [data-theme="1899"] .btns button, [data-theme="1899"] .cv dt, [data-theme="1899"] .note, [data-theme="1899"] footer, [data-theme="1899"] .fine, [data-theme="1899"] .seg button, [data-theme="1899"] .chip, [data-theme="1899"] .eras button, [data-theme="1899"] .profile address { font-family: "IM Fell English", Georgia, serif; font-style: italic; text-transform: none; letter-spacing: .04em; font-size: .95rem; }
-  [data-theme="1899"] .hud { font-size: .85rem; }
-  [data-theme="1899"] .brand { font-weight: 400; font-size: 1.3rem; letter-spacing: .3em; font-variant: small-caps; text-transform: none; color: var(--text); }
-  [data-theme="1899"] .rule { height: 3px; background: none; border-top: 1px solid var(--text); border-bottom: 1px solid var(--text); opacity: .7; }
-  [data-theme="1899"] h1 { font-weight: 400; font-size: clamp(2rem, 4.2vw, 3rem); letter-spacing: .02em; font-variant: small-caps; text-transform: none; }
-  [data-theme="1899"] .gold { background: none; color: var(--theme); -webkit-text-fill-color: var(--theme); }
-  [data-theme="1899"] .lede { font-size: 1.25rem; font-style: italic; }
-  [data-theme="1899"] h2 { justify-content: center; font: italic 400 1.5rem/1 "IM Fell English", serif; letter-spacing: .04em; text-transform: none; color: var(--text); }
-  [data-theme="1899"] h2::before, [data-theme="1899"] h2::after { background: var(--text); opacity: .5; height: 1px; }
-  [data-theme="1899"] h2::before { background: linear-gradient(90deg, transparent, var(--text)); }
-  [data-theme="1899"] .cv h2 { font-size: 1.4rem; justify-content: flex-start; }
-  [data-theme="1899"] .pub, [data-theme="1899"] .card, [data-theme="1899"] .cv, [data-theme="1899"] .msg:not(.you) { border: 3px double #261c12a0; box-shadow: 3px 3px 0 #261c1218; }
-  [data-theme="1899"] .abbr { background: var(--text); }
-  [data-theme="1899"] .btns a, [data-theme="1899"] .btns button { border-color: var(--text); color: var(--text); }
-  [data-theme="1899"] .btns a:hover, [data-theme="1899"] .btns button:hover { background: var(--text); color: var(--on); }
-  [data-theme="1899"] .frame { padding: .55rem; background: #f7efd9; border: 1px solid var(--text); box-shadow: 4px 4px 0 #261c1230; }
-  [data-theme="1899"] .profile img { filter: sepia(.75) contrast(1.05) brightness(.97); }
-  [data-theme="1899"] .profile address::before { content: "Plate I. The author. "; display: block; font-style: italic; color: var(--theme); }
-  [data-theme="1899"] .social a { border-color: var(--text); color: var(--text); }
-  [data-theme="1899"] .social a:hover { background: var(--text); color: var(--on); }
-  [data-theme="1899"] .logos a { background: #d8c9a4; }
-  [data-theme="1899"] .logos img { filter: grayscale(1) sepia(.5); }
-  [data-theme="1899"] .msg.you { background: var(--text); }
-  [data-theme="1899"] dialog { box-shadow: 0 24px 60px #261c1260; }
-
-  /* ===== plain white ===== */
-  :root[data-theme="light"] { color-scheme: light; --bg: #fff; --page: #fff; --text: #14181f; --muted: #5b6472; --line: #14181f26; --soft: #f4f6f9; --panel: #f8f9fb; --theme: #1b4f9c; --grad: linear-gradient(90deg, #14181f, #1b4f9c); --on: #fff; --serif: "Space Grotesk", "Segoe UI", sans-serif; }
-  [data-theme="light"] #fx, [data-theme="light"] .hud { display: none; }
-  [data-theme="light"] h1 { font-weight: 600; }
-  [data-theme="light"] .brand { color: var(--text); font-weight: 600; }
-
-  /* ===== theme picker row ===== */
-  .eras { display: flex; justify-content: center; flex-wrap: wrap; gap: .4rem; padding: 0 0 1.1rem; }
-  .eras .sep { width: 1px; height: 1.1rem; margin: 0 .4rem; background: var(--line); }
-  [data-theme="1999"] #fx { opacity: .4; }
-  .fan { margin-top: .6rem; font: 400 .62rem/1.6 var(--sans); letter-spacing: .03em; text-transform: none; opacity: .75; }
-
-  /* ===== Sherlock Holmes: a case board ===== */
-  :root[data-theme="sherlock"] { color-scheme: dark; --bg: #0c0f0e; --page: radial-gradient(ellipse 80% 60% at 50% 25%, #1c2622 0, #0c0f0e 72%); --text: #ebe3d0; --muted: #a69d88; --line: #ebe3d02e; --soft: #141a17; --panel: #111714cc; --theme: #e5493c; --b: #8fb8a0; --grad: linear-gradient(90deg, #e5493c, #8c1f1f); --on: #fff; --serif: "Special Elite", "Courier New", monospace; --sans: "EB Garamond", Georgia, serif; --mono: "Special Elite", "Courier New", monospace; }
-  [data-theme="sherlock"] body { font-size: 1.12rem; font-weight: 400; }
-  [data-theme="sherlock"] #fx { opacity: .85; }
-  [data-theme="sherlock"] .rule { height: 2px; background: var(--theme); opacity: .8; }
-  [data-theme="sherlock"] h1 { font-weight: 400; letter-spacing: .08em; text-transform: uppercase; font-size: clamp(1.7rem, 3.6vw, 2.6rem); }
-  [data-theme="sherlock"] .gold { background: none; color: var(--theme); -webkit-text-fill-color: var(--theme); }
-  [data-theme="sherlock"] .lede { font-style: italic; font-size: 1.2rem; }
-  [data-theme="sherlock"] h2 { font: 400 .95rem/1.2 var(--mono); letter-spacing: .22em; color: var(--text); }
-  [data-theme="sherlock"] :is(.pub, .card, .cv) { border-left: 3px solid var(--theme); }
-  [data-theme="sherlock"] .frame { padding: .6rem .6rem 2.4rem; background: #ebe3d0; transform: rotate(-2deg); box-shadow: 0 10px 30px #000a; }
-  [data-theme="sherlock"] .profile img { filter: grayscale(1) contrast(1.1) sepia(.2); }
-  [data-theme="sherlock"] .profile address::before { content: "Exhibit A"; display: block; color: var(--theme); }
-
-  /* ===== Harry Potter: a candlelit night ===== */
-  :root[data-theme="potter"] { color-scheme: dark; --bg: #070816; --page: radial-gradient(ellipse 80% 50% at 50% 0%, #1d1a4a 0, transparent 65%), radial-gradient(ellipse 60% 40% at 12% 100%, #3a1c4a66, transparent 70%), #070816; --text: #e9eaff; --muted: #9fa3cf; --line: #b9c6ff38; --soft: #0e1030; --panel: #0e1030c0; --theme: #b9d0ff; --b: #e8b27a; --grad: linear-gradient(90deg, #dbe7ff, #9db8ff 50%, #c9a6ff); --on: #070816; --serif: Cinzel, Georgia, serif; --sans: "EB Garamond", Georgia, serif; --mono: Cinzel, Georgia, serif; --blur: blur(6px); --r: 4px; }
-  [data-theme="potter"] body { font-size: 1.12rem; font-weight: 400; }
-  [data-theme="potter"] #glow { display: block; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 30%), #b9d0ff18, transparent 70%); }
-  [data-theme="potter"] .hud, [data-theme="potter"] header nav, [data-theme="potter"] .desc, [data-theme="potter"] .news th, [data-theme="potter"] .tag, [data-theme="potter"] .cv dt, [data-theme="potter"] footer { letter-spacing: .16em; }
-  [data-theme="potter"] .brand { font-weight: 600; text-shadow: 0 0 18px #b9d0ff88; }
-  [data-theme="potter"] h1 { font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-  [data-theme="potter"] h2 { text-shadow: 0 0 14px #b9d0ff66; }
-  [data-theme="potter"] :is(.pub, .card, .cv) { box-shadow: inset 0 0 26px #b9d0ff10; }
-  [data-theme="potter"] .frame { padding: 3px; border-radius: 150px 150px 6px 6px; background: var(--grad); box-shadow: 0 0 40px #b9d0ff44; }
-  [data-theme="potter"] .profile img { border-radius: 148px 148px 4px 4px; filter: saturate(.85) contrast(1.05); }
-
-  /* ===== Jurassic Park: jungle night ===== */
-  :root[data-theme="jurassic"] { color-scheme: dark; --bg: #040d08; --page: radial-gradient(ellipse 90% 60% at 50% 105%, #0d4a22 0, transparent 70%), radial-gradient(ellipse 60% 40% at 50% -5%, #0a2418 0, transparent 70%), #040d08; --text: #e0f5e6; --muted: #7fa58a; --line: #3fbf6a40; --soft: #07170e; --panel: #07170ecc; --theme: #ff9f1a; --b: #e63946; --grad: linear-gradient(90deg, #ff9f1a, #e63946); --on: #150800; --serif: "Saira Stencil One", "Arial Black", sans-serif; --sans: Barlow, "Segoe UI", sans-serif; --mono: "JetBrains Mono", Consolas, monospace; }
-  [data-theme="jurassic"] body { font-weight: 400; }
-  [data-theme="jurassic"] .rule { height: 6px; background: repeating-linear-gradient(-45deg, #ff9f1a 0 10px, #150800 10px 20px); opacity: .9; }
-  [data-theme="jurassic"] .brand { font-weight: 400; }
-  [data-theme="jurassic"] h1 { font-weight: 400; letter-spacing: .08em; text-transform: uppercase; font-size: clamp(1.8rem, 3.8vw, 2.7rem); }
-  [data-theme="jurassic"] h2 { font-family: var(--serif); font-weight: 400; font-size: .95rem; letter-spacing: .2em; }
-  [data-theme="jurassic"] :is(.pub, .card, .cv) { border-left: 4px solid var(--theme); }
-  [data-theme="jurassic"] .frame { padding: 3px; background: var(--theme); box-shadow: 0 0 0 1px #000, 0 0 30px #ff9f1a44; }
-  [data-theme="jurassic"] .profile img { filter: saturate(.9) hue-rotate(-12deg) contrast(1.06); }
-
-  /* ===== Messi: every kit he has worn, blended ===== */
-  :root[data-theme="messi"] { color-scheme: dark; --bg: #0a0a12; --page: radial-gradient(ellipse 80% 55% at 50% 0%, #1b1b30 0, transparent 70%), #0a0a12; --text: #f4f4fa; --muted: #a9abc2; --line: #ffffff2a; --soft: #14141f; --panel: #0e0e18d6; --theme: #f7b5cd; --b: #75aadb; --grad: linear-gradient(90deg, #75aadb, #d6275f 50%, #f7b5cd); --on: #0a0a12; --serif: "Barlow Condensed", "Arial Narrow", sans-serif; --sans: Barlow, "Segoe UI", sans-serif; --mono: "Barlow Condensed", "Arial Narrow", sans-serif; }
-  [data-theme="messi"] body { font-weight: 400; }
-  [data-theme="messi"] #fx { opacity: .6; }
-  [data-theme="messi"] .hud, [data-theme="messi"] header nav, [data-theme="messi"] .desc, [data-theme="messi"] .news th, [data-theme="messi"] .tag, [data-theme="messi"] .abbr, [data-theme="messi"] .venue, [data-theme="messi"] .btns a, [data-theme="messi"] .btns button, [data-theme="messi"] .cv dt, [data-theme="messi"] .note, [data-theme="messi"] footer, [data-theme="messi"] .fine, [data-theme="messi"] .seg button, [data-theme="messi"] .chip, [data-theme="messi"] .eras button, [data-theme="messi"] .profile address { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: .85rem; letter-spacing: .12em; }
-  [data-theme="messi"] .rule { height: 6px; background: linear-gradient(90deg, #75aadb 0 20%, #004d98 20% 40%, #a50044 40% 60%, #f7b5cd 60% 80%, #da291c 80%); opacity: 1; }
-  [data-theme="messi"] .brand { font-weight: 700; letter-spacing: .4em; color: var(--text); }
-  [data-theme="messi"] h1 { font-weight: 700; letter-spacing: .04em; text-transform: uppercase; font-size: clamp(2.1rem, 4.6vw, 3.3rem); }
-  [data-theme="messi"] h2 { font-size: 1.05rem; letter-spacing: .24em; }
-  [data-theme="messi"] .frame { padding: 5px; background: linear-gradient(135deg, #75aadb, #004d98 25%, #a50044 50%, #f7b5cd 75%, #da291c); box-shadow: 0 0 40px #a5004466; }
-  [data-theme="messi"] .abbr, [data-theme="messi"] .msg.you, [data-theme="messi"] #form button { color: #fff; background: linear-gradient(90deg, #004d98, #a50044); }
-
-  /* ===== Messi tribute: photos and honours (shown only in the Messi theme) ===== */
-  .tribute { display: none; }
-  [data-theme="messi"] .tribute { display: block; }
-  .trib { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.2rem; }
-  .trib figure { margin: 0; }
-  .trib img { display: block; width: 100%; height: 16rem; object-fit: cover; object-position: 40% 50%; border: 1px solid var(--line); }
-  .trib figcaption { margin-top: .45rem; font: 400 .72rem/1.5 var(--sans); letter-spacing: .02em; text-transform: none; color: var(--muted); }
-  .trib figcaption a { color: inherit; text-decoration: underline; }
-  .honours { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .8rem; padding: 0; margin: 0; list-style: none; }
-  .honours li { padding: .9rem 1rem; border: 1px solid var(--line); background: var(--panel); }
-  .honours b { display: block; font: 700 2.3rem/1 var(--serif); background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .honours span { font: 600 .82rem/1.3 "Barlow Condensed", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-  @media (max-width: 40rem) { .trib { grid-template-columns: 1fr; } .trib img { height: 14rem; } }
-
-  /* ===== plain white, now the default ===== */
-  [data-theme="light"] .frame { overflow: hidden; border-radius: 14px; box-shadow: 0 12px 34px #14181f26; }
-  [data-theme="light"] .profile img { border-radius: 14px; }
-  [data-theme="light"] h2 { letter-spacing: .26em; }
-  [data-theme="light"] .pub, [data-theme="light"] .card, [data-theme="light"] .cv { border-radius: 10px; }
+  .credits { margin-top: .3rem; font-size: .72rem; }
+  .credits a { color: inherit; text-decoration: underline; }
 </style>
 </head>
 <body>
-<canvas id="fx" aria-hidden="true"></canvas><div id="glow" aria-hidden="true"></div>
+<div class="marks" aria-hidden="true">
+  <img class="neuron" src="assets/wm-neuron.webp" alt="">
+  <img class="cap" src="assets/wm-cap.webp" alt="">
+  <img class="eeg" src="assets/wm-eeg.webp" alt="">
+  <img class="board" src="assets/wm-chip.webp" alt="">
+  <img class="eq1" src="assets/wm-eq1.png" alt="">
+  <img class="eq2" src="assets/wm-eq2.png" alt="">
+  <img class="eq3" src="assets/wm-eq3.png" alt="">
+</div>
 <header>
-  <div class="hud" aria-hidden="true"><span><i id="era-kind" style="font-style:normal">Era</i> <b id="era">2099</b></span><span id="era-note"></span><span id="clock">--:--:--</span></div>
   <div class="wrap">
     <a class="brand" id="brand" href="#about"><b>Md Tauhidul</b> Islam</a>
-    <div class="rule"></div>
     <nav aria-label="Pages">
       <a href="#about">about</a>
       <a href="#publications">publications</a>
@@ -314,48 +147,23 @@
       <a href="#cv">CV</a>
       <a href="#ask">ask</a>
       <button type="button" id="open-search" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i> ctrl k</button>
-      
+      <button type="button" id="theme" aria-label="Switch colour theme: pink, white or black" title="pink / white / black"><i class="fa-solid fa-circle-half-stroke"></i></button>
     </nav>
-    <div class="eras" role="group" aria-label="Theme"><button type="button" data-t="light">White</button><button type="button" data-t="1899">1899</button><button type="button" data-t="1999">1999</button><button type="button" data-t="2099">2099</button><i class="sep"></i><button type="button" data-t="sherlock">Sherlock Holmes</button><button type="button" data-t="potter">Harry Potter</button><button type="button" data-t="jurassic">Jurassic Park</button><button type="button" data-t="messi">Messi</button></div>
   </div>
 </header>
 
 <main class="wrap">
   <section data-page="about">
-    <div class="hero"><div>
-    <p class="boot" aria-hidden="true"></p>
-    <h1><b>Md Tauhidul</b> <span class="gold">Islam</span></h1>
-    <p class="lede">I build machine learning systems that read neural signals (EEG, spikes and speech) and turn them into intent.</p>
+    <h1><b>Md Tauhidul</b> Islam</h1>
     <p class="desc">M.Sc. student at <a href="https://www.uiu.ac.bd/">United International University</a> · Specialist at <a href="https://www.rosenergoatom.ru/">JSC Rosenergoatom</a>, <a href="https://en.wikipedia.org/wiki/Rooppur_Nuclear_Power_Plant">Rooppur NPP</a> project</p>
-    <p>I study how machines can learn from signals: brain activity, speech and structured data. My research covers <b>EEG and brain–computer interfaces</b>, <b>quantum machine learning</b>, <b>neuromorphic computing</b> with spiking neural networks, and <b>speech recognition</b>.</p>
-    <p>I am pursuing an M.Sc. in Computer Science and Engineering, majoring in Intelligent Computing. I hold a B.Sc. in Fundamental Informatics and Information Technology from <a href="http://eng.unn.ru/">Lobachevsky State University of Nizhny Novgorod</a>, Russia, where I studied on a Russian Government Full Scholarship.</p>
-    <p>Alongside my studies I work at JSC Rosenergoatom on the Rooppur Nuclear Power Plant project. I speak Bengali, Russian and English.</p>
-    </div>
     <div class="profile">
-      <div class="frame"><img src="assets/profile-statue.jpg" width="962" height="962" alt="Md Tauhidul Islam looking at a snow-covered statue of a warrior and a horse"></div>
+      <img src="assets/profile-statue.jpg" width="962" height="962" alt="Md Tauhidul Islam looking at a snow-covered statue of a warrior and a horse">
       <address>Dept. of Computer Science and Engineering<br>United International University<br>Dhaka, Bangladesh</address>
     </div>
-  </div>
-
-    <div class="tribute">
-      <h2>honours</h2>
-      <div class="trib">
-        <figure><img src="assets/messi-wc2022.webp" alt="Lionel Messi in his No. 10 shirt celebrating with fans at the 2022 World Cup"><figcaption>Messi celebrating at the 2022 World Cup. Photo: Hossein Zohrevand, <a href="https://commons.wikimedia.org/wiki/File:Argentina_vs_mexico_messi_celebra_con_tribuna.jpg">CC BY 4.0</a>.</figcaption></figure>
-        <figure><img src="assets/wc-trophy.webp" alt="The FIFA World Cup trophy" style="object-position:50% 30%"><figcaption>The FIFA World Cup trophy. Photo: Djuradj Vujcic, <a href="https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg">CC BY 2.0</a>.</figcaption></figure>
-        <figure><img src="assets/ballon-dor.webp" alt="A Ballon d'Or trophy" style="object-position:50% 30%"><figcaption>The 2010 Ballon d'Or at the Barcelona museum. Photo: Rafael Curtinaz Severo, <a href="https://commons.wikimedia.org/wiki/File:FIFA_Ballon_d%27Or_2010_%E2%80%93_Barcelona_Museum.jpg">CC BY 2.0</a>.</figcaption></figure>
-      </div>
-      <ul class="honours">
-        <li><b>8</b><span>Ballon d'Or</span></li>
-        <li><b>1</b><span>World Cup, 2022</span></li>
-        <li><b>2</b><span>World Cup Golden Balls</span></li>
-        <li><b>1</b><span>Copa América, 2021</span></li>
-        <li><b>1</b><span>Olympic gold, 2008</span></li>
-        <li><b>4</b><span>Champions League</span></li>
-        <li><b>10</b><span>La Liga titles</span></li>
-        <li><b>7</b><span>Copa del Rey</span></li>
-        <li><b>6</b><span>European Golden Shoes</span></li>
-      </ul>
-    </div>
+    <p>I study how machines can learn from signals: brain activity, speech and structured data. My research covers <b>EEG and brain–computer interfaces</b>, <b>quantum machine learning</b>, <b>neuromorphic computing</b> with spiking neural networks, and <b>speech recognition</b>.</p>
+    <p>I am pursuing an M.Sc. in Computer Science and Engineering, majoring in Intelligent Computing, and, from fall 2026, a second M.Sc. in Applied Physics and Electronics at <a href="https://www.juniv.edu/">Jahangirnagar University</a>. I hold a B.Sc. in Fundamental Informatics and Information Technology from <a href="http://eng.unn.ru/">Lobachevsky State University of Nizhny Novgorod</a>, Russia, where I studied on a Russian Government Full Scholarship.</p>
+    <p>Alongside my studies I work at JSC Rosenergoatom on the Rooppur Nuclear Power Plant project. I speak Bengali, Russian and English.</p>
+    <div style="clear:both"></div>
 
     <h2>news</h2>
     <table class="news">
@@ -420,6 +228,7 @@
     <h1>CV</h1>
     <p class="desc">Curriculum vitae</p>
     <div class="cv"><h2>Education</h2><dl>
+      <dt>Fall 2026 – now</dt><dd><b>M.Sc. in Applied Physics and Electronics</b> (second master's)<br>Jahangirnagar University, Bangladesh.</dd>
       <dt>2026 – now</dt><dd><b>M.Sc. in Computer Science and Engineering</b><br>United International University, Bangladesh. Major: Intelligent Computing.</dd>
       <dt>2015 – 2019</dt><dd><b>B.Sc. in Fundamental Informatics and Information Technology</b><br>Lobachevsky State University of Nizhny Novgorod, Russia.<br>Thesis: Retrial queueing systems with batch arrivals and randomized acceptance (Excellent). Supervisor: Prof. Dr. A. V. Zorine.</dd>
       <dt>2014 – 2015</dt><dd><b>Preparatory Program in Russian Language and Literature</b><br>Lobachevsky State University of Nizhny Novgorod.</dd>
@@ -460,7 +269,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">© 2026 Md Tauhidul Islam<div class="fan">The Sherlock Holmes, Harry Potter, Jurassic Park and Messi themes are fan-made tributes, not affiliated with or endorsed by their rights holders.</div><div class="counter"><img src="https://hits.sh/iamtauhid.github.io.svg?label=visitors&color=6b7280&labelColor=111111&style=flat-square" alt="Visitor count" height="20"></div></div></footer>
+<footer><div class="wrap">© 2026 Md Tauhidul Islam<div class="credits">Background images from Wikimedia Commons, cropped, recoloured and faded: <a href="https://commons.wikimedia.org/wiki/File:Human_EEG_without_alpha-rhythm.png">EEG</a> by Andrii Cherninskyi (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:EEG_Recording_Cap.jpg">EEG cap</a> by Chris Hope (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Pyramidal_hippocampal_neuron_40x.jpg">neuron</a> by MethoxyRoxy (<a href="https://creativecommons.org/licenses/by-sa/2.5/">CC BY-SA 2.5</a>), <a href="https://commons.wikimedia.org/wiki/File:DARPA_SyNAPSE_16_Chip_Board.jpg">neuromorphic chip board</a> by DARPA SyNAPSE (public domain).</div><div class="counter"><img src="https://hits.sh/iamtauhid.github.io.svg?label=visitors&color=6b7280&labelColor=111111&style=flat-square" alt="Visitor count" height="20"></div></div></footer>
 
 <dialog id="search" aria-label="Search the site">
   <input id="find" type="text" placeholder="Search pages and papers…" autocomplete="off" aria-label="Search">
@@ -578,7 +387,7 @@
   const general = [
     [/publication|papers?\b|published|articles?\b/, "1 published paper (Physica Scripta, 2026, quantum clustering), 1 accepted manuscript (Journal of Neural Engineering, movement-intent decoding), 1 arXiv preprint (inner-speech decoding), 1 manuscript under peer review at Discover Neuroscience (epileptiform event classification) and further work in preparation on Bengali dialect speech and spiking networks."],
     [/llm|large language|interest|research area|what do you (do|study|research)|your research/, "My interests are EEG and brain–computer interfaces, quantum machine learning, neuromorphic computing, speech recognition, deep learning and large language models."],
-    [/educat|degree|universit|stud(y|ied|ies|ying)|msc|bsc|m\.sc|b\.sc|uiu|lobachevsky|thesis|russia(?!n)/, "I'm doing an M.Sc. in Computer Science and Engineering (Intelligent Computing) at United International University. I did my B.Sc. in Fundamental Informatics and IT at Lobachevsky State University, Russia (2015–2019)."],
+    [/educat|degree|universit|stud(y|ied|ies|ying)|msc|bsc|m\.sc|b\.sc|uiu|lobachevsky|thesis|russia(?!n)/, "I'm doing an M.Sc. in Computer Science and Engineering (Intelligent Computing) at United International University, and since fall 2026 a second M.Sc. in Applied Physics and Electronics at Jahangirnagar University. I did my B.Sc. in Fundamental Informatics and IT at Lobachevsky State University, Russia (2015–2019)."],
     [/work|job|experience|employ|company|rosenergo|rosatom|rooppur|nuclear|npp/, "I'm a Specialist (1st Category) at JSC Rosenergoatom on the Rooppur Nuclear Power Plant project, where I was previously a Software Engineer."],
     [/review|web of science|researcher ?id|wos|orcid/, "I'm a peer reviewer for the Journal of Neural Engineering (IOP Publishing). Web of Science ResearcherID: RND-3275-2026. ORCID: 0009-0004-3595-4274."],
     [/contact|e-?mail|reach|collaborat|hire|phd/, "Please email tauhidsuman10@gmail.com or mislam2620005@mscse.uiu.ac.bd."],
@@ -604,8 +413,7 @@
       if (key === "supervisor") return k.supervisor ? `Supervisor: ${k.supervisor}.` : "Please email me about that.";
       return k[key] || k.closed;
     }
-    if (info) return typeof info[1] === "function" ? info[1]() : info[1];
-    return "I don't have an answer for that. Please email tauhidsuman10@gmail.com.";
+    return info ? info[1] : "I don't have an answer for that. Please email tauhidsuman10@gmail.com.";
   }
 
   const log = $("#log");
@@ -633,6 +441,7 @@
     const page = pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : "about";
     $$("[data-page]").forEach(s => s.hidden = s.dataset.page !== page);
     $$("header nav a").forEach(a => a.hash === "#" + page ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    $("#brand").style.visibility = page === "about" ? "hidden" : "";
     document.title = page === "about" ? "Md Tauhidul Islam" : `${page === "cv" ? "CV" : page} | Md Tauhidul Islam`;
     scrollTo(0, 0);
   }
@@ -649,400 +458,11 @@
     .then(d => { $(".counter").textContent = `${d.count} visits`; })
     .catch(() => {});
 
-  // ===== Four eras, one canvas =====
-  // 1899 ink drawings of neurons grow on the page, 1999 an EEG oscilloscope, 2099 a spiking network.
-  const root = document.documentElement, cvs = $("#fx"), ctx = cvs.getContext("2d");
-  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const ERAS = ["1899", "1999", "2099", "sherlock", "potter", "jurassic", "messi"];
-  const MOMENTS = ["2004 · Debut for Barcelona", "2009 · First Ballon d'Or", "2012 · 91 goals in a calendar year", "2021 · Copa América with Argentina", "2021 · Joins Paris Saint-Germain", "2022 · World Cup winner in Qatar", "2023 · Joins Inter Miami", "2023 · Eighth Ballon d'Or"];
-  const TICKERS = { messi: MOMENTS, potter: ["A Hogwarts letter arrives for Leo Messi", "“Ready?” “Vamos.”", "Off to the Quidditch pitch", "The Golden Snitch is loose: can you catch it?"] };
-  let momentTimer = 0, momentAt = 0;
-  const NAMES = { sherlock: "Sherlock Holmes", potter: "Harry Potter", jurassic: "Jurassic Park", messi: "Messi" };
-  const notes = {
-    "1899": "Cajal draws the neuron by hand",
-    "1999": "First brain–computer interfaces let paralysed patients spell",
-    "2099": "Imagined: interfaces that read intent in real time",
-    sherlock: "Observation, deduction, evidence",
-    potter: "A Hogwarts letter arrives for Leo Messi",
-    jurassic: "Jungle night, systems online",
-    messi: "2004 · Debut for Barcelona"
-  };
-  const boots = { "1999": "C:\\> load profile.exe ... EEG, SNN, QML ... ok", "2099": '> profile.load("tauhidul") ... EEG · SNN · QML ... ok' };
-  let W = 0, H = 0, raf = 0, mx = -999, my = -999, cur = "";
-  const theme = () => root.dataset.theme;
-  const active = () => ERAS.includes(theme()) && !document.hidden;
-  const rngOf = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-
-  // ---- 1899: ink neurons that grow ----
-  let ink = [], inkEnd = 0, inkStart = 0, inkSoma = [];
-  function branch(rnd, x, y, ang, len, w, depth, t0, maxD) {
-    if (depth > maxD || len < 5) return t0;
-    const a2 = ang + (rnd() - .5) * .5, x2 = x + Math.cos(a2) * len, y2 = y + Math.sin(a2) * len;
-    const seg = { x, y, cx: (x + x2) / 2 + (rnd() - .5) * len * .35, cy: (y + y2) / 2 + (rnd() - .5) * len * .35, x2, y2, w, t0, t1: t0 + len / 120, sp: [] };
-    const n = depth > 1 ? Math.floor(len / 13) : 0;
-    for (let i = 0; i < n; i++) {
-      const f = (i + .5) / n, u = 1 - f;
-      const bx = u * u * x + 2 * u * f * seg.cx + f * f * x2, by = u * u * y + 2 * u * f * seg.cy + f * f * y2;
-      const side = rnd() < .5 ? -1 : 1, la = a2 + side * (1.2 + rnd() * .5), sl = 2.5 + rnd() * 2.5;
-      seg.sp.push([bx, by, bx + Math.cos(la) * sl, by + Math.sin(la) * sl]);
-    }
-    ink.push(seg);
-    let end = seg.t1;
-    const kids = rnd() < .25 ? 3 : 2;
-    for (let k = 0; k < kids; k++) end = Math.max(end, branch(rnd, x2, y2, a2 + (k - (kids - 1) / 2) * (.55 + rnd() * .35), len * (.72 + rnd() * .12), w * .74, depth + 1, seg.t1, maxD));
-    return end;
-  }
-  function neuron(x, y, s, seed, delay) {
-    const rnd = rngOf(seed);
-    inkSoma.push({ x, y, s, t: delay });
-    let end = 0;
-    end = Math.max(end, branch(rnd, x, y - 6 * s, -Math.PI / 2, 78 * s, 2.7 * s, 0, delay, 6));
-    for (let i = 0; i < 4; i++) end = Math.max(end, branch(rnd, x, y + 4 * s, Math.PI * (.12 + i * .25) + (rnd() - .5) * .15, 42 * s, 1.9 * s, 1, delay + .2, 5));
-    end = Math.max(end, branch(rnd, x, y + 8 * s, Math.PI / 2 + (rnd() - .5) * .3, 95 * s, 1.1 * s, 3, delay + .3, 6));
-    return end;
-  }
-  function initInk(animate) {
-    ink = []; inkSoma = [];
-    const s = Math.max(.7, Math.min(1.45, H / 760));
-    inkEnd = Math.max(
-      neuron(W * .06, H * .6, s * 1.1, 7, 0), neuron(W * .94, H * .5, s * 1.2, 21, 1.2),
-      neuron(W * .2, H * .98, s * .8, 33, 2.4), neuron(W * .82, H * .98, s * .9, 47, 3.2));
-    inkStart = performance.now() - (animate && !still ? 0 : inkEnd * 1000 + 99999);
-  }
-  function drawInk(t) {
-    const p = (t - inkStart) / 1000;
-    ctx.clearRect(0, 0, W, H);
-    ctx.lineCap = "round"; ctx.strokeStyle = "rgba(38,28,18,.85)"; ctx.fillStyle = "rgba(38,28,18,.9)";
-    for (const m of inkSoma) {
-      if (p < m.t) continue;
-      const k = Math.min(1, (p - m.t) * 2);
-      ctx.beginPath(); ctx.moveTo(m.x, m.y - 12 * m.s * k); ctx.lineTo(m.x + 9 * m.s * k, m.y + 7 * m.s * k); ctx.lineTo(m.x - 9 * m.s * k, m.y + 7 * m.s * k); ctx.closePath(); ctx.fill();
-    }
-    for (const g of ink) {
-      if (p < g.t0) continue;
-      const f = Math.min(1, (p - g.t0) / (g.t1 - g.t0));
-      ctx.lineWidth = g.w; ctx.beginPath(); ctx.moveTo(g.x, g.y);
-      for (let i = 1; i <= 6; i++) {
-        const q = f * i / 6, u = 1 - q;
-        ctx.lineTo(u * u * g.x + 2 * u * q * g.cx + q * q * g.x2, u * u * g.y + 2 * u * q * g.cy + q * q * g.y2);
-      }
-      ctx.stroke();
-      if (f >= 1) { ctx.lineWidth = .8; ctx.beginPath(); for (const [a, b, c, d] of g.sp) { ctx.moveTo(a, b); ctx.lineTo(c, d); } ctx.stroke(); }
-    }
-    return p < inkEnd + 1;   // stop redrawing once the drawing is finished
-  }
-
-  // ---- 1999: an oscilloscope tracing EEG ----
-  function initScope() {}
-  const hash = x => { const s = Math.sin(x * 127.1) * 43758.5453; return s - Math.floor(s); };
-  function eegAt(r, tt) {
-    const g = (tt * .37 + r * .31) % 1, spike = g < .05 ? -1.9 * Math.exp(-Math.pow((g - .02) / .008, 2)) : 0;
-    return Math.sin(tt * 62.8 + r * 1.7) * (.55 + .25 * Math.sin(tt * .7 + r)) + Math.sin(tt * 132 + r * .9) * .22 + Math.sin(tt * 14.4 + r) * .3 + (hash(Math.floor(tt * 90) + r) - .5) * .25 + spike;
-  }
-  function drawScope(t) {
-    ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = "rgba(51,255,102,.07)"; ctx.lineWidth = 1; ctx.beginPath();
-    for (let x = 0; x < W; x += 64) { ctx.moveTo(x, 0); ctx.lineTo(x, H); }
-    for (let y = 0; y < H; y += 64) { ctx.moveTo(0, y); ctx.lineTo(W, y); }
-    ctx.stroke();
-    ctx.shadowColor = "#33ff66"; ctx.shadowBlur = 7; ctx.lineWidth = 1.5; ctx.strokeStyle = "rgba(51,255,102,.9)";
-    ctx.font = "16px VT323, monospace"; ctx.fillStyle = "rgba(51,255,102,.8)";
-    const base = still ? 40 : t / 1000;
-    for (let r = 0; r < 5; r++) {
-      const y0 = H * (.14 + r * .18), amp = 24 + r * 3;
-      ctx.beginPath();
-      for (let x = 0; x <= W; x += 3) { const v = eegAt(r, base - (W - x) / 110); x ? ctx.lineTo(x, y0 - v * amp) : ctx.moveTo(x, y0 - v * amp); }
-      ctx.stroke();
-      ctx.shadowBlur = 0; ctx.fillText("CH" + (r + 1), 10, y0 - amp - 6); ctx.shadowBlur = 7;
-    }
-    ctx.shadowBlur = 0;
-    return !still;
-  }
-
-  // ---- 2099: a spiking network ----
-  let nodes = [], pulses = [];
-  function initNet() {
-    nodes = Array.from({ length: Math.round(Math.min(85, W * H / 17000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28, f: 0 }));
-    pulses = [];
-  }
-  function drawNet() {
-    ctx.clearRect(0, 0, W, H);
-    for (const a of nodes) {
-      if (!still) { a.x += a.vx; a.y += a.vy; }
-      if (a.x < 0 || a.x > W) a.vx *= -1;
-      if (a.y < 0 || a.y > H) a.vy *= -1;
-      a.f *= .93;
-    }
-    const L = 150; ctx.lineWidth = 1;
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < L) { ctx.strokeStyle = `rgba(61,245,255,${(1 - d / L) * .3})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); }
-      }
-      const dm = Math.hypot(a.x - mx, a.y - my);
-      if (dm < 190) { ctx.strokeStyle = `rgba(255,61,240,${(1 - dm / 190) * .55})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mx, my); ctx.stroke(); }
-    }
-    if (!still && pulses.length < 7 && Math.random() < .05) {
-      const a = nodes[Math.floor(Math.random() * nodes.length)];
-      const near = nodes.filter(b => b !== a && Math.hypot(a.x - b.x, a.y - b.y) < L);
-      if (near.length) pulses.push({ a, b: near[Math.floor(Math.random() * near.length)], t: 0 });
-    }
-    pulses = pulses.filter(p => {
-      p.t += .03;
-      if (p.t >= 1) { p.b.f = 1; return false; }
-      ctx.fillStyle = "#fff"; ctx.shadowColor = "#3df5ff"; ctx.shadowBlur = 14;
-      ctx.beginPath(); ctx.arc(p.a.x + (p.b.x - p.a.x) * p.t, p.a.y + (p.b.y - p.a.y) * p.t, 2.2, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
-      return true;
-    });
-    for (const a of nodes) { ctx.fillStyle = a.f > .05 ? `rgba(255,255,255,${.5 + a.f * .5})` : "rgba(61,245,255,.75)"; ctx.beginPath(); ctx.arc(a.x, a.y, 1.6 + a.f * 3, 0, 7); ctx.fill(); }
-    return !still;
-  }
-
-
-  // ---- Sherlock Holmes: a case board with red string, pinned notes, fog and a magnifying glass ----
-  let board = [];
-  function initBoard() {
-    const rnd = rngOf(11), n = Math.round(Math.min(16, Math.max(8, W * H / 70000)));
-    board = Array.from({ length: n }, () => ({ x: rnd() * W, y: rnd() * H, rot: (rnd() - .5) * .5, w: 44 + rnd() * 26, h: 32 + rnd() * 18, ph: rnd() * 6 }));
-    board.forEach((a, i) => { a.to = board.map((b, j) => [j, Math.hypot(a.x - b.x, a.y - b.y)]).filter(([j]) => j !== i).sort((p, q) => p[1] - q[1]).slice(0, 2).map(([j]) => j); });
-  }
-  function drawBoard(t) {
-    ctx.clearRect(0, 0, W, H);
-    for (let i = 0; i < 4; i++) {
-      const fx = W * (.2 + i * .3) + Math.sin(t * .00006 + i * 2) * 120, fy = H * (.25 + (i % 2) * .45), g = ctx.createRadialGradient(fx, fy, 0, fx, fy, 320);
-      g.addColorStop(0, "rgba(170,190,180,.07)"); g.addColorStop(1, "rgba(170,190,180,0)");
-      ctx.fillStyle = g; ctx.fillRect(fx - 320, fy - 320, 640, 640);
-    }
-    ctx.strokeStyle = "rgba(229,73,60,.6)"; ctx.lineWidth = 1.2;
-    board.forEach(a => a.to.forEach(j => { const b = board[j]; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.quadraticCurveTo((a.x + b.x) / 2, (a.y + b.y) / 2 + 22 + Math.sin(t * .0008 + a.ph) * 4, b.x, b.y); ctx.stroke(); }));
-    for (const a of board) {
-      ctx.save(); ctx.translate(a.x, a.y); ctx.rotate(a.rot);
-      ctx.fillStyle = "rgba(233,225,207,.1)"; ctx.strokeStyle = "rgba(233,225,207,.28)"; ctx.lineWidth = 1;
-      ctx.fillRect(-a.w / 2, -a.h / 2, a.w, a.h); ctx.strokeRect(-a.w / 2, -a.h / 2, a.w, a.h);
-      ctx.beginPath(); for (let k = 0; k < 3; k++) { ctx.moveTo(-a.w / 2 + 7, -a.h / 2 + 12 + k * 9); ctx.lineTo(a.w / 2 - 7 - k * 9, -a.h / 2 + 12 + k * 9); } ctx.stroke();
-      ctx.fillStyle = "#e5493c"; ctx.beginPath(); ctx.arc(0, -a.h / 2 + 2, 3.2, 0, 7); ctx.fill();
-      ctx.restore();
-    }
-    if (mx > -900) {   // the magnifying glass follows the cursor
-      const g = ctx.createRadialGradient(mx - 14, my - 14, 4, mx, my, 56);
-      g.addColorStop(0, "rgba(255,255,255,.14)"); g.addColorStop(1, "rgba(255,255,255,.02)");
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(mx, my, 56, 0, 7); ctx.fill();
-      ctx.strokeStyle = "rgba(233,225,207,.55)"; ctx.lineWidth = 3; ctx.stroke();
-      ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(mx + 40, my + 40); ctx.lineTo(mx + 78, my + 78); ctx.stroke();
-    }
-    return !still;
-  }
-
-  // ---- Harry Potter: floating candles, stars and a wand's sparkle ----
-  let stars2 = [], candles = [], sparks = [], moved = 0;
-  addEventListener("pointermove", () => { moved = performance.now(); }, { passive: true });
-  function initCandles() {
-    stars2 = Array.from({ length: Math.round(Math.min(220, W * H / 7000)) }, () => ({ x: Math.random() * W, y: Math.random() * H, r: Math.random() * 1.3 + .3, p: Math.random() * 6.28, s: .6 + Math.random() * 1.4 }));
-    candles = Array.from({ length: Math.round(Math.min(12, Math.max(5, W / 130))) }, () => ({ x: Math.random() * W, y: Math.random() * H, v: .12 + Math.random() * .2, ph: Math.random() * 6.28, h: 24 + Math.random() * 18 }));
-    sparks = []; riders = { on: false, next: 0, t0: 0 }; snitch = { x: undefined, y: 0, vx: 1, vy: .5 };
-  }
-  function drawCandles(t) {
-    ctx.clearRect(0, 0, W, H);
-    for (const a of stars2) { ctx.fillStyle = `rgba(215,225,255,${(still ? .6 : .35 + .35 * Math.sin(t / 800 * a.s + a.p)).toFixed(2)})`; ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 7); ctx.fill(); }
-    for (const c of candles) {
-      if (!still) { c.y -= c.v; if (c.y < -60) { c.y = H + 60; c.x = Math.random() * W; } }
-      const x = c.x + Math.sin(t / 1800 + c.ph) * 8, y = c.y, fl = still ? 1 : .85 + .15 * Math.sin(t / 90 + c.ph * 5);
-      const g = ctx.createRadialGradient(x, y - 8, 0, x, y - 8, 70); g.addColorStop(0, `rgba(255,190,110,${.2 * fl})`); g.addColorStop(1, "rgba(255,190,110,0)");
-      ctx.fillStyle = g; ctx.fillRect(x - 70, y - 78, 140, 140);
-      ctx.fillStyle = "rgba(240,232,215,.55)"; ctx.fillRect(x - 4, y, 8, c.h);
-      ctx.fillStyle = `rgba(255,214,140,${.95 * fl})`; ctx.beginPath(); ctx.ellipse(x, y - 6, 3, 7 * fl, 0, 0, 7); ctx.fill();
-    }
-    if (!still && mx > -900 && t - moved < 90) for (let i = 0; i < 2; i++) sparks.push({ x: mx, y: my, vx: (Math.random() - .5) * 1.6, vy: (Math.random() - .5) * 1.6 + .3, l: 1, h: Math.random() < .5 ? 215 : 275 });
-    sparks = sparks.filter(s => { s.x += s.vx; s.y += s.vy; s.l -= .025; if (s.l <= 0) return false; ctx.fillStyle = `hsla(${s.h},90%,85%,${s.l})`; ctx.beginPath(); ctx.arc(s.x, s.y, 1.2 + s.l * 1.8, 0, 7); ctx.fill(); return true; });
-    drawRiders(t); drawSnitch(t);
-    return !still;
-  }
-
-  // ---- Harry Potter: Messi and Harry fly to the Quidditch pitch; a Golden Snitch dodges the cursor ----
-  let riders = { on: false, next: 0, t0: 0 }, snitch = { x: undefined, y: 0, vx: 1, vy: .5 };
-  function rider(x, y, s, t, who) {
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-    ctx.shadowColor = "rgba(185,208,255,.9)"; ctx.shadowBlur = 14;
-    ctx.fillStyle = ctx.strokeStyle = who === "m" ? "rgba(190,210,255,.92)" : "rgba(222,204,255,.92)";
-    ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-34, 6); ctx.lineTo(30, 2); ctx.stroke();                      // broom
-    ctx.lineWidth = 1.3; for (let i = -3; i <= 3; i++) { ctx.beginPath(); ctx.moveTo(-34, 6); ctx.lineTo(-54, 6 + i * 3); ctx.stroke(); }
-    ctx.beginPath(); ctx.ellipse(-2, -10, 7, 12, .5, 0, 7); ctx.fill();                                           // torso
-    ctx.beginPath(); ctx.arc(8, -26, 6, 0, 7); ctx.fill();                                                         // head
-    ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(4, -14); ctx.lineTo(20, 0); ctx.moveTo(-6, -2); ctx.lineTo(-4, 8); ctx.stroke();
-    const w = Math.sin(t / 160) * 5;
-    ctx.globalAlpha = .8; ctx.beginPath(); ctx.moveTo(-3, -20); ctx.quadraticCurveTo(-26, -14 + w, -48, -4 + w * 2); ctx.lineTo(-24, 3); ctx.closePath(); ctx.fill(); ctx.globalAlpha = 1;
-    ctx.shadowBlur = 0;
-    if (who === "m") { ctx.fillStyle = "#070816"; ctx.font = "700 9px Cinzel, serif"; ctx.fillText("10", -36, -4); }
-    else { ctx.strokeStyle = "#070816"; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(7, -27, 2.3, 0, 7); ctx.moveTo(14.6, -27); ctx.arc(12.3, -27, 2.3, 0, 7); ctx.stroke(); }
-    ctx.restore();
-  }
-  function drawRiders(t) {
-    if (still) return;
-    if (!riders.on) { if (!riders.next) riders.next = t + 2500; if (t < riders.next) return; riders.on = true; riders.t0 = t; }
-    const p = (t - riders.t0) / 15000;
-    if (p > 1) { riders.on = false; riders.next = t + 9000; return; }
-    const x = -100 + p * (W + 230), y = H * .22 + Math.sin(p * 9) * H * .05;
-    rider(x, y, 1.5, t, "h"); rider(x - 150, y + 40 + Math.sin(p * 11) * 8, 1.8, t, "m");
-    if (Math.random() < .6) sparks.push({ x: x - 60, y: y + 6, vx: -1 - Math.random(), vy: (Math.random() - .5) * .8, l: 1, h: 215 });
-    if (Math.random() < .6) sparks.push({ x: x - 175, y: y + 38, vx: -1 - Math.random(), vy: (Math.random() - .5) * .8, l: 1, h: 275 });
-  }
-  function drawSnitch(t) {
-    if (snitch.x === undefined) { snitch.x = W * .7; snitch.y = H * .35; }
-    if (!still) {
-      const dx = snitch.x - mx, dy = snitch.y - my, d = Math.hypot(dx, dy) || 1, scared = mx > -900 && d < 150;
-      if (scared) { snitch.vx += dx / d * .7; snitch.vy += dy / d * .7; }
-      snitch.vx += (Math.random() - .5) * .25; snitch.vy += (Math.random() - .5) * .25;
-      const sp = Math.hypot(snitch.vx, snitch.vy), cap = scared ? 7 : 2.2;
-      if (sp > cap) { snitch.vx *= cap / sp; snitch.vy *= cap / sp; }
-      snitch.x += snitch.vx; snitch.y += snitch.vy;
-      if (snitch.x < 20 || snitch.x > W - 20) snitch.vx *= -1;
-      if (snitch.y < 20 || snitch.y > H - 20) snitch.vy *= -1;
-    }
-    const flap = still ? .5 : Math.sin(t / 45), x = snitch.x, y = snitch.y;
-    ctx.save(); ctx.translate(x, y); ctx.shadowColor = "rgba(255,214,120,.9)"; ctx.shadowBlur = 14;
-    ctx.fillStyle = "rgba(255,236,170,.7)";
-    for (const side of [-1, 1]) { ctx.save(); ctx.rotate(side * (.7 + flap * .35)); ctx.beginPath(); ctx.ellipse(side * 11, 0, 11, 3.4, 0, 0, 7); ctx.fill(); ctx.restore(); }
-    ctx.fillStyle = "#f2c94c"; ctx.beginPath(); ctx.arc(0, 0, 5, 0, 7); ctx.fill();
-    ctx.restore();
-  }
-
-  // ---- T. rex: walks the bottom of the Jurassic night; each step ripples the water and shakes the page ----
-  const rexImg = new Image(); rexImg.src = "assets/trex.webp";
-  let rexTint = null, rex = { dir: -1, x: undefined, wait: 0, step: -1, last: 0 };
-  rexImg.onload = () => {
-    rexTint = document.createElement("canvas"); rexTint.width = rexImg.width; rexTint.height = rexImg.height;
-    const c = rexTint.getContext("2d"); c.drawImage(rexImg, 0, 0); c.globalCompositeOperation = "source-in"; c.fillStyle = "#23864a"; c.fillRect(0, 0, rexTint.width, rexTint.height);
-    if (still && theme() === "jurassic") draw(performance.now());
-  };
-  function drawRex(t) {
-    if (!rexTint) return;
-    const w = Math.min(620, W * .48), h = w * rexTint.height / rexTint.width;
-    ctx.save(); ctx.shadowColor = "rgba(110,240,160,.75)"; ctx.shadowBlur = 26;
-    if (still) { ctx.drawImage(rexTint, W * .55, H + 6 - h, w, h); ctx.restore(); return; }
-    const dt = rex.last ? Math.min(50, t - rex.last) : 16; rex.last = t;
-    if (rex.wait > t) { ctx.restore(); return; }
-    if (rex.x === undefined) { rex.dir = -1; rex.x = W + 30; }
-    rex.x += rex.dir * 62 * dt / 1000;
-    if (rex.dir < 0 ? rex.x < -w - 30 : rex.x > W + 30) { rex.dir *= -1; rex.x = rex.dir < 0 ? W + 30 : -w - 30; rex.wait = t + 5000; ctx.restore(); return; }
-    const phase = t / 780, stepNo = Math.floor(phase), bob = Math.abs(Math.sin(phase * Math.PI)) * 7;
-    if (stepNo !== rex.step) {
-      rex.step = stepNo;
-      const fx = rex.dir < 0 ? rex.x + w * .39 : rex.x + w * .61;
-      ripples.push({ x: fx, y: H - 14, r: 0, a: 1 }, { x: fx, y: H - 14, r: -18, a: 1 });
-      $("main").animate([{ transform: "translateY(0)" }, { transform: "translateY(-3px)" }, { transform: "translateY(0)" }], { duration: 240 });
-    }
-    if (rex.dir > 0) { ctx.translate(rex.x + w, H + 6 - h - bob); ctx.scale(-1, 1); ctx.drawImage(rexTint, 0, 0, w, h); }
-    else ctx.drawImage(rexTint, rex.x, H + 6 - h - bob, w, h);
-    ctx.restore();
-  }
-
-  // ---- Jurassic Park: rain, ripples from heavy footsteps and fireflies ----
-  let drops = [], ripples = [], flies = [], stomp = 0;
-  function initJungle() {
-    drops = Array.from({ length: Math.round(Math.min(130, W / 9)) }, () => ({ x: Math.random() * W, y: Math.random() * H, l: 10 + Math.random() * 16, v: 9 + Math.random() * 7 }));
-    flies = Array.from({ length: 22 }, () => ({ x: Math.random() * W, y: H * (.35 + Math.random() * .6), vx: (Math.random() - .5) * .4, vy: (Math.random() - .5) * .3, p: Math.random() * 6.28 }));
-    ripples = []; stomp = 0; rex = { dir: -1, x: undefined, wait: 0, step: -1, last: 0 };
-  }
-  function drawJungle(t) {
-    ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = "rgba(160,230,190,.22)"; ctx.lineWidth = 1; ctx.beginPath();
-    for (const d of drops) {
-      if (!still) { d.y += d.v; d.x -= d.v * .12; if (d.y > H) { d.y = -20; d.x = Math.random() * W * 1.1; } }
-      ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - d.l * .12, d.y + d.l);
-    }
-    ctx.stroke();
-    if (!still && t > stomp) { stomp = t + 2600; const rx = W * (.25 + Math.random() * .5), ry = H * (.55 + Math.random() * .3); ripples.push({ x: rx, y: ry, r: 0, a: 1 }, { x: rx, y: ry, r: -22, a: 1 }); }
-    if (still && !ripples.length) ripples.push({ x: W * .5, y: H * .75, r: 40, a: .5 }, { x: W * .5, y: H * .75, r: 90, a: .3 });
-    ripples = ripples.filter(r => {
-      if (!still) { r.r += 1.1; r.a = Math.max(0, 1 - r.r / 240); }
-      if (r.r < 0) return true;
-      if (r.a <= 0) return false;
-      ctx.strokeStyle = `rgba(63,191,106,${r.a * .5})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.ellipse(r.x, r.y, r.r, r.r * .32, 0, 0, 7); ctx.stroke();
-      return true;
-    });
-    for (const f of flies) {
-      if (!still) { f.x += f.vx + Math.sin(t / 900 + f.p) * .3; f.y += f.vy; if (f.x < 0 || f.x > W) f.vx *= -1; if (f.y < H * .3 || f.y > H) f.vy *= -1; }
-      const k = still ? .8 : .5 + .5 * Math.sin(t / 500 + f.p), g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, 10);
-      g.addColorStop(0, `rgba(255,170,40,${.9 * k})`); g.addColorStop(1, "rgba(255,170,40,0)");
-      ctx.fillStyle = g; ctx.fillRect(f.x - 10, f.y - 10, 20, 20);
-    }
-    drawRex(t);
-    return !still;
-  }
-
-  // ---- Messi: every kit he has worn (Argentina, Barcelona, Inter Miami, Paris) blending as waving stripes ----
-  const KITS = [[117, 170, 219], [255, 255, 255], [0, 77, 152], [165, 0, 68], [247, 181, 205], [48, 48, 62], [0, 65, 112], [218, 41, 28]];
-  function drawStripes(t) {
-    ctx.clearRect(0, 0, W, H);
-    const sw = Math.max(60, W / 16), amp = 16, n = KITS.length, step = still ? 0 : t / 2600, s0 = Math.floor(step), k = step - s0, e = k * k * (3 - 2 * k);
-    for (let i = -1; i * sw < W + sw; i++) {
-      const a = KITS[((i + s0) % n + n) % n], b = KITS[((i + s0 + 1) % n + n) % n];
-      ctx.fillStyle = `rgba(${Math.round(a[0] + (b[0] - a[0]) * e)},${Math.round(a[1] + (b[1] - a[1]) * e)},${Math.round(a[2] + (b[2] - a[2]) * e)},.34)`;
-      const x0 = i * sw;
-      ctx.beginPath();
-      for (let y = 0; y <= H; y += 14) { const dx = Math.sin(y * .006 + t * .0012 + i * .3) * amp; y ? ctx.lineTo(x0 + dx, y) : ctx.moveTo(x0 + dx, y); }
-      for (let y = H; y >= 0; y -= 14) ctx.lineTo(x0 + sw + 1 + Math.sin(y * .006 + t * .0012 + (i + 1) * .3) * amp, y);
-      ctx.closePath(); ctx.fill();
-    }
-    return !still;
-  }
-
-  const MODES = { "1899": [initInk, drawInk], "1999": [initScope, drawScope], "2099": [initNet, drawNet], 
-    sherlock: [initBoard, drawBoard], potter: [initCandles, drawCandles], jurassic: [initJungle, drawJungle], messi: [() => {}, drawStripes] };
-  function size(animate) {
-    const dpr = Math.min(devicePixelRatio || 1, 1.5);
-    W = innerWidth; H = innerHeight;
-    cvs.width = W * dpr; cvs.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    MODES[theme()][0](animate);
-    if (still) MODES[theme()][1](performance.now());
-  }
-  function loop(t) { raf = 0; if (!active()) return; if (MODES[theme()][1](t) && !still) raf = requestAnimationFrame(loop); }
-  function sync() {
-    if (!active()) { cur = ""; return; }
-    if (cur !== theme()) { cur = theme(); size(true); hud(); }
-    if (!raf && !still) raf = requestAnimationFrame(loop);
-  }
-  addEventListener("resize", () => { if (active()) { size(false); if (!raf && !still) raf = requestAnimationFrame(loop); } });
-  addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; root.style.setProperty("--mx", mx + "px"); root.style.setProperty("--my", my + "px"); }, { passive: true });
-  addEventListener("pointerleave", () => { mx = my = -999; });
-  document.addEventListener("visibilitychange", sync);
-
-  // ---- era switch, header bar and clock ----
-  const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Dhaka", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
-  function hud() {
-    const th = theme();
-    $("#era").textContent = NAMES[th] || th;
-    $("#era-kind").textContent = NAMES[th] ? "Theme" : "Era";
-    $("#era-note").textContent = notes[th] || "";
-    clearInterval(momentTimer);
-    const list = TICKERS[th];
-    if (list && !still) { momentAt = 0; momentTimer = setInterval(() => { momentAt = (momentAt + 1) % list.length; $("#era-note").textContent = list[momentAt]; }, 3800); }
-    const boot = $(".boot"), text = boots[th];
-    if (boot && text) { boot.textContent = text; boot.style.setProperty("--n", text.length); boot.style.animation = "none"; void boot.offsetWidth; boot.style.animation = ""; }
-    tick();
-  }
-  function tick() { $("#clock").textContent = theme() === "1899" ? "Notebook I" : "Dhaka " + fmt.format(new Date()); }
-  setInterval(tick, 1000);
-  function paint() { $$(".eras button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === theme())); }
-  $$(".eras button").forEach(b => b.addEventListener("click", () => { root.dataset.theme = localStorage.theme = b.dataset.t; }));
-  new MutationObserver(() => { paint(); sync(); hud(); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
-  paint(); sync(); hud();
-
-  // gentle tilt of the panels in 2099 (mouse only)
-  if (matchMedia("(pointer: fine)").matches && !still) {
-    document.addEventListener("pointermove", e => {
-      if (theme() !== "2099") return;
-      const el = e.target.closest && e.target.closest(".card, .pub");
-      $$(".card, .pub").forEach(c => { if (c !== el) c.style.transform = ""; });
-      if (!el) return;
-      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      el.style.transform = `perspective(900px) rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 5).toFixed(2)}deg)`;
-    }, { passive: true });
-  }
-
-
+  $("#theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = { pink: "light", light: "dark", dark: "pink" };
+    root.dataset.theme = localStorage.theme = next[root.dataset.theme] || "pink";
+  });
 
   // Search (ctrl k)
   const index = [
